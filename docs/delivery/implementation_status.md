@@ -20,8 +20,8 @@ This page distinguishes code committed to GitHub from components actually execut
 | Silver standardization notebook | notebooks/02_silver_standardization.py | Committed, not executed |
 | Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
 | Gold modeling notebook | notebooks/04_gold_models.py | Committed, not executed |
-| Local source contract tests | tests/test_raw_contracts.py | Passed in GitHub Actions run [#47](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123812925) |
-| GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#47](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123812925) |
+| Local source contract tests | tests/test_raw_contracts.py | Passed, including notebook syntax compilation, in GitHub Actions run [#53](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123873771) |
+| GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#53](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123873771) |
 | Databricks Asset Bundle job | databricks.yml and databricks/resources/ | Committed, bundle validation/deployment pending |
 
 ## Not yet evidenced as deployed
