@@ -33,6 +33,7 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 - [Dashboard Design](consumption/dashboard_design.md)
 - [Semantic Layer](consumption/semantic_layer.md)
 - [Databricks Genie Agents](consumption/databricks_genie.md)
+- [Genie Code and Agent-Assisted Development](consumption/genie_code_and_agents.md)
 - [Genie Evaluation Sets](consumption/genie_evaluation.md)
 
 ## Delivery
