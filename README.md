@@ -126,3 +126,11 @@ corporate-learning-lakehouse/
 VK Schmitz
 
 Focus: Data Governance, Data Literacy, AI Enablement, corporate learning and data platforms.
+
+## Gaming & Academic workspace architecture
+
+The Gaming & Academic Analytics workload has a separate documented migration target using sibling Unity Catalog schemas: `learning_bronze`, `learning_silver`, `learning_gold`, `learning_serving` and `learning_ops`. This target does not replace the core starter pipeline's `dev_learning` catalog model.
+
+The production business taxonomy rule is explicit: associate Domains/Subdomains with approved business assets in the production Gold boundary. Serving views, dashboards and Genie Spaces may be associated when they are governed consumption assets based on those approved Gold production assets. Bronze, Silver, development Gold and operational assets are not assigned the production Domain/Subdomain association by default.
+
+Read the [Gaming & Academic Workspace Migration Target](docs/architecture/gaming_academic_workspace_migration.md) for the inventory, schema responsibilities, migration sequence, validation and safety controls. The document describes the target state, not proof of completed Databricks execution.
