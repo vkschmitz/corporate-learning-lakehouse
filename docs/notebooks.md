@@ -1,43 +1,31 @@
-# Notebook Structure
+# Databricks Notebook Plan
 
-## Overview
+## Current status
 
-The project follows a layered Analytics Engineering and Lakehouse approach using Databricks, PySpark and Medallion Architecture concepts.
+The `notebooks/` directory does not currently contain executable notebooks. The sequence below is the proposed implementation plan. Notebook names are recommendations and should only be treated as implemented after the corresponding files and execution evidence are committed.
 
-The notebooks are organized by responsibility and analytical layer to simulate a modern educational analytics platform focused on gaming behavior, academic performance and learning analytics.
+## Proposed notebook sequence
 
----
+| Order | Proposed notebook | Responsibility | Inputs | Outputs |
+|---|---|---|---|---|
+| 01 | 01_bronze_learning_ingestion | Read source CSVs, add ingestion metadata and write Bronze Delta tables | data/raw/*.csv | bronze_* |
+| 02 | 02_silver_learning_standardization | Parse types, standardize columns and validate relationships | bronze_* | silver_* |
+| 03 | 03_learning_quality_checks | Execute technical and business quality rules | silver_* | quality results |
+| 04 | 04_gold_learning_marts | Build dimensions, facts and learning marts | silver_* | gold_* |
+| 05 | 05_learning_metrics | Publish governed metric datasets and aggregates | gold_* | mart_* |
+| 06 | 06_observability_metrics | Record pipeline runs, row counts, freshness and failures | pipeline metadata | observability tables |
+| 07 | 07_semantic_layer | Define reusable business measures and descriptions | gold_* | semantic definitions |
+| 08 | 08_genie_readiness | Prepare curated datasets, verified queries and Genie instructions | semantic layer | Genie configuration assets |
 
-# Notebook Architecture
+## Execution conventions
 
-| Notebook | Responsibility |
-|---|---|
-| 02_bronze_gaming_academic_ingestion | Public Kaggle dataset ingestion and Bronze layer creation |
-| 03_silver_gaming_academic_transformations | Data cleaning, standardization and feature engineering |
-| 04_gold_gaming_academic_kpis | Business-ready KPIs and analytical aggregations |
-| 05_quality_gaming_academic_checks | Data quality validation and governance rules |
-| 06_dashboard_gaming_academic_views | Dashboard-oriented analytical views and reporting datasets |
-| 07_semantic_metric_views | Semantic layer and reusable metric views for BI and AI |
-| 08_observability_metrics | Pipeline observability, monitoring and operational metrics |
-| 09_serving_sql_queries | SQL serving layer for dashboards, BI tools and analytical consumption |
-| 10_genie_ai_space | Conversational AI analytics and Databricks Genie integration |
-| 11_dashboard_design | Dashboard architecture, visualization strategy and executive analytics design |
+- Parameterize catalog, schema, environment and source location.
+- Make ingestion idempotent where the source and load pattern permit it.
+- Record run identifiers and processing timestamps.
+- Fail clearly when required columns or key constraints are violated.
+- Keep transformation logic separate from dashboard-specific presentation logic.
+- Store secrets in approved secret management, never in notebooks or Git.
 
----
+## Suggested naming
 
-# Medallion Flow
-
-```txt
-Raw Public Dataset
-        ↓
-Bronze Layer
-        ↓
-Silver Layer
-        ↓
-Gold KPIs
-        ↓
-Semantic Views
-        ↓
-Dashboards / SQL Serving / AI Consumption
-        ↓
-Genie AI / Conversational Analytics
+Use lowercase snake_case for notebooks, tables, columns and files. Use a consistent catalog and schema convention, for example `<catalog>.learning_bronze`, `<catalog>.learning_silver` and `<catalog>.learning_gold`. The final naming convention should be confirmed when the Databricks workspace is available.
