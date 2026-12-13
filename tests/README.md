@@ -1,5 +1,11 @@
 # Tests
 
-Reserved for automated tests covering source schemas, key constraints, referential integrity, transformation logic and metric calculations.
+Run local source contract tests from the repository root:
 
-The initial quality rule catalog is documented in [docs/05_data_quality.md](../docs/05_data_quality.md). No automated test suite is currently committed.
+```bash
+python -m unittest discover -s tests -v
+```
+
+`test_raw_contracts.py` validates expected CSV headers, primary-key completeness/uniqueness, foreign-key references, rating range, non-negative durations and completed-enrollment date consistency.
+
+GitHub Actions runs these tests on pushes to `main`, pull requests and manual workflow dispatch. These tests validate the committed synthetic source files. Databricks notebook checks validate the Silver tables separately.
