@@ -1,162 +1,150 @@
 # Corporate Learning Lakehouse
 
-Portfolio-ready Analytics Engineering and Learning Analytics platform using Databricks, PySpark and Medallion Architecture concepts.
+A portfolio project that models a corporate learning analytics platform using a Lakehouse approach, Medallion Architecture concepts, Databricks, PySpark and SQL.
 
----
+The project connects **Data Literacy, AI Enablement and corporate learning** to an analytical data foundation. It demonstrates how learning activity data can be organized, quality-checked and transformed into decision-support metrics.
 
-# Business Context
+> **Repository status:** this repository currently contains synthetic source CSVs and architecture/documentation assets. Databricks notebooks, executable pipelines, deployed dashboards, Unity Catalog configuration and a live Genie Space are not included in the current repository snapshot. They are documented as implementation targets, not as completed deployments.
 
-Organizations investing in Data Literacy, AI Enablement and corporate learning often struggle to:
+## 1. Business problem
 
-- measure learning adoption
-- track course completion
-- identify engagement patterns
-- monitor AI Enablement initiatives
-- generate executive-level learning KPIs
-- connect training initiatives to business outcomes
+Organizations invest in training, Data Literacy and AI Enablement, but often struggle to answer questions such as:
 
-This project simulates a modern corporate learning ecosystem and builds a scalable analytics platform to transform raw learning data into trusted business metrics.
+- Who is participating in learning initiatives?
+- Which learning paths and courses are attracting engagement?
+- How many enrollments reach completion?
+- Where do learners abandon or pause a journey?
+- How do participation and completion differ by department, persona and learning track?
+- What evidence is available about learning outcomes and AI adoption?
 
----
+The platform provides a structured analytical foundation for these questions. It does not assume that course completion alone proves competency or business impact.
 
-# Project Goals
+## 2. Project objectives
 
-- Build a Medallion Architecture pipeline
-- Simulate enterprise learning data
-- Apply Analytics Engineering practices
-- Create business-ready KPIs
-- Demonstrate Databricks and PySpark workflows
-- Apply governance and data quality concepts
-- Prepare future integrations with AI and front-end applications
+1. Model a synthetic corporate learning domain.
+2. Define a Bronze, Silver and Gold data flow.
+3. Establish reusable data quality rules and operational metadata.
+4. Define business metrics with explicit calculation rules.
+5. Prepare a semantic layer for BI and conversational analytics.
+6. Demonstrate governance concepts such as ownership, traceability, classification and metric stewardship.
 
----
+## 3. Current data sources
 
-# Architecture
+All current CSVs are synthetic and intended for portfolio and educational use.
 
-## Bronze Layer
-Raw ingestion layer containing source learning data.
+| Dataset | Grain | Purpose |
+|---|---|---|
+| users.csv | One row per learner | Department, persona and country context |
+| courses.csv | One row per course | Track, level, duration and language |
+| enrollments.csv | One row per learner-course enrollment | Enrollment status and dates |
+| learning_events.csv | One row per learning event | Start/completion events and duration |
+| feedback.csv | One row per feedback submission | Course rating and learner comment |
 
-Examples:
-- users_raw
-- courses_raw
-- enrollments_raw
-- learning_events_raw
+The files are stored in [data/raw](data/raw/). The current sample is deliberately small and should be treated as a functional prototype, not a statistically representative dataset.
 
----
+## 4. Target architecture
 
-## Silver Layer
-Cleaned, standardized and validated datasets.
+```text
+Synthetic LMS / Learning Experience Data
+                  |
+                  v
+          BRONZE: source-aligned
+                  |
+                  v
+          SILVER: validated entities
+                  |
+                  v
+          GOLD: business metrics
+                  |
+          +-------+--------+
+          |                |
+          v                v
+   Semantic Layer     BI / Dashboards
+          |
+          v
+   Databricks Genie
+   (planned integration)
 
-Examples:
-- users
-- courses
-- enrollments
-- learning_events
-
----
-
-## Gold Layer
-Business-ready metrics and analytical views.
-
-Examples:
-- learning_adoption_by_persona
-- course_completion_rate
-- ai_enablement_kpis
-- monthly_learning_engagement
-
----
-
-# Tech Stack
-
-## Data & Analytics
-- Databricks
-- PySpark
-- Delta Lake
-- SQL
-- Python
-- pandas
-
-## Engineering
-- GitHub
-- WSL2
-- Linux
-- VS Code
-
-## Future Roadmap
-- Azure
-- Terraform
-- React Front-end
-- Azure OpenAI
-- Databricks Genie
-- Power BI
-
----
-
-# Repository Structure
-
-```txt
-corporate-learning-lakehouse/
-├── data/
-├── notebooks/
-├── docs/
-├── scripts/
-├── sql/
-├── tests/
-└── assets/
+Cross-cutting capabilities:
+governance | data quality | lineage | observability | access control
 ```
 
----
+See [Architecture](docs/architecture.md) for the detailed target design.
 
-# Business KPIs
+## 5. Analytical layers
 
-This project generates metrics such as:
+| Layer | Responsibility | Example entities |
+|---|---|---|
+| Bronze | Preserve source-aligned records and ingestion metadata | users_raw, courses_raw, enrollments_raw, learning_events_raw, feedback_raw |
+| Silver | Standardize types, keys, dates and business rules | users, courses, enrollments, learning_events, feedback |
+| Gold | Publish reusable business-level metrics | learner engagement, course performance, learning funnel, track adoption |
+| Semantic | Define shared business terms and metric logic | active learner, completion rate, learning hours |
 
-- course completion rate
-- learning adoption by persona
-- AI Enablement engagement
-- monthly active learners
-- learning funnel conversion
-- average completion time
-- training participation trends
+Quality checks and observability should operate across the pipeline, not as substitutes for the layers.
 
----
+## 6. Business metric domains
 
-# Data Strategy
+- **Participation:** enrolled learners, active learners and enrollment volume.
+- **Engagement:** learning events, learning time and repeat activity.
+- **Completion:** completed enrollments and completion rate.
+- **Experience:** feedback volume and average course rating.
+- **Adoption:** participation by track, department and persona.
 
-All datasets are synthetic and generated exclusively for portfolio and educational purposes.
+AI Enablement metrics require dedicated AI-use-case and adoption evidence. The current source files do not yet contain AI interaction or outcome data, so AI adoption KPIs are future extensions rather than currently computable measures.
 
-No real corporate, educational or personal data is used.
+Metric definitions and caveats are documented in [Metric Catalog](docs/14_metric_catalog.md).
 
----
+## 7. Technology ecosystem
 
-# Roadmap
+- Data platform target: Databricks, Delta Lake, Apache Spark and PySpark.
+- Data transformation: SQL and Python.
+- Governance target: Unity Catalog concepts, ownership, classification, lineage and access controls.
+- Analytics consumption target: Databricks AI/BI dashboards and Databricks Genie.
+- Engineering workflow: GitHub and version-controlled documentation.
 
-- [ ] Generate synthetic datasets
-- [ ] Build Bronze ingestion layer
-- [ ] Create Silver transformations
-- [ ] Create Gold business metrics
-- [ ] Add data quality checks
-- [ ] Add observability metrics
-- [ ] Add dashboard layer
-- [ ] Add Terraform infrastructure
-- [ ] Add React front-end
-- [ ] Add AI assistant integration
+The repository does not currently contain deployed cloud infrastructure or a configured Databricks workspace.
 
----
+## 8. Repository map
 
-# Future Improvements
+```text
+corporate-learning-lakehouse/
+├── assets/                 # Architecture and project visuals
+├── data/
+│   ├── raw/                # Synthetic source CSVs
+│   ├── process/            # Reserved for intermediate local artifacts
+│   └── curated/             # Reserved for curated local extracts
+├── docs/                   # Business, architecture and governance documentation
+├── notebooks/              # Reserved for executable Databricks notebooks
+├── scripts/                # Reserved for helper scripts
+├── sql/                    # Reserved for SQL models and serving queries
+└── tests/                  # Reserved for automated tests
+```
 
-- Add Delta Live Tables
-- Add CI/CD pipelines
-- Add Unity Catalog concepts
-- Add FastAPI services
-- Add AI-powered analytics assistant
-- Add semantic layer for BI tools
+See [Implementation Status](docs/15_implementation_status.md) before interpreting any component as implemented.
 
----
+## 9. How to explore
 
-# Author
+1. Read [Business Context](docs/01_business_context.md).
+2. Review [Architecture](docs/architecture.md).
+3. Inspect the synthetic source files in [data/raw](data/raw/).
+4. Review the [Data Model](docs/13_data_model.md), [Metric Catalog](docs/14_metric_catalog.md) and [Governance Model](docs/12_data_governance.md).
+5. Check [Implementation Status](docs/15_implementation_status.md) for the boundary between existing assets and planned work.
+
+## 10. Roadmap
+
+- [ ] Validate and document source schemas and data contracts.
+- [ ] Implement Bronze ingestion in Databricks.
+- [ ] Implement Silver standardization and quality rules.
+- [ ] Implement Gold learning metrics.
+- [ ] Add automated tests and pipeline observability.
+- [ ] Configure Unity Catalog governance in a Databricks workspace.
+- [ ] Publish semantic definitions and AI/BI dashboards.
+- [ ] Configure and evaluate a Databricks Genie Space.
+- [ ] Add dedicated AI adoption and outcome datasets.
+- [ ] Add CI/CD and infrastructure as code where appropriate.
+
+## Author
 
 VK Schmitz
 
-Focused on Data Literacy, AI Enablement, Analytics Engineering, corporate education and modern data platforms.
+Focus: Data Governance, Data Literacy, AI Enablement, corporate learning and data platforms.
