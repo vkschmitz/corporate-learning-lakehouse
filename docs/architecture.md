@@ -1,144 +1,138 @@
 # Architecture Overview
 
-## Project Goal
+## 1. Purpose and scope
 
-This project simulates a modern corporate learning and AI enablement platform using Analytics Engineering concepts, Databricks and Medallion Architecture.
+This document describes the **target architecture** for the Corporate Learning Lakehouse. It is a design specification for a portfolio project, not evidence that the pipeline has already been deployed.
 
-The goal is to transform raw learning activity data into business-ready analytics for Data Literacy and AI Enablement initiatives.
+The analytical domain is corporate learning: learners, courses, enrollments, learning events and feedback. AI Enablement is an adjacent analytical domain that will require additional source data before adoption or outcome metrics can be calculated.
 
----
+## 2. Architectural principles
 
-# High-Level Architecture
+- Preserve source records before applying business transformations.
+- Separate technical ingestion from business-level metric logic.
+- Define data contracts, quality rules and ownership for critical entities.
+- Keep metric definitions consistent across SQL, dashboards and conversational analytics.
+- Make lineage, access and operational status observable.
+- Avoid treating activity or completion as proof of learning effectiveness or productivity impact.
 
-```txt
-Users / Learning Platforms
-            ↓
-        Bronze Layer
-            ↓
-        Silver Layer
-            ↓
-         Gold Layer
-            ↓
- Dashboards / AI / BI
+## 3. Logical architecture
+
+```text
+Source systems
+  LMS | Learning Experience Platform | Feedback | AI adoption telemetry
+                         |
+                         v
+                 Ingestion boundary
+                         |
+                         v
+                BRONZE / RAW DELTA
+       source-aligned records + ingestion metadata
+                         |
+                         v
+                 SILVER / CLEAN
+      standardized entities + validated relationships
+                         |
+                         v
+                  GOLD / MARTS
+     learner | course | enrollment | event | feedback
+                         |
+                         v
+                  SEMANTIC LAYER
+       certified definitions, dimensions and measures
+                  /              \
+                 v                v
+          AI/BI dashboards    Databricks Genie
+
+Cross-cutting controls:
+Unity Catalog | ownership | classification | quality | lineage
+observability | access control | documentation
 ```
 
----
+## 4. Source domain
 
-# Data Flow
+Current synthetic files:
 
-## Source Layer
+| Source | Business entity | Primary key |
+|---|---|---|
+| users.csv | Learner | user_id |
+| courses.csv | Course | course_id |
+| enrollments.csv | Enrollment | enrollment_id |
+| learning_events.csv | Learning event | event_id |
+| feedback.csv | Feedback | feedback_id |
 
-Synthetic educational datasets simulate:
+The current source sample does not include a dedicated AI usage event, competency assessment, business outcome or cost dataset.
 
-- users
-- courses
-- enrollments
-- learning events
-- feedback
-- AI adoption interactions
+## 5. Medallion layers
 
----
+### Bronze
 
-# Bronze Layer
+Purpose: retain source-aligned data and support replay and traceability.
 
-Raw ingestion layer.
+Recommended metadata:
+- _ingested_at
+- _source_file
+- _source_system
+- _batch_id
+- _record_hash
 
-Characteristics:
-- append-only
-- source-aligned
-- minimal transformations
-- ingestion metadata included
+Do not silently overwrite source values or apply business interpretation in Bronze.
 
-Examples:
-- users_raw
-- courses_raw
-- enrollments_raw
-- learning_events_raw
+### Silver
 
----
+Purpose: standardize entities and enforce data contracts.
 
-# Silver Layer
+Typical operations:
+- explicit data types and date/timestamp parsing
+- primary-key and foreign-key checks
+- duplicate handling with documented survivorship rules
+- controlled status and category values
+- nullability and domain validation
+- standardized column naming
 
-Cleaned and standardized data.
+### Gold
 
-Characteristics:
-- deduplication
-- schema standardization
-- data quality validations
-- normalized formats
+Purpose: provide business-ready models and aggregates.
 
-Examples:
-- users
-- courses
-- enrollments
-- learning_events
+Recommended marts:
+- fact_enrollment
+- fact_learning_event
+- fact_feedback
+- dim_learner
+- dim_course
+- mart_learning_engagement
+- mart_course_performance
+- mart_learning_funnel
 
----
+The exact physical model should be validated against the business questions and source grain.
 
-# Gold Layer
+## 6. Semantic and consumption layers
 
-Business-ready analytical layer.
+The semantic layer owns shared definitions for measures such as active learners, completion rate and learning hours. Dashboards and Genie should consume certified definitions rather than recreate calculations independently.
 
-Characteristics:
-- aggregated KPIs
-- persona analytics
-- engagement metrics
-- learning funnels
-- AI Enablement indicators
+Databricks Genie is a planned natural-language analytics interface. It requires curated tables, descriptions, sample questions, verified SQL and access configuration. Documentation alone does not create or configure a Genie Space.
 
-Examples:
-- learning_adoption_by_persona
-- course_completion_rate
-- monthly_learning_engagement
-- ai_enablement_kpis
+## 7. Governance and security
 
----
+Governance is cross-cutting:
+- assign a business owner and technical steward to each critical data product;
+- classify personal and organizational data;
+- restrict access according to purpose and least privilege;
+- document lineage from source to published metric;
+- define retention and deletion rules;
+- establish quality thresholds and issue ownership.
 
-# Technologies
+See [Governance Model](12_data_governance.md).
 
-## Data Platform
-- Databricks
-- Delta Lake
-- PySpark
-- SQL
+## 8. Deployment boundary
 
-## Engineering
-- GitHub
-- WSL2
-- Linux
-- VS Code
+The target platform is Databricks with Delta Lake and Unity Catalog. Azure may be used as the cloud environment when the workspace is provisioned. This repository currently contains documentation and synthetic CSV source data, not deployed cloud resources, a configured catalog, or executable pipeline notebooks.
 
-## Future Roadmap
-- Azure
-- Terraform
-- React Front-end
-- Power BI
-- Databricks Genie
-- Azure OpenAI
+## 9. Architecture decisions
 
----
-
-# Governance Concepts
-
-The project applies foundational governance concepts such as:
-
-- schema organization
-- layer separation
-- naming conventions
-- synthetic data strategy
-- quality validation
-- business metric ownership
-
----
-
-# Future Evolution
-
-## Planned Improvements
-
-- Delta Live Tables
-- CI/CD pipelines
-- observability metrics
-- semantic layer
-- metadata documentation
-- AI-powered analytics assistant
-- front-end learning portal
+| Decision | Rationale |
+|---|---|
+| Corporate learning as the single primary domain | Aligns the repository name, business context and available source files |
+| Medallion pattern | Separates ingestion, standardization and business serving |
+| Explicit metric catalog | Prevents inconsistent KPI calculations across consumers |
+| Governance as a cross-cutting capability | Connects accountability, quality, access and traceability |
+| AI analytics after semantic curation | Reduces ambiguity and unsupported answers from natural-language interfaces |
