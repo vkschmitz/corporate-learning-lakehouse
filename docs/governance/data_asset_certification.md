@@ -17,7 +17,7 @@ This is not a maturity scale. Do not use native tag values for Draft, In Validat
 
 The system tag is distinct from Databricks product/professional certifications, custom business metadata tags, and the internal approval workflow.
 
-Workspace documentation reviewed in the owner-supplied 2026-12-13 audit reports native certification support for tables, views, Metric Views and several other governed workspace asset types. The same audit reports that Pages use curator permissions in the Domain experience rather than `SET TAG`. Treat this as workspace-reported capability, not proof that the current principal can apply the tag. Before any change, verify support for the exact object type and the required permissions in the target workspace. The audit reports `ASSIGN` on the governed system tag for assignment, or the relevant SQL privileges (`APPLY TAG`, `USE SCHEMA`, `USE CATALOG`) for SQL tag operations; validate the current privilege model with the platform owner.
+Microsoft's current public support list names catalogs, schemas, tables, views, volumes, functions, registered models, dashboards, Genie Agents, Databricks Apps and notebooks. It does not explicitly list Metric Views or Pages. The owner-supplied 2026-12-13 workspace audit reported Metric Views as supported and described a curator-permission path for Pages, but this conflicts with or goes beyond the public support list. Treat Metric View and Page certification capability as **unconfirmed** until the exact operation is demonstrated in the target workspace and validated with the platform owner. Do not use SQL `SET TAG` on Metric Views or Pages based solely on the audit narrative. For supported Unity Catalog securables, Microsoft documents `ASSIGN` on the governed system tag and object ownership or the required `APPLY TAG`, `USE SCHEMA` and `USE CATALOG` privileges.
 
 Official documentation: [Azure Databricks data governance and certification](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/).
 
@@ -72,7 +72,7 @@ The owner-supplied, read-only Unity Catalog audit dated 2026-12-13 (run `c13555b
 
 The audit reports 17/17 quality checks passing in one manual execution. This is a point-in-time result, not continuous monitoring or asset-level certification. Data Quality Monitoring returned `HEALTH_STATUS_UNMONITORED`. The audit also reports that grain/key columns were inspected but no catalog constraints were declared. Active Learner and Completion definitions remain provisional in Pages and require business approval.
 
-Metric Views are included in the supported object types reported by the workspace audit. Their eligibility still depends on semantic validation, including additive/non-additive behavior, and on the readiness of their source tables.
+Metric Views remain in the inventory and internal readiness workflow, but native certification support is unresolved: the supplied workspace audit reports support, while Microsoft's public supported-object list does not explicitly include Metric Views. Validate the exact workspace capability before planning native tag application. Semantic validation, including additive/non-additive behavior, and source-table readiness are required regardless.
 
 The operational `data_quality_results` table remains in the inventory with internal state In Validation for governance tracking, but is not a certification candidate unless its business purpose changes and the policy is formally revised.
 
