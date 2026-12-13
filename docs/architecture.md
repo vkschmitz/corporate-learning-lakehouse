@@ -1,138 +1,240 @@
-# Architecture Overview
+# Corporate Learning Lakehouse: Architecture and Governance Blueprint
 
-## 1. Purpose and scope
+## 1. Purpose
 
-This document describes the **target architecture** for the Corporate Learning Lakehouse. It is a design specification for a portfolio project, not evidence that the pipeline has already been deployed.
+This document is the architectural source of truth for the Corporate Learning Lakehouse portfolio project. It connects the business domain, the Azure Databricks implementation model, the Unity Catalog governance model and the analytical consumption layer.
 
-The analytical domain is corporate learning: learners, courses, enrollments, learning events and feedback. AI Enablement is an adjacent analytical domain that will require additional source data before adoption or outcome metrics can be calculated.
+The architecture is a target design. The repository currently contains synthetic CSV sources and documentation. Databricks resources, executable pipelines, dashboards, Unity Catalog objects and Genie configuration must be treated as planned until implementation evidence is committed.
 
-## 2. Architectural principles
-
-- Preserve source records before applying business transformations.
-- Separate technical ingestion from business-level metric logic.
-- Define data contracts, quality rules and ownership for critical entities.
-- Keep metric definitions consistent across SQL, dashboards and conversational analytics.
-- Make lineage, access and operational status observable.
-- Avoid treating activity or completion as proof of learning effectiveness or productivity impact.
-
-## 3. Logical architecture
+## 2. Architecture at a glance
 
 ```text
-Source systems
-  LMS | Learning Experience Platform | Feedback | AI adoption telemetry
+BUSINESS DOMAIN: CORPORATE LEARNING
+  Learning & Development | Data Literacy | AI Enablement
                          |
                          v
-                 Ingestion boundary
+SOURCES
+  Learners | Courses | Enrollments | Learning Events | Feedback
                          |
                          v
-                BRONZE / RAW DELTA
-       source-aligned records + ingestion metadata
+INGESTION
+  File landing / future LMS integration
                          |
                          v
-                 SILVER / CLEAN
-      standardized entities + validated relationships
+UNITY CATALOG: TECHNICAL ORGANIZATION
+  Catalog: environment / isolation boundary
+    Schema: project or Medallion layer
+      Tables | Views | Volumes | Functions | Models
                          |
                          v
-                  GOLD / MARTS
-     learner | course | enrollment | event | feedback
+MEDALLION DATA FLOW
+  Bronze: source-aligned and traceable
+  Silver: standardized and validated
+  Gold: business-ready facts, dimensions and marts
                          |
                          v
-                  SEMANTIC LAYER
-       certified definitions, dimensions and measures
-                  /              \
-                 v                v
-          AI/BI dashboards    Databricks Genie
+BUSINESS SEMANTICS
+  Domains and Subdomains: business discovery taxonomy
+  Pages: governed business concepts and definitions
+  Table Wikis: meaning, use, sources and collaboration
+  Tags: classification and discovery attributes
+  Metric Views: governed KPI definitions
+                         |
+                         v
+CONSUMPTION
+  Databricks AI/BI | Databricks Genie | SQL / downstream BI
 
-Cross-cutting controls:
-Unity Catalog | ownership | classification | quality | lineage
-observability | access control | documentation
+CROSS-CUTTING GOVERNANCE
+  Ownership | Stewardship | Access | Privacy | Quality
+  Lineage | Certification | Deprecation | Audit | Observability
 ```
 
-## 4. Source domain
+## 3. Business domain model
 
-Current synthetic files:
+The primary domain is **Corporate Learning**. Data Literacy and AI Enablement are business subdomains or capability areas within this project context, not separate technical layers.
 
-| Source | Business entity | Primary key |
+| Level | Proposed value | Description |
 |---|---|---|
-| users.csv | Learner | user_id |
-| courses.csv | Course | course_id |
-| enrollments.csv | Enrollment | enrollment_id |
-| learning_events.csv | Learning event | event_id |
-| feedback.csv | Feedback | feedback_id |
+| Domain | Corporate Learning | Business area responsible for learning experiences and capability development |
+| Subdomain | Learning Operations | Learners, courses, enrollments, learning events and feedback |
+| Subdomain | Data Literacy | Learning journeys and capability development related to data |
+| Subdomain | AI Enablement | AI learning, enablement and adoption evidence |
 
-The current source sample does not include a dedicated AI usage event, competency assessment, business outcome or cost dataset.
+The current five CSV files support Learning Operations. Data Literacy and AI Enablement are represented as future analytical extensions until dedicated data sources are added.
 
-## 5. Medallion layers
+### Unity Catalog Domains and Subdomains
+
+Use Unity Catalog Domains and Subdomains to make governed assets discoverable by business purpose. They are an organizational and discovery layer. They do not replace the physical/logical Unity Catalog namespace of metastore, catalog, schema and object.
+
+Recommended initial taxonomy:
+- Corporate Learning
+  - Learning Operations
+  - Data Literacy
+  - AI Enablement
+
+Assign each data asset to the most relevant business domain/subdomain according to the organization's actual configuration and Databricks feature availability.
+
+## 4. Unity Catalog technical organization
+
+Unity Catalog uses the three-level namespace `catalog.schema.object`. Catalogs are the primary unit of data isolation and access organization. Schemas organize assets within a catalog. Tables, views, volumes, functions and models are objects within schemas.
+
+### Recommended project pattern
+
+For a small portfolio project, avoid creating a separate catalog for every business subdomain or every Medallion layer without an isolation requirement.
+
+A practical target pattern is:
+
+```text
+<environment>_learning
+  ├── bronze
+  │    ├── users
+  │    ├── courses
+  │    ├── enrollments
+  │    ├── learning_events
+  │    └── feedback
+  ├── silver
+  │    ├── users
+  │    ├── courses
+  │    ├── enrollments
+  │    ├── learning_events
+  │    └── feedback
+  └── gold
+       ├── dim_learner
+       ├── dim_course
+       ├── fact_enrollment
+       ├── fact_learning_event
+       ├── fact_feedback
+       └── mart_learning_engagement
+```
+
+Example fully qualified name: `dev_learning.silver.enrollments`.
+
+For a larger multi-environment deployment, use separate catalogs such as `dev_learning`, `test_learning` and `prod_learning`, subject to actual isolation, workspace and access requirements. Keep grants group-based and least-privilege. Production ownership should belong to groups rather than individual users.
+
+### Catalog, schema and object responsibilities
+
+| Object | Architectural responsibility | Project example |
+|---|---|---|
+| Metastore | Regional top-level governance container | Azure Databricks metastore |
+| Catalog | Isolation and high-level access boundary | dev_learning |
+| Schema | Project or processing-layer organization | bronze, silver, gold |
+| Table | Governed structured data | silver.enrollments |
+| View | Logical query abstraction | vw_learning_completion |
+| Volume | Governed file storage | landing_files |
+| Function | Reusable logic | approved helper function |
+| Model | Governed ML/AI model asset | future learning model |
+
+Use managed tables and volumes by default for new managed lakehouse assets. Use external volumes for governed access to landing/staging files when the source and ingestion design requires it. Choose external tables only when data must remain in externally managed storage or another justified scenario applies.
+
+## 5. Medallion data architecture
 
 ### Bronze
-
-Purpose: retain source-aligned data and support replay and traceability.
-
-Recommended metadata:
-- _ingested_at
-- _source_file
-- _source_system
-- _batch_id
-- _record_hash
-
-Do not silently overwrite source values or apply business interpretation in Bronze.
+Preserve source-aligned records and add ingestion metadata such as `_ingested_at`, `_source_file`, `_source_system`, `_batch_id` and optional `_record_hash`.
 
 ### Silver
-
-Purpose: standardize entities and enforce data contracts.
-
-Typical operations:
-- explicit data types and date/timestamp parsing
-- primary-key and foreign-key checks
-- duplicate handling with documented survivorship rules
-- controlled status and category values
-- nullability and domain validation
-- standardized column naming
+Standardize names and types, validate primary and foreign keys, resolve duplicates using documented rules, standardize status values and quarantine invalid records.
 
 ### Gold
+Publish business-ready dimensions, facts and marts at declared grains. Avoid fact-to-fact joins that multiply records.
 
-Purpose: provide business-ready models and aggregates.
+### Semantic layer
+Expose approved business concepts and measures consistently to dashboards, SQL consumers and Genie. Do not duplicate metric logic independently in each dashboard.
 
-Recommended marts:
-- fact_enrollment
-- fact_learning_event
-- fact_feedback
-- dim_learner
-- dim_course
-- mart_learning_engagement
-- mart_course_performance
-- mart_learning_funnel
+## 6. Unity Catalog Semantics: Domains, Pages, Wikis, Tags and Metric Views
 
-The exact physical model should be validated against the business questions and source grain.
+These capabilities complement the technical object hierarchy. They are not interchangeable.
 
-## 6. Semantic and consumption layers
+| Capability | What it organizes or documents | How this project should use it |
+|---|---|---|
+| Domains and Subdomains | Business-aligned grouping of data assets for discovery | Corporate Learning > Learning Operations, Data Literacy, AI Enablement |
+| Pages | Governed business concepts and authoritative definitions for users and Genie One | Learning Enrollment, Active Learner, Course Completion, Learning Engagement |
+| Table Wikis (Beta) | Collaborative documentation of a table's meaning, intended use and sources | Wiki for each certified Gold table, including grain, columns, source and caveats |
+| Tags | Classification and discovery attributes applied to governed assets | domain, subdomain, layer, data_sensitivity, data_product, certification_status |
+| Metric Views | Reusable governed business KPI definitions | Enrollment Count, Completion Rate, Active Learners, Recorded Learning Minutes |
+| Certification / Deprecation | Trust and lifecycle signals for assets | Certify validated Gold assets; deprecate replaced or unsafe assets |
 
-The semantic layer owns shared definitions for measures such as active learners, completion rate and learning hours. Dashboards and Genie should consume certified definitions rather than recreate calculations independently.
+### Proposed Pages
 
-Databricks Genie is a planned natural-language analytics interface. It requires curated tables, descriptions, sample questions, verified SQL and access configuration. Documentation alone does not create or configure a Genie Space.
+1. **Corporate Learning Overview**: scope, personas, source systems and key business questions.
+2. **Learning Enrollment**: definition, lifecycle, eligibility and exclusions.
+3. **Active Learner**: qualifying activity, measurement period and caveats.
+4. **Course Completion**: authoritative completion rule and denominator.
+5. **Learning Engagement**: interpretation of events and recorded duration.
+6. **Data Literacy and AI Enablement**: future scope, evidence requirements and boundaries.
 
-## 7. Governance and security
+### Proposed table Wiki template
 
-Governance is cross-cutting:
-- assign a business owner and technical steward to each critical data product;
-- classify personal and organizational data;
-- restrict access according to purpose and least privilege;
-- document lineage from source to published metric;
-- define retention and deletion rules;
-- establish quality thresholds and issue ownership.
+For each important table, document:
+- Business purpose and intended use.
+- Business owner and technical steward.
+- Grain and primary key.
+- Source and transformation lineage.
+- Column definitions and sensitive fields.
+- Refresh expectation.
+- Quality rules and known limitations.
+- Related Pages, metrics and downstream assets.
 
-See [Governance Model](12_data_governance.md).
+### Proposed governed tags
 
-## 8. Deployment boundary
+| Tag key | Example values | Purpose |
+|---|---|---|
+| business_domain | corporate_learning | Business classification |
+| business_subdomain | learning_operations | More granular business context |
+| medallion_layer | bronze, silver, gold | Processing layer |
+| data_sensitivity | public, internal, confidential, restricted | Sensitivity classification, aligned to enterprise policy |
+| data_product | learning_analytics | Data product grouping |
+| lifecycle_status | draft, validated, certified, deprecated | Lifecycle signal, subject to supported Databricks controls |
 
-The target platform is Databricks with Delta Lake and Unity Catalog. Azure may be used as the cloud environment when the workspace is provisioned. This repository currently contains documentation and synthetic CSV source data, not deployed cloud resources, a configured catalog, or executable pipeline notebooks.
+Tags are metadata, not access controls by themselves. Use Unity Catalog privileges and applicable row filters or column masks to enforce access. Governed tags and tag policies must be checked against the features available in the target Azure Databricks workspace.
 
-## 9. Architecture decisions
+## 7. Governance operating model
+
+| Role | Accountability |
+|---|---|
+| Business data owner | Purpose, business definitions, access requirements and quality thresholds |
+| Data steward | Glossary, metadata, issue triage and business rule alignment |
+| Data platform owner | Platform controls, reliability and access foundations |
+| Data / analytics engineer | Ingestion, transformations, tests and technical lineage |
+| Data consumer | Appropriate use of published data and metrics |
+
+Ownership should be assigned to accountable groups where possible, especially for production assets. Grant privileges using groups and least privilege. Use service principals for automated production jobs.
+
+## 8. Security, privacy and access
+
+- Classify learner and organizational data before publication.
+- Minimize direct identifiers in analytical outputs.
+- Restrict free-text feedback and apply purpose limitation.
+- Define retention and deletion requirements before using real learner data.
+- Use `BROWSE` for discovery where appropriate, without confusing metadata visibility with data access.
+- Use `USE CATALOG`, `USE SCHEMA` and object privileges deliberately.
+- Consider row filters and column masks for sensitive data.
+- Review audit logs, lineage and access requests.
+
+## 9. Current sources and analytical limits
+
+The repository currently contains synthetic CSV files for learners, courses, enrollments, learning events and feedback. It does not contain dedicated AI interaction telemetry, competency assessments, validated skill measures, cost data or organizational outcome measures.
+
+Therefore:
+- Participation can be measured from enrollment records.
+- Engagement can be approximated from qualifying learning events, after validating event semantics.
+- Completion can be measured from an agreed enrollment status rule.
+- Competency gain and business impact cannot be inferred from course completion alone.
+- AI adoption and productivity impact require additional evidence sources.
+
+## 10. Implementation status
+
+This is a target architecture and governance blueprint. The GitHub repository does not currently deploy Unity Catalog, create Domains, Pages, Wikis, tags or Metric Views, or provision Databricks resources. These items become implemented only after configuration and evidence are committed.
+
+## 11. Architecture decision summary
 
 | Decision | Rationale |
 |---|---|
-| Corporate learning as the single primary domain | Aligns the repository name, business context and available source files |
-| Medallion pattern | Separates ingestion, standardization and business serving |
-| Explicit metric catalog | Prevents inconsistent KPI calculations across consumers |
-| Governance as a cross-cutting capability | Connects accountability, quality, access and traceability |
-| AI analytics after semantic curation | Reduces ambiguity and unsupported answers from natural-language interfaces |
+| Corporate Learning is the primary business domain | Aligns the repository purpose and source data |
+| Domains/Subdomains model business discovery | Keeps business taxonomy separate from technical storage hierarchy |
+| Catalogs isolate; schemas organize | Follows Unity Catalog object model |
+| Bronze/Silver/Gold are schemas in the initial project pattern | Avoids unnecessary catalog proliferation for a small project |
+| Pages define reusable business concepts | Supports consistent interpretation by people and Genie |
+| Table Wikis document table-specific meaning | Captures table grain, sources and operational context |
+| Tags classify but do not grant access | Separates metadata from security enforcement |
+| Metric Views govern KPIs | Reduces metric drift across consumers |
+| Governance is cross-cutting | Connects ownership, privacy, quality, lineage and access |
