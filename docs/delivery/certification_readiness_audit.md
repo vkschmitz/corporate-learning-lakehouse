@@ -70,13 +70,9 @@ The audit reports the technical owner as an individual workspace account. The ac
 
 ## 5. Native Databricks certification capability
 
-The supplied audit reports that native certification support includes tables, views, Metric Views and selected other workspace asset types. It reports that Pages are certified through curator permission in the Domain experience, not through SQL `SET TAG`.
+Microsoft's current public documentation lists catalogs, schemas, tables, views, volumes, functions, registered models, dashboards, Genie Agents, Databricks Apps and notebooks as supported objects. Metric Views and Pages are not explicitly listed. The owner-supplied audit reports Metric Views as supported and a curator-permission path for Pages, but this capability claim is not confirmed by the public support list. Treat both as **unconfirmed in this implementation** until the exact UI/API operation is demonstrated in the target workspace and validated with the platform owner.
 
-The audit reports the following permission paths for the governed system tag:
-- `ASSIGN` on `system.certification_status` for tag assignment.
-- For SQL `SET TAG`, the reported combination is `APPLY TAG`, `USE SCHEMA` and `USE CATALOG`, subject to owner/privilege model.
-
-These are workspace-reported findings. Confirm the current Databricks documentation, exact object support and effective privileges with the platform owner before execution. The audit did not apply any tag.
+For supported Unity Catalog securable objects, Microsoft documents the `ASSIGN` permission on the governed `system.certification_status` tag and object ownership or the combination of `APPLY TAG`, `USE SCHEMA` and `USE CATALOG` for tag assignment. The audit did not apply any tag. Do not attempt native certification on Metric Views or Pages until the capability discrepancy is resolved.
 
 ## 6. Remediation sequence
 
