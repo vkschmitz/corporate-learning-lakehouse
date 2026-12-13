@@ -2,15 +2,15 @@
 
 ## 1. Purpose and scope
 
-This document records the target organization for the existing Gaming & Academic Analytics workload currently found in `workspace.learning_analytics`. It complements, but does not silently replace, the core Corporate Learning Lakehouse starter pipeline documented in [Architecture](../architecture.md).
+This document records the target organization for the existing Gaming & Academic Analytics workload reported in `workspace.learning_analytics`. It complements, but does not silently replace, the core Corporate Learning Lakehouse starter pipeline documented in [Architecture](../architecture.md).
 
 The target is a schema-per-layer organization in one Unity Catalog catalog. Unity Catalog uses the three-level namespace `catalog.schema.object`; schemas are siblings, not nested folders.
 
-This is an approved design target, not evidence that the Databricks migration has completed. Record actual execution evidence in [Implementation Status](../delivery/implementation_status.md).
+This is an approved design target, not evidence that the Databricks migration has completed. Record actual execution evidence in [Implementation Status](../delivery/implementation_status.md) and reconcile assets in the [Asset Inventory](asset_inventory.md).
 
 ## 2. Current inventory reported from the workspace
 
-The current schema `workspace.learning_analytics` contains 24 objects across multiple responsibilities:
+The current schema `workspace.learning_analytics` was reported to contain 24 objects across multiple responsibilities:
 
 | Responsibility | Reported objects |
 |---|---|
@@ -23,7 +23,7 @@ The current schema `workspace.learning_analytics` contains 24 objects across mul
 | Semantic layer | `gaming_academic_metric_view` |
 | Quality / observability | `quality_gaming_academic_checks`, `pipeline_observability_metrics`, `pipeline_observability_summary` |
 
-This inventory is user/Genie-reported and should be revalidated against the live workspace before migration or deletion.
+This inventory is user/Genie-reported and must be revalidated against the live workspace before migration or deletion. See the [Asset Inventory](asset_inventory.md).
 
 ## 3. Target Unity Catalog organization
 
@@ -37,7 +37,7 @@ Target catalog: `workspace`.
 | `workspace.learning_serving` | Consumption and semantic interface | SQL views and Metric Views, where supported |
 | `workspace.learning_ops` | Data quality, pipeline monitoring and operational evidence | Quality and observability tables/views |
 
-The schema communicates the technical responsibility, so layer prefixes should be removed from object names where the rename is safe and unambiguous. For example, `silver_gaming_academic_clean` becomes `gaming_academic_clean` inside `learning_silver`; `gold_grades_by_genre` becomes `grades_by_genre` inside `learning_gold`.
+The schema communicates technical responsibility, so layer prefixes should be removed from object names where the rename is safe and unambiguous. For example, `silver_gaming_academic_clean` becomes `gaming_academic_clean` inside `learning_silver`; `gold_grades_by_genre` becomes `grades_by_genre` inside `learning_gold`.
 
 Do not use nested schema notation such as `workspace.learning.silver`. It is not a valid Unity Catalog namespace.
 
@@ -61,10 +61,10 @@ For this project, apply the official Domain/Subdomain association only to approv
 | Gold production tables | Yes, after business-purpose and ownership validation |
 | Serving views / Metric Views | Associate only when they expose approved production Gold business assets and have a clear business owner |
 | Dashboards | Associate when they are governed business products whose authoritative data sources are approved Gold production assets |
-| Genie Spaces | Associate when their governed instructions and attached data assets are based on approved Gold production assets |
+| Genie Agents | Associate when their governed instructions and attached data assets are based on approved Gold production assets |
 | Quality and observability assets | Keep in operational governance; do not classify as business consumption assets by default |
 
-A dashboard or Genie Space does not become a Gold asset because it consumes Gold. Its association is a discovery relationship to the relevant business Domain/Subdomain, justified by its governed production data sources.
+A dashboard or Genie Agent does not become a Gold asset because it consumes Gold. Its association is a discovery relationship to the relevant business Domain/Subdomain, justified by its governed production data sources.
 
 For Gaming & Academic Analytics, choose the Domain/Subdomain according to the real business purpose and data meaning. Do not reuse Corporate Learning subdomains such as Data Literacy or AI Enablement unless the asset actually represents those capabilities.
 
@@ -77,19 +77,51 @@ For Gaming & Academic Analytics, choose the Domain/Subdomain according to the re
 5. Recreate SQL views and Metric Views with fully qualified references to the new schemas; validate definitions and grants.
 6. Update dashboard datasets and SQL references; test each dashboard.
 7. Update the eight project notebooks and validate them end to end.
-8. Reattach the new production data assets to the Gaming Academic Genie Space and run its evaluation questions.
+8. Reattach the new production data assets to the Gaming Academic Genie Agent and run its evaluation questions.
 9. Validate row counts, schemas, quality checks, lineage, permissions and downstream results.
 10. Retain the old objects until the new path is verified and consumers have migrated. Delete old objects only after explicit approval and a documented rollback window.
 
 A table rename/move must not be described as preserving all history, metadata, grants or dependencies without verification in the target workspace. Use the live operation result and post-migration checks as evidence.
 
-## 6. Git versioning boundary
+## 6. Genie Agent issue: unresolved legacy resource references
+
+The user reported a warning from the Gaming Academic Performance Assistant stating that these identifiers do not exist:
+
+- `workspace.learning_analytics.dashboard_performance_distribution`
+- `workspace.learning_analytics.dashboard_sleep_grade_analysis`
+- `workspace.learning_analytics.dashboard_study_gaming_matrix`
+- `workspace.learning_analytics.dashboard_gaming_profile_distribution`
+- `workspace.learning_analytics.dashboard_executive_summary`
+
+This establishes that the configured references are unresolved at those exact identifiers. It does not establish whether similarly named assets exist elsewhere or whether the names refer to dashboards rather than Unity Catalog tables/views.
+
+Required remediation:
+1. Inspect the Genie Agent's configured Sources.
+2. Search Unity Catalog for each exact name and record the object type and fully qualified identifier.
+3. Search Databricks workspace dashboard resources separately.
+4. Map a legacy reference only to a verified, queryable table, view or Metric View when the Genie Agent needs it as a data source.
+5. Keep dashboards as separate consumption assets and validate their underlying datasets.
+6. Do not mechanically replace `learning_analytics` with `learning_serving`.
+7. Remove or replace stale references only after reviewing the proposed mapping and dependencies.
+8. Re-run the evaluation set and record generated SQL, results and visualization checks.
+
+The five reported names and their verification state are tracked in [Asset Inventory](asset_inventory.md). Current replacement locations are **not yet verified**.
+
+### Temporal analysis constraint
+
+The agent was also reported to fail on a request to compare results across months in the current year. Before configuring a monthly comparison, inspect the source schema and data coverage for a meaningful observation date or timestamp. If the dataset is cross-sectional and lacks a valid time dimension, the request is unsupported. Do not fabricate dates or present category comparisons as monthly trends.
+
+Use [Genie Evaluation Set](../consumption/genie_evaluation.md) to record the temporal support check and alternative valid questions.
+
+## 7. Git versioning boundary
 
 The repository is the versioned source of truth for committed code and documentation. Workspace-only notebooks are not automatically versioned here.
 
 The initial documentation update records the target architecture and governance rules. The eight Gaming & Academic notebooks should be added under `notebooks/gaming-academic/` only after they are exported/reviewed and their Git ownership is agreed. Avoid maintaining two divergent editable copies.
 
-## 7. Completion evidence
+Version the Metric View definition, SQL queries and dashboard definition where export is supported and the artifact is reviewed. Do not commit data extracts until source license, redistribution rights, privacy and data provenance are confirmed. A Bronze table export is not automatically equivalent to the original source file.
+
+## 8. Completion evidence
 
 Mark the migration complete only after recording:
 - Actual catalog and schema names.
@@ -100,5 +132,6 @@ Mark the migration complete only after recording:
 - Permissions and lineage checks.
 - Workspace run links or equivalent evidence.
 - Approval and date for any retired objects.
+- Git commit references for exported and reviewed source artifacts.
 
-Until then, this document describes the target state, not a completed migration.
+Until then, this document describes the target state and known issues, not a completed migration.
