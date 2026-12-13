@@ -50,9 +50,12 @@ Pages represent concepts that can span multiple tables. Do not use a Page as a s
 Wikis document one table each. They are distinct from Pages: a Wiki documents one table; a Page defines a business concept that can span many assets.
 
 Drafts are available under [governance/table_wikis](table_wikis/):
+- [dim_learner](table_wikis/dim_learner.md)
 - [dim_course](table_wikis/dim_course.md)
 - [fact_enrollment](table_wikis/fact_enrollment.md)
 - [fact_learning_event](table_wikis/fact_learning_event.md)
+- [fact_feedback](table_wikis/fact_feedback.md)
+- [mart_course_feedback](table_wikis/mart_course_feedback.md)
 - [mart_course_performance](table_wikis/mart_course_performance.md)
 - [mart_learning_engagement](table_wikis/mart_learning_engagement.md)
 
