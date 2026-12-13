@@ -149,3 +149,11 @@ Therefore:
 ## 11. Implementation status
 
 Starter code and deployment configuration are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is evidenced as deployed. See [Implementation Status](delivery/implementation_status.md).
+
+## 12. Gaming & Academic workspace migration target
+
+A separate Gaming & Academic Analytics workload has a documented schema-per-layer target under the existing workspace catalog: `learning_bronze`, `learning_silver`, `learning_gold`, `learning_serving` and `learning_ops`. This is a separate workspace migration target and does not silently change the starter pipeline's `dev_learning.bronze/silver/gold` namespace.
+
+For this workload, official Domain/Subdomain associations are reserved for approved business assets in the production Gold boundary. Serving views, dashboards and Genie Spaces may be associated only when they are governed consumption assets based on approved Gold production data. Bronze, Silver, development Gold and operational assets are not assigned the production business taxonomy by default.
+
+See [Gaming & Academic Workspace Migration Target](architecture/gaming_academic_workspace_migration.md). This is a target design; do not treat it as evidence of completed workspace changes.
