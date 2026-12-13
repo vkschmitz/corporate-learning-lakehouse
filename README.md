@@ -1,10 +1,10 @@
 # Corporate Learning Lakehouse
 
-A portfolio project for designing a corporate learning analytics platform using Lakehouse architecture, Azure Databricks, PySpark, SQL and Unity Catalog governance concepts.
+A portfolio project for designing a corporate learning analytics platform using Lakehouse architecture, Azure Databricks, PySpark, SQL and Unity Catalog governance.
 
-The project connects **Corporate Learning, Data Literacy and AI Enablement** to a governed analytical foundation. Its primary current data domain is Learning Operations, represented by synthetic learners, courses, enrollments, learning events and feedback.
+The project connects **Corporate Learning, Data Literacy and AI Enablement** to a governed analytical foundation. Its current source data represents Learning Operations through synthetic learners, courses, enrollments, learning events and feedback.
 
-> **Project status:** the repository currently contains synthetic source CSVs and architecture/documentation assets. Executable Databricks pipelines, deployed Delta tables, Unity Catalog configuration, dashboards and a live Genie Space are not included unless explicitly identified as implemented in the implementation status document.
+> **Implementation status:** source CSVs, documentation, starter PySpark notebooks, SQL scripts, local contract tests, GitHub Actions workflow and a Databricks Asset Bundle are committed. They have not yet been executed or deployed in an Azure Databricks workspace. See [Implementation Status](docs/delivery/implementation_status.md).
 
 ## Business questions
 
@@ -38,51 +38,84 @@ The project separates two complementary models:
 
 The initial target pattern is one environment-specific catalog such as `dev_learning`, with `bronze`, `silver` and `gold` schemas. Business discovery taxonomy is Corporate Learning > Learning Operations, Data Literacy and AI Enablement. The current CSVs belong to Learning Operations; the other subdomains require additional sources.
 
-See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.md), and the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
+See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.md), the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md) and the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
+
+## Implemented starter artifacts
+
+| Layer | Artifact | Responsibility |
+|---|---|---|
+| Bootstrap | `sql/00_environment_setup.sql` | Catalog, schemas and landing volume |
+| Bronze | `notebooks/01_bronze_ingestion.py` | Full-refresh CSV ingestion with metadata |
+| Silver | `notebooks/02_silver_standardization.py` | Standardized, typed Delta entities |
+| Quality | `notebooks/03_quality_checks.py` | Blocking checks and persisted quality results |
+| Gold | `notebooks/04_gold_models.py` | Dimensions, facts and analytical marts |
+| Consumption | `sql/10_gold_consumption_views.sql` | Ordinary SQL consumption views |
+| Semantics | `sql/20_metric_views.sql` | Unity Catalog Metric Views |
+| Automation | `databricks.yml` | Databricks Asset Bundle job |
+| Tests | `tests/test_raw_contracts.py` | Local source data contract tests |
+| CI | `.github/workflows/quality-checks.yml` | Automated tests on push and pull request |
+
+The Bronze starter is full refresh only. Incremental ingestion, CDC, schema evolution, quarantine and production observability are future hardening tasks.
+
+## Run local source tests
+
+From the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions is configured to run the same tests on pushes to `main` and pull requests.
+
+## Deploy to Azure Databricks
+
+1. Review and execute `sql/00_environment_setup.sql` with an authorized principal.
+2. Upload the five CSVs from `data/raw/` to `/Volumes/dev_learning/bronze/landing/raw/`.
+3. Authenticate the Databricks CLI to the target workspace.
+4. From the repository root, validate and deploy the bundle:
+
+```bash
+databricks bundle validate -t dev
+databricks bundle deploy -t dev
+databricks bundle run learning_lakehouse_pipeline -t dev
+```
+
+5. Inspect `dev_learning.gold.data_quality_results` and validate Gold outputs.
+6. Run the SQL consumption and Metric View scripts after the pipeline succeeds and workspace feature requirements are confirmed.
+7. Configure Domains, Subdomains, Pages, table Wikis, classification tags and access controls using the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md).
+
+Deployment requires a configured Azure Databricks workspace and appropriate permissions. No credentials or tokens belong in this repository.
 
 ## Repository structure
 
 ```text
 corporate-learning-lakehouse/
-├── assets/                 # Diagrams and implementation evidence
-├── data/
-│   ├── raw/                # Synthetic source CSVs
-│   ├── process/            # Reserved intermediate outputs
-│   └── curated/            # Reserved curated extracts
-├── docs/
-│   ├── business/           # Business context, model and metrics
-│   ├── engineering/        # Medallion, quality, SQL and observability
-│   ├── governance/         # Governance, semantics and certification policy
-│   ├── consumption/        # BI, semantic layer and Genie
-│   └── delivery/           # Implementation status
-├── notebooks/              # Reserved for executable Databricks notebooks
-├── scripts/                # Helper scripts
-├── sql/                    # SQL models and DDL
-└── tests/                  # Automated tests
+├── .github/workflows/       # CI checks
+├── assets/                  # Diagrams and implementation evidence
+├── data/raw/                # Synthetic source CSVs
+├── data/process/            # Reserved intermediate outputs
+├── data/curated/            # Reserved curated extracts
+├── databricks/resources/    # Asset Bundle job definitions
+├── docs/                    # Business, engineering, governance and consumption docs
+├── notebooks/               # PySpark pipeline notebooks
+├── sql/                     # Bootstrap, consumption and Metric View SQL
+└── tests/                   # Local source contract tests
 ```
-
-## How to explore
-
-1. Start with [Architecture](docs/architecture.md).
-2. Review the [Business Context](docs/business/business_context.md) and [Data Model](docs/business/data_model.md).
-3. Review the [Unity Catalog governance model](docs/governance/data_governance.md).
-4. Explore [Domains, Pages, Wikis, Tags and Metric Views](docs/governance/unity_catalog_semantics.md).
-5. Review the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
-6. Check [Implementation Status](docs/delivery/implementation_status.md) to distinguish design from working implementation.
 
 ## Roadmap
 
-- [ ] Validate source schemas and data contracts.
-- [ ] Implement Bronze ingestion.
-- [ ] Implement Silver standardization and data quality tests.
-- [ ] Build Gold facts, dimensions and marts.
-- [ ] Configure Unity Catalog catalogs, schemas, ownership and access.
-- [ ] Configure Domains and Subdomains, Pages, table Wikis and approved tags.
-- [ ] Implement Metric Views from validated business definitions.
-- [ ] Publish AI/BI dashboards.
-- [ ] Configure and evaluate Databricks Genie.
-- [ ] Add AI adoption, competency and outcome data only when reliable sources exist.
-- [ ] Apply native certification status only to assets that pass the documented approval criteria.
+- [x] Commit starter Bronze/Silver/Quality/Gold code.
+- [x] Commit local source contract tests and CI workflow.
+- [x] Commit Databricks Asset Bundle job definition.
+- [x] Document certification policy and Unity Catalog Semantics setup.
+- [ ] Confirm GitHub Actions test run.
+- [ ] Validate and deploy the Databricks Asset Bundle.
+- [ ] Execute pipeline and verify Delta outputs.
+- [ ] Configure Domains, Subdomains, Pages, Wikis and classification tags.
+- [ ] Create and query Metric Views.
+- [ ] Publish dashboards and configure/evaluate Genie.
+- [ ] Apply native certification status only to approved assets.
+- [ ] Add production-grade incremental ingestion, quarantine, monitoring and infrastructure automation.
 
 ## Author
 
