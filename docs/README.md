@@ -22,6 +22,7 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 ## Governance
 - [Data Governance and Unity Catalog Operating Model](governance/data_governance.md)
 - [Unity Catalog Semantics: Domains, Pages, Wikis, Tags and Metric Views](governance/unity_catalog_semantics.md)
+- [Data Asset Certification and Deprecation Policy](governance/data_asset_certification.md)
 
 ## Consumption
 - [BI and Dashboards](consumption/bi_dashboards.md)
