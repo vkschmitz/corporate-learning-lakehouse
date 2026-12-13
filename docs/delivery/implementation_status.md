@@ -83,8 +83,8 @@ See [Gaming & Academic Workspace Migration](../architecture/gaming_academic_work
 | Custom tags | 0 tags applied | Apply only after classification and scope approval |
 | Table grants | 0 explicit table grants reported | Review effective ownership and group-based least privilege |
 | Schema privileges | Factory defaults only reported | Validate access model before broader consumption |
-| Domains / Subdomains | Not configured | Documented model only |
-| Pages | 8 drafts, not published | Publish only after business definition and owner/steward review |
+| Domains / Subdomains | Only default General Domain reported; project taxonomy not created | Create Corporate Learning and three Subdomains after live inventory and feature/permission checks; DEV asset association remains a policy decision |
+| Pages | 8 repository drafts, not published | Bulk-import or use supported workspace workflow after checking duplicates; retain draft status until owners/stewards approve definitions |
 | Table Wikis | Audit reports 7 drafts, not published; repository contains 8 Wiki draft files | Reconcile workspace draft count; publish only after table grain, source and ownership review |
 | Certification | No assets certified | Correct; certification requires explicit approval and evidence |
 | DEV / PRD boundary | Not implemented | Do not treat `workspace` as production; define a separate boundary before production release |
@@ -141,9 +141,8 @@ These are owner-reported workspace execution results. This repository update rec
 2. Update the agent instruction to prefer governed Metric Views for GL-001 and GL-006 where the required measure is available, then rerun the relevant regression cases.
 3. Preserve exportable evidence for the eight Gold tables, both Metric Views, Genie Agent configuration, pipeline run and evaluation runs.
 4. Reconcile repository documentation and commit reviewed workspace artifacts/configuration where export is supported.
-5. Configure and validate Domains, Subdomains, Pages, table Wikis and classification tags within the approved environment boundary.
-6. Define DEV/PRD isolation, group-based least-privilege grants, ownership and certification approval workflow.
-7. Design job scheduling, monitoring, alerting and operational ownership before production release.
+5. Create the Corporate Learning Domain and three Subdomains after read-only discovery; import the eight Pages using the supported bulk workflow, preserving draft status where approvals are missing.\n6. Resolve the documented DEV-versus-PRD policy before associating any `dev_learning` assets; do not attach `data_quality_results` or unsupported asset types by default.\n7. Configure and validate Table Wikis and classification tags within the approved environment boundary.
+8. Define DEV/PRD isolation, group-based least-privilege grants, ownership and certification approval workflow.\n9. Design job scheduling, monitoring, alerting and operational ownership before production release.
 
 ## Evidence standard
 
