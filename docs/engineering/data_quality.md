@@ -2,49 +2,44 @@
 
 ## Purpose
 
-Define validation rules that protect the reliability of learning analytics. Quality results should be recorded with rule identifier, execution time, affected dataset, issue count and status.
+Protect the reliability of learning analytics with executable checks, persisted results and clear publication gates.
 
-## Quality dimensions and starter rules
+## Implemented starter artifact
+
+[notebooks/03_quality_checks.py](../../notebooks/03_quality_checks.py) runs after Silver standardization. It evaluates primary-key completeness and uniqueness, foreign-key integrity, rating range, non-negative durations, enrollment status domain and completion-date consistency.
+
+Results are appended to `<catalog>.gold.data_quality_results` with run ID, check ID, dataset, rule, severity, evaluated record count, issue count, status and timestamp.
+
+Critical failures raise an exception and stop the Databricks job before Gold publication.
+
+## Starter rules
 
 | Dimension | Rule | Severity |
 |---|---|---|
-| Completeness | Required primary keys are not null | Error |
-| Uniqueness | Primary keys are unique within each entity | Error |
-| Validity | rating is within the documented scale 1 to 5 | Error |
-| Validity | duration_hours and duration_minutes are non-negative | Error |
-| Referential integrity | enrollment user_id and course_id exist | Error |
-| Referential integrity | event and feedback references resolve | Error |
-| Consistency | completed enrollment has a completion_date | Error or review, depending on source contract |
-| Consistency | completion_date is not earlier than enrollment_date | Error |
-| Domain conformity | enrollment status belongs to the approved list | Error |
-| Timeliness | source freshness meets the agreed refresh expectation | Warning |
+| Completeness and uniqueness | Primary key is non-null and unique | Error |
+| Validity | Rating is between 1 and 5 | Error |
+| Validity | Durations are non-negative | Error |
+| Referential integrity | User and course references resolve | Error |
+| Consistency | Completed enrollment has completion_date | Error |
+| Consistency | completion_date is not before enrollment_date | Error |
+| Domain conformity | Enrollment status is approved | Error |
 
-## Quality result schema
+## Test layers
 
-Recommended fields:
-- check_id
-- dataset_name
-- rule_name
-- quality_dimension
-- severity
-- records_evaluated
-- issue_count
-- status
-- checked_at
-- run_id
+1. Local source contract tests validate the CSV files before ingestion.
+2. Databricks quality checks validate typed Silver tables and relationships.
+3. Future production controls should add freshness, schema drift, volume anomalies, accepted thresholds, quarantine and trend monitoring.
 
 ## Operating model
 
 1. Data owner approves business rules and acceptable thresholds.
 2. Technical steward implements and maintains checks.
-3. Failed critical checks block publication to Gold.
-4. Warnings are visible to consumers with documented exceptions.
+3. Failed critical checks block Gold publication.
+4. Warnings and exceptions are visible to consumers.
 5. Repeated failures create an issue with an owner and target resolution date.
-
-## Important distinction
 
 A quality check can establish structural validity, not that a metric is meaningful or that a learning intervention was effective.
 
-## Implementation status
+## Status
 
-Rules and operating approach documented. Automated tests and a persisted quality results table are not present yet.
+Local test code and a Databricks quality notebook are committed. CI and workspace execution results must be confirmed from actual workflow/job runs before this control is considered operational.
