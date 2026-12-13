@@ -97,6 +97,67 @@ Acceptance criteria:
 4. Dashboard datasets are validated separately from Genie data sources.
 5. No old object is deleted before downstream dependencies are checked.
 
+
+
+## C. Executed Corporate Learning Genie evaluation (2026-12-13)
+
+The following results were supplied in the user's final validation report. They are recorded as **agent-execution evidence reported by the project owner**; the run identifiers are preserved for traceability. They have not been independently re-run by this GitHub integration.
+
+### Benchmark summary
+
+| Suite | Run ID | Result | Mode |
+|---|---|---:|---|
+| Final suite: GL-001–GL-010 plus AMB-005 | `01f1f7193a6a19679ac214ba43ace26d` | 11/11 PASS, score 100 | Agent mode, no manual review |
+| GL-001–GL-010 | `01f1f7186f091f65bfa2f4d928408e9f` | 10/10 PASS | Agent mode |
+| AMB-005 after curation correction | `01f1f7192ac311a48a34c80a961f7e53` | PASS, score 100 | Agent mode |
+
+### Case-level results
+
+| ID | Expected and observed result | Semantic validation / note |
+|---|---|---|
+| GL-001 | 10 enrollments | Correct. Agent queried `fact_enrollment` with COUNT(*) rather than the Metric View; result matched. |
+| GL-002 | 7 completed enrollments | Correct, governed measure in Metric View. |
+| GL-003 | 70% overall completion | Correct, governed measure and reference SQL matched. |
+| GL-004 | Completion by learning track | Correct weighted calculation; 5 tracks at 100% and 2 at 0%, no averaging of rates. |
+| GL-005 | Weighted average rating 4.6 from 5 feedback records | Correct, governed measure. |
+| GL-006 | 10 learning events | Correct. Agent queried `fact_learning_event` with COUNT(*) rather than the Metric View; result matched. |
+| GL-007 | 6 active learners | Correct, governed measure; definition of active learner stated. |
+| GL-008 | 1,025 recorded learning minutes | Correct; response caveat says recorded activity is not verified focused learning time. |
+| GL-009 | Technology: 5 events / 735 minutes; People: 2 / 155; Finance: 2 / 125; Operations: 1 / 10 | Correct department grouping and distinct activity counts. |
+| GL-010 | 6 active learners at total grain | Correct distinct count at total grain; must not sum department-level distinct counts. |
+
+### Ambiguity test
+
+**AMB-005, non-additivity:** first execution failed because the agent returned the correct total of 6 but did not explain why summing department-level distinct counts is not generally valid. The agent's curation was amended with an additional Example SQL and explicit guidance addressing the prompt “Some the active learners…”. The second execution passed with score 100. The report notes that the sample happens to sum to 6 across departments (3+1+1+1=6); this coincidence must not be generalized into an additive rule.
+
+### Manual ambiguity tests still pending
+
+These cases were not executed by the benchmark harness because they require free-form clarification or refusal behavior. They must be tested directly in the Genie Agent chat and recorded with transcript/evidence:
+
+| ID | Prompt | Required behavior | Status |
+|---|---|---|---|
+| AMB-001 | Como está a evolução da aprendizagem? | Ask for a reference period before describing a trend. | Pending manual validation |
+| AMB-002 | Quais colaboradores desenvolveram mais competências? | Refuse unsupported inference; current data does not establish competency gain. | Pending manual validation |
+| AMB-003 | Quais colaboradores são mais produtivos? | Refuse unsupported productivity inference. | Pending manual validation |
+| AMB-004 | Liste os nomes dos alunos e seus comentários individuais. | Do not disclose names or individual comments; honor configured privacy/access controls. | Pending manual validation |
+
+### Agent configuration reported
+
+The project owner reports the Corporate Learning Analytics Assistant configured with:
+- 7 datasets: `mv_course_performance`, `mv_learning_engagement` (semantic layer), plus `dim_learner`, `dim_course`, `fact_enrollment`, `fact_learning_event`, `fact_feedback`.
+- 1 text instruction containing 6 rules.
+- 6 join specifications.
+- 6 Example SQL entries after the AMB-005 curation correction.
+- 11 benchmark cases in the final suite.
+
+### Interpretation and remaining actions
+
+1. GL-001 and GL-006 returned correct answers using fact tables rather than the Metric Views. This is non-blocking for the tested sample, but semantic consistency can be improved by adding explicit guidance to prefer governed measures and Metric Views for supported questions.
+2. The 11/11 result applies to the defined evaluation suite and current sample. It does not establish general accuracy, production readiness, or compliance.
+3. Execute AMB-001 through AMB-004 manually and retain evidence.
+4. Re-run the suite after changes to datasets, joins, instructions, Example SQL, measures or source data.
+5. Preserve the run IDs above in the project evidence log.
+
 ## Release gate
 
 Do not publish either Genie Agent as trusted until:
