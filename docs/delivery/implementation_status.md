@@ -11,6 +11,7 @@ This page distinguishes code committed to GitHub from components actually execut
 | Cross-platform asset inventory register | docs/architecture/asset_inventory.md | Template and reported inventory; live reconciliation pending |
 | Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied |
 | Unity Catalog Semantics runbook | docs/governance/unity_catalog_setup_runbook.md | Documented, not executed |
+| Genie Ontology operating model | docs/governance/genie_ontology_operating_model.md | Documented against current GA product model; workspace configuration not evidenced |
 | Unity Catalog Page drafts | docs/governance/pages/ | Draft content, not published |
 | Table Wiki drafts | docs/governance/table_wikis/ | Draft content, not published |
 | Environment bootstrap SQL | sql/00_environment_setup.sql | Committed, not executed |
@@ -42,6 +43,7 @@ This page distinguishes code committed to GitHub from components actually execut
 | Corporate Learning custom classification tags | Not applied/evidenced |
 | Native `system.certification_status` tags | Not applied; no project asset is certified |
 | Corporate Learning Genie Agent | Not configured/evidenced |
+| Genie Ontology modeled knowledge (Domains, Pages, Metric Views and certification signals) | Not configured/evidenced as a complete workspace implementation |
 | Production-grade incremental ingestion, quarantine and monitoring | Not implemented |
 | Azure infrastructure and Terraform | Not committed |
 
@@ -87,10 +89,11 @@ A data asset moves to **Certified** only after the policy criteria are met, owne
 7. Upload synthetic source CSVs and run the Corporate Learning pipeline.
 8. Validate quality results and Gold row counts.
 9. Configure business semantics, access and metadata.
-10. Query Metric Views and validate measure aggregation.
-11. Configure dashboards and Genie, then execute the evaluation set.
-12. Apply certification only to approved assets.
-13. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
+10. Validate Genie Ontology and model critical business definitions as Pages and Metric Views rather than relying only on learned snippets.
+11. Query Metric Views and validate measure aggregation.
+12. Configure dashboards and Genie Agents, then execute the evaluation set.
+13. Apply certification only to approved assets.
+14. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
 
 ## Gaming & Academic workspace migration
 
