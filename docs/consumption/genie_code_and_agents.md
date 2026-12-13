@@ -139,3 +139,41 @@ A Genie Code interaction is not itself deployment evidence. Only reproducible wo
 > For each test, record prompt, full answer, pass/fail, reason and any leakage or unsupported inference. If a response fails, diagnose and propose the smallest correction. Do not apply changes or rerun benchmarks until the correction is approved.
 >
 > **Execution boundary:** Do not modify the agent, instructions, Example SQLs, datasets, joins, Metric Views or permissions in this task. Return the evidence and proposed patch first. Do not claim the tests passed unless they were actually executed in the agent chat.
+
+
+## Prompt template: execute Corporate Learning Domain, Subdomains, Pages and complete Gold association
+
+> You are operating in the Azure Databricks workspace for vkschmitz/corporate-learning-lakehouse. Read these GitHub files before acting: docs/governance/data_governance.md, docs/governance/unity_catalog_setup_runbook.md, all Markdown files in docs/governance/pages/, all Table Wiki drafts in docs/governance/table_wikis/, and docs/delivery/implementation_status.md.
+>
+> **User-approved scope:** create the business Domain Corporate Learning and its three Subdomains Learning Operations, Data Literacy, and AI Enablement. Associate every eligible asset currently in dev_learning.gold with Corporate Learning > Learning Operations. This is an explicit project-scoped DEV exception. Do not associate Bronze or Silver assets. Do not treat DEV as production.
+>
+> **Step 1, inspect and reconcile:**
+> 1. Inventory existing Domains and Subdomains, including IDs, parent relationships, descriptions and permissions. Do not create duplicates. The previously reported state was only the default General Domain; verify live.
+> 2. Inventory every object in dev_learning.gold, including tables and views. Return exact fully qualified name, object type, columns, row count where safe, grain, business key, lineage/source and analytical or operational role.
+> 3. Reconcile the live inventory with the report of eight Gold tables (seven business/analytical assets plus data_quality_results) and the eight Table Wiki drafts in GitHub. The live workspace is authoritative for object existence. Do not assume Wiki filenames are the complete Gold inventory.
+> 4. Inventory both Metric Views (mv_course_performance, mv_learning_engagement) and the Corporate Learning Analytics Assistant. Treat them as semantic/consumption assets, not Gold tables. Confirm whether Domains/Subdomains support associating these object types.
+> 5. Inspect supported Page import mechanisms and whether Bulk import pages is available. Inspect existing Pages to prevent duplicates.
+>
+> **Step 2, create taxonomy:** create exactly one Domain named Corporate Learning if absent, and exactly three child Subdomains: Learning Operations, Data Literacy and AI Enablement. Keep Data Literacy and AI Enablement empty of asset associations for now.
+>
+> **Step 3, associate ALL Gold assets:** associate 100% of eligible tables/views in dev_learning.gold with Corporate Learning > Learning Operations, including data_quality_results as an operational quality asset. Do not omit any Gold object because it lacks a Wiki draft. If an object type is unsupported, report it with platform evidence. Associate Metric Views and Genie Agent only if supported, and report them separately. Do not add tags, grants, masks, certifications or alter table data as a side effect.
+>
+> **Step 4, create/update all eight Pages:** Corporate Learning Overview, Learner, Course, Enrollment, Course Completion, Active Learner, Learning Engagement and Learning Feedback. Prefer supported bulk import. Check for existing Pages and update rather than duplicate. Preserve business definitions and caveats from GitHub.
+>
+> Link Pages to Gold assets using the supported related-assets capability. Initial mapping, to be validated against live schema and lineage:
+> - Corporate Learning Overview: every live Gold asset, including data_quality_results; both Metric Views if supported.
+> - Learner: dim_learner, fact_enrollment, fact_learning_event, fact_feedback, mart_learning_engagement.
+> - Course: dim_course, fact_enrollment, fact_learning_event, fact_feedback, mart_course_performance, mart_course_feedback.
+> - Enrollment: fact_enrollment, dim_learner, dim_course.
+> - Course Completion: fact_enrollment, dim_course, mart_course_performance, and the completion measure in mv_course_performance if defined there.
+> - Active Learner: dim_learner, fact_learning_event, mart_learning_engagement, and the active learner measure in mv_learning_engagement.
+> - Learning Engagement: fact_learning_event, dim_learner, dim_course, mart_learning_engagement, and relevant measures in mv_learning_engagement.
+> - Learning Feedback: fact_feedback, dim_course, mart_course_feedback, and the weighted rating measure in mv_course_performance only if actually defined there.
+>
+> If live Gold names differ or additional objects exist, update the mapping so every live Gold asset is linked at least once. Overview must link all Gold assets. Do not invent missing tables or columns. If Pages cannot natively link an asset type, report that limitation and include a fully qualified reference in Page content without claiming a native relationship.
+>
+> **Step 5, Table Wikis:** ensure every live Gold table has a corresponding Wiki draft/publication where supported. Reconcile the existing eight drafts to live inventory. Create missing documentation from observed metadata only; flag stale drafts. Do not publish uncertain definitions or invent owners.
+>
+> **Step 6, verification:** return Domain ID, three Subdomain IDs and parent IDs, Page IDs/titles/statuses, Page-to-asset matrix and complete Gold association inventory. Prove completeness by comparing total eligible Gold objects with associated Gold objects. Itemize unsupported objects. Report Metric Views and Genie separately. Include errors and owner/steward gaps. Update implementation status only with verified results.
+>
+> **Execution constraints:** you are authorized to create the Domain, Subdomains, Pages and Domain associations described above. Do not create catalogs/schemas/tables, alter data, change grants, apply sensitivity tags, certify assets, delete objects, modify the Genie Agent or modify Metric View definitions. Stop if an action requires any of those changes and request approval. Preserve existing assets and avoid destructive operations.
