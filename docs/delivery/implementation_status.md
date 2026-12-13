@@ -141,8 +141,11 @@ These are owner-reported workspace execution results. This repository update rec
 2. Update the agent instruction to prefer governed Metric Views for GL-001 and GL-006 where the required measure is available, then rerun the relevant regression cases.
 3. Preserve exportable evidence for the eight Gold tables, both Metric Views, Genie Agent configuration, pipeline run and evaluation runs.
 4. Reconcile repository documentation and commit reviewed workspace artifacts/configuration where export is supported.
-5. Create the Corporate Learning Domain and three Subdomains after read-only discovery; import the eight Pages using the supported bulk workflow, preserving draft status where approvals are missing.\n6. Resolve the documented DEV-versus-PRD policy before associating any `dev_learning` assets; do not attach `data_quality_results` or unsupported asset types by default.\n7. Configure and validate Table Wikis and classification tags within the approved environment boundary.
-8. Define DEV/PRD isolation, group-based least-privilege grants, ownership and certification approval workflow.\n9. Design job scheduling, monitoring, alerting and operational ownership before production release.
+5. Create the Corporate Learning Domain and three Subdomains after read-only discovery; import the eight Pages using the supported bulk workflow, preserving draft status where approvals are missing.
+6. Resolve the documented DEV-versus-PRD policy before associating any `dev_learning` assets; do not attach `data_quality_results` or unsupported asset types by default.
+7. Configure and validate Table Wikis and classification tags within the approved environment boundary.
+8. Define DEV/PRD isolation, group-based least-privilege grants, ownership and certification approval workflow.
+9. Design job scheduling, monitoring, alerting and operational ownership before production release.
 
 ## Evidence standard
 
