@@ -129,6 +129,10 @@ VK Schmitz
 
 Focus: Data Governance, Data Literacy, AI Enablement, corporate learning and data platforms.
 
+## AI Governance Blueprint
+
+A companion governance project is included in [ai-governance-blueprint/](ai-governance-blueprint/). It contains an AI governance framework, lifecycle controls, risk assessment, RACI, Azure and Databricks reference architecture, monitoring and incident guidance, and reusable inventory and system-card templates. It is a reference blueprint, not an approved corporate policy or a deployed control environment.
+
 ## Gaming & Academic workspace architecture
 
 The Gaming & Academic Analytics workload has a separate documented migration target using sibling Unity Catalog schemas: `learning_bronze`, `learning_silver`, `learning_gold`, `learning_serving` and `learning_ops`. This target does not replace the core starter pipeline's `dev_learning` catalog model.
