@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide maps the business knowledge model for Corporate Learning to Unity Catalog Semantics in Azure Databricks. These capabilities complement the technical object hierarchy. They do not replace catalogs, schemas, tables or permissions.
+This guide maps the Corporate Learning business knowledge model to Unity Catalog Semantics in Azure Databricks. These capabilities complement the technical object hierarchy. They do not replace catalogs, schemas, tables or permissions.
 
 ## 1. Separate the two models
 
@@ -18,107 +18,72 @@ This guide maps the business knowledge model for Corporate Learning to Unity Cat
 | Corporate Learning | Data Literacy | Data learning journeys, assessments and competency evidence, when added |
 | Corporate Learning | AI Enablement | AI learning, usage adoption and outcome evidence, when added |
 
-The five current CSVs belong primarily to Corporate Learning > Learning Operations. Do not tag current tables as AI Enablement merely because the project has an AI Enablement use case. Classification should reflect the actual data content and intended business purpose.
+The five current CSVs belong primarily to Corporate Learning > Learning Operations. Do not tag current tables as AI Enablement merely because the project has an AI Enablement use case.
 
 ## 3. Pages
 
 Pages are governed business concept documents for people and Genie One to use as authoritative context.
 
-Recommended initial Pages:
+Recommended initial Pages: Corporate Learning Overview, Learner, Course, Enrollment, Active Learner, Course Completion, Learning Engagement and Learning Feedback.
 
-| Page | Definition focus | Related assets |
-|---|---|---|
-| Corporate Learning Overview | Domain scope, stakeholders, questions and boundaries | All learning assets |
-| Learner | What constitutes a learner and how learner identity is handled | users |
-| Course | Course identity, attributes and lifecycle | courses |
-| Enrollment | Enrollment grain, statuses, eligibility and lifecycle | enrollments |
-| Active Learner | Qualifying activity and reporting period | learning_events, metric views |
-| Course Completion | Authoritative completion rule and exclusions | enrollments |
-| Learning Engagement | Event semantics and duration caveats | learning_events |
-| Learning Feedback | Rating scale, response bias and free-text handling | feedback |
-
-A Page should include: business definition, purpose, scope, owner, steward, inclusion and exclusion rules, related assets, related metrics, examples and known limitations.
+Each Page should include definition, purpose, scope, owner, steward, inclusion and exclusion rules, related assets, related metrics, examples and known limitations.
 
 ## 4. Table Wikis (Beta)
 
-Wikis document an individual table's meaning, intended use and sources, and support collaboration on that documentation.
+Wikis document an individual table's meaning, intended use and sources. They are distinct from Pages: a Wiki documents one table; a Page defines a business concept that can span many assets.
 
-Use a consistent table Wiki template:
+Use a consistent Wiki template:
 - Table purpose and intended use.
 - Business owner and technical steward.
 - Grain and primary key.
-- Source system or source file.
-- Upstream and downstream lineage.
+- Source and upstream/downstream lineage.
 - Column definitions and sensitive attributes.
 - Refresh expectation.
 - Quality rules and known limitations.
 - Related Pages and Metric Views.
 
-Example: the Wiki for `gold.fact_enrollment` should state that one row represents one enrollment, identify the source enrollment entity, define completion status handling, list its learner and course relationships, and link to the Enrollment and Course Completion Pages.
+Azure Databricks currently documents Wiki support for managed, external, foreign and streaming tables. The feature is Beta and has availability/region limitations. Verify workspace availability before relying on it operationally.
 
 ## 5. Tags: classification versus certification
 
-Tags provide metadata for classification and discovery. Tags do not grant or deny access.
+Suggested custom tag vocabulary, subject to enterprise policy:
+- `business_domain=corporate_learning`
+- `business_subdomain=learning_operations`
+- `medallion_layer=bronze|silver|gold`
+- `data_sensitivity=internal|confidential|restricted`
+- `data_product=learning_analytics`
 
-Suggested custom tag vocabulary, subject to enterprise policy and workspace capabilities:
+Tags support classification and discovery. They do not grant or deny access. Enforce access with Unity Catalog grants and, where needed, row filters and column masks.
 
-| Tag key | Example values | Use |
-|---|---|---|
-| business_domain | corporate_learning | Business domain |
-| business_subdomain | learning_operations, data_literacy, ai_enablement | Business subdomain |
-| medallion_layer | bronze, silver, gold | Data processing layer |
-| data_sensitivity | internal, confidential, restricted | Sensitivity classification |
-| data_product | learning_analytics | Data product |
-| lifecycle_status | draft, validated, approved_for_certification | Internal workflow metadata, if the organization chooses to track it as a custom tag |
-
-Do not put `certified` or `deprecated` in a custom lifecycle tag as a substitute for the native Databricks certification signal. Azure Databricks provides the managed system tag `system.certification_status` with the documented values `certified` and `deprecated`. It is a separate system tag, not a user-defined tag. See the [Data Asset Certification and Deprecation Policy](data_asset_certification.md).
-
-Tags are not security controls. Enforce access with Unity Catalog grants and, where needed, row filters and column masks.
+Do not put `certified` or `deprecated` in a custom tag as a substitute for the native Databricks certification signal. Azure Databricks provides the managed system tag `system.certification_status` with documented values `certified` and `deprecated`. See the [Data Asset Certification Policy](data_asset_certification.md).
 
 ## 6. Metric Views
 
-Metric Views are reusable SQL objects for governed business KPIs. They should be introduced after the Gold model and metric definitions have been validated.
+Metric Views are reusable semantic objects that define governed business KPIs. They are distinct from ordinary SQL views and are governed as Unity Catalog securable objects.
 
-Candidate measures:
-- Enrollment Count.
-- Completed Enrollment Count.
-- Completion Rate.
-- Enrolled Learners.
-- Active Learners.
-- Learning Event Count.
-- Recorded Learning Minutes.
-- Average Course Rating.
+The repository includes [sql/20_metric_views.sql](../../sql/20_metric_views.sql):
+- `mv_course_performance`: enrollment count, completed enrollment count, weighted completion rate, feedback count and feedback-count-weighted average rating.
+- `mv_learning_engagement`: distinct event count, distinct active learners and recorded event minutes, with month, department and track dimensions.
 
-For each metric, document grain, dimensions, numerator, denominator, filters, exclusions, owner and validation query. The current repository contains metric definitions as documentation, not deployed Metric Views.
+The script uses `CREATE VIEW ... WITH METRICS LANGUAGE YAML`. Confirm Metric View support, required permissions and runtime in the target Azure workspace before execution. Current Azure documentation states Metric View creation is supported from Databricks Runtime 16.4, while individual YAML features may require later runtimes.
 
 ## 7. Certification and deprecation
 
-Use the native `system.certification_status` tag only after the asset passes the approval criteria. The supported values are `certified` and `deprecated`, not maturity stages. Do not certify assets simply because they are in the Gold layer.
+Use the native `system.certification_status` tag only after the asset passes the approval criteria. The supported values are `certified` and `deprecated`, not maturity stages.
 
-The project's readiness workflow, candidate asset matrix, SQL examples and deprecation procedure are maintained in the [Data Asset Certification and Deprecation Policy](data_asset_certification.md). Confirm support for each object type in the target Azure Databricks workspace before applying the system tag beyond documented table/view use cases.
+The candidate asset matrix, SQL examples and deprecation procedure are maintained in the [Data Asset Certification Policy](data_asset_certification.md).
 
-## 8. Practical implementation sequence
+## 8. Implementation runbook
 
-1. Create the technical catalogs and schemas.
-2. Register and validate Bronze, Silver and Gold assets.
-3. Assign owners and apply access controls.
-4. Create Domains and Subdomains for business discovery.
-5. Add table descriptions and table Wikis.
-6. Create Pages for authoritative business concepts.
-7. Apply approved custom classification tags.
-8. Implement Metric Views from validated Gold data.
-9. Review certification eligibility and apply native status only after approval.
-10. Configure Genie using curated assets and verified business context.
+Follow the [Unity Catalog Semantics Setup Runbook](unity_catalog_setup_runbook.md) to create Domains/Subdomains, Pages, table Wikis, classification tags and Metric Views, then verify and record the evidence.
 
 ## 9. Documentation references
 
-- [Unity Catalog Semantics](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/)
-- [Domains and Subdomains](https://learn.microsoft.com/en-us/azure/databricks/uc-semantic/domains)
-- [Pages](https://learn.microsoft.com/en-us/azure/databricks/uc-semantic/pages)
-- [Unity Catalog Wikis](https://learn.microsoft.com/en-us/azure/databricks/uc-semantic/wikis)
-- [Unity Catalog metric views](https://learn.microsoft.com/en-us/azure/databricks/metric-views/)
+- [Unity Catalog Semantics overview](https://learn.microsoft.com/en-us/azure/databricks/business-semantics/)
+- [Create a Metric View](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/metric-views/create)
+- [Domains and Subdomains](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/domains)
+- [Pages](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/pages)
+- [Unity Catalog Wikis](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/wikis)
 - [Mark data as certified or deprecated](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/)
-- [What is Unity Catalog?](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog)
-- [Unity Catalog best practices](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/best-practices)
 
 Feature availability and preview status can change. Validate the current Azure Databricks workspace before implementation.
