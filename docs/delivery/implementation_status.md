@@ -24,10 +24,10 @@ Static contract tests were added under `tests/test_gold_notebook_contract.py` an
 | Bronze tables | 5 managed tables: users, courses, enrollments, learning_events, feedback | Notebook 01 reported executed; row counts 10/8/10/10/5 |
 | Silver tables | 5 managed tables matching the Bronze entities | Notebook 02 reported executed; row counts 10/8/10/10/5 |
 | Quality results | `data_quality_results` in Gold; 17 checks passed | Run ID `c13555b6`; 17/17 PASS |
-| Gold business models | Not completed | Notebook 04 blocked by Databricks Auto Mode; eight planned objects remain unvalidated |
-| Metric Views | Not created in workspace | `sql/20_metric_views.sql` remains a repository definition; depends on Gold models |
-| Corporate Learning Genie Agent | Not created | Subject-area design and evaluation set are documented only |
-| Genie evaluation | Not executed | Requires validated Gold, Metric Views and a configured Genie Agent |
+| Gold business models | Implemented and validated (owner-reported) | Eight Gold tables reported published; pipeline run `c13555b6`; final validation report supplied 2026-12-13 |
+| Metric Views | Implemented and tested (owner-reported) | `mv_course_performance` and `mv_learning_engagement` configured and used in Genie evaluation |
+| Corporate Learning Genie Agent | Implemented and configured (owner-reported) | Corporate Learning Analytics Assistant; 7 datasets, 6 joins, 6 Example SQL entries and 1 text instruction with 6 rules |
+| Genie evaluation | 11/11 PASS (owner-reported) | Final run `01f1f7193a6a19679ac214ba43ace26d`; GL suite `01f1f7186f091f65bfa2f4d928408e9f`; AMB-005 rerun `01f1f7192ac311a48a34c80a961f7e53`. AMB-001–004 remain manual/pending |
 | Jobs and alerts | 0 Jobs and 0 alerts reported | No scheduled production pipeline evidenced |
 
 ### Current sample baselines
@@ -110,10 +110,10 @@ GitHub documentation updates performed through the connected GitHub integration 
 |---|---:|---|
 | Corporate Bronze and Silver pipeline | 1 - Implemented and validated (workspace-reported) | Preserve notebook run evidence and table counts |
 | Corporate quality gates | 1 - Implemented and validated (workspace-reported) | Preserve 17/17 PASS result and run ID |
-| Corporate Gold models (8 objects) | 5 - Blocked | Resolve Auto Mode execution block; validate all eight tables |
-| Corporate Metric Views | 3 - Documented, not implemented | Execute after Gold validation; test measures and grain |
-| Corporate Genie Agent | 3 - Documented, not implemented | Create only after Gold and Metric Views are validated |
-| Corporate Genie evaluation | 3 - Documented, not implemented | Run GL-001–010 and ambiguity tests after agent creation |
+| Corporate Gold models (8 objects) | 1 - Implemented and validated (owner-reported) | Eight Gold tables reported published; preserve pipeline run `c13555b6` and object-level evidence |
+| Corporate Metric Views | 1 - Implemented and tested (owner-reported) | Two Metric Views used in the validated Genie evaluation; retain SQL and query evidence |
+| Corporate Genie Agent | 1 - Implemented and configured (owner-reported) | Corporate Learning Analytics Assistant; 7 datasets, 6 joins, 6 Example SQLs, 6 instruction rules |
+| Corporate Genie evaluation | 1 - Implemented and validated for benchmark suite (owner-reported) | 11/11 PASS; GL-001–010 plus AMB-005. AMB-001–004 remain pending manual validation; see [Genie Evaluation](../consumption/genie_evaluation.md) |
 | Unity Catalog Domains, Pages, Wikis and tags | 3 - Documented, not implemented | Apply to approved production Gold scope only |
 | Certification | 3 - Policy documented, not applied | Require named owner approval and native system tag |
 | DEV / PRD boundary | 4 - Pending | Decide environment isolation and promotion model |
@@ -127,7 +127,7 @@ GitHub documentation updates performed through the connected GitHub integration 
 
 Classification: 1 = implemented and validated; 2 = implemented but not validated; 3 = documented but not implemented; 4 = pending; 5 = blocked. Classifications based on the 2026-12-13 audit remain workspace-reported unless a reproducible artifact is linked.
 
-## 6. Next execution sequence
+## 6. Corporate Learning Genie validation evidence (2026-12-13)\n\nThe project owner supplied a final functional validation report confirming the Corporate Learning pipeline, eight Gold tables, Metric Views and Genie Agent configuration. The report states pipeline run `c13555b6` with 17/17 quality checks passed, and final Genie benchmark run `01f1f7193a6a19679ac214ba43ace26d` with 11/11 cases passing. Supporting runs: GL-001–GL-010 `01f1f7186f091f65bfa2f4d928408e9f`; AMB-005 corrected rerun `01f1f7192ac311a48a34c80a961f7e53`.\n\nThe final Genie suite covers GL-001–GL-010 and AMB-005. AMB-001–AMB-004 require direct chat validation and remain open. GL-001 and GL-006 used fact-table COUNT(*) instead of the Metric View, with correct matching sample results; reinforce semantic-layer preference in agent instructions.\n\nThese are owner-reported workspace execution results. This repository update records the evidence supplied; it does not independently query the Databricks workspace. Production readiness, broad generalization and full manual ambiguity coverage are not claimed.\n\n## 7. Next execution sequence
 
 1. Resolve the Auto Mode block and execute `notebooks/04_gold_models.py` in the development environment.
 2. Validate all eight Gold objects: existence, schema, row count, grain, keys, lineage and quality.
