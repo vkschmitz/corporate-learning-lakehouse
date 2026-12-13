@@ -134,3 +134,17 @@ Certify only after owner approval, quality validation and metric verification. D
 ## 11. Implementation status
 
 Governance policies, setup instructions, Page/Wiki drafts, classification-tag SQL and Metric View SQL are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time. See [Implementation Status](../delivery/implementation_status.md).
+
+## 12. Production Domain/Subdomain association boundary
+
+For the Gaming & Academic workspace migration, official Domain/Subdomain associations are applied to approved business assets published in the production Gold boundary, not indiscriminately to every Medallion layer.
+
+- Bronze and Silver assets remain technically documented and governed through ownership, lineage, quality, security and operational metadata; they are not assigned the production business-discovery association by default.
+- Gold development assets are not production business assets and are not associated by default.
+- Gold production tables may be associated after business purpose, ownership, definitions and publication status are validated.
+- Serving views, Metric Views, dashboards and Genie Spaces may be associated when they are governed consumption assets whose authoritative sources are approved Gold production assets.
+- Quality and observability assets remain operational assets unless there is a specific business-discovery reason to classify them.
+
+A dashboard or Genie Space is not itself a Gold table. Its Domain/Subdomain association describes its business context and governed production sources. A catalog named `workspace` is not, by itself, evidence of a production environment.
+
+See [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md).
