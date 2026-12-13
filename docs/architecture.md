@@ -150,7 +150,9 @@ Therefore:
 
 ## 11. Implementation status
 
-Starter code and deployment configuration are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, Genie Ontology configuration, permissions or certification workflow is evidenced as deployed. See [Implementation Status](delivery/implementation_status.md) and the [Genie Ontology Operating Model](governance/genie_ontology_operating_model.md).
+The workspace audit dated 2026-12-13 reports that the Corporate Learning catalog, landing volume, five Bronze tables, five Silver tables and 17/17 quality checks are implemented in the development workspace. The eight Gold business models remain blocked at notebook 04; Corporate Metric Views and the Corporate Learning Genie Agent have not been created. The audit also reports a separate Gaming & Academic schema-per-layer migration, with post-migration notebook and dashboard validation still pending.
+
+Unity Catalog Domains/Subdomains, Pages, Wikis, custom tags, explicit grants, certification and a DEV/PRD boundary are not reported as configured. The `workspace` catalog name does not establish production status. These are workspace-reported facts and must be backed by reproducible Databricks evidence before being treated as independently verified. See [Implementation Status](delivery/implementation_status.md), the [Genie Ontology Operating Model](governance/genie_ontology_operating_model.md) and [Genie Code and Agent-Assisted Development](consumption/genie_code_and_agents.md).
 
 ## 12. Gaming & Academic workspace migration target
 
