@@ -57,7 +57,7 @@ See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.
 | Genie evaluation | `docs/consumption/genie_evaluation.md` | Evaluation questions and acceptance criteria for a future Genie Agent |
 | Genie Code | `docs/consumption/genie_code_and_agents.md` | Safe development workflow, prompts and execution evidence standards |
 | Automation | `databricks.yml` | Databricks Asset Bundle job |
-| Tests | `tests/test_raw_contracts.py` | Local source data contract tests |
+| Tests | `tests/` | Source contracts, Gold notebook safety and governance guardrails |
 | CI | `.github/workflows/quality-checks.yml` | Automated tests on push and pull request |
 
 The Bronze starter is full refresh only. Incremental ingestion, CDC, schema evolution, quarantine and production observability are future hardening tasks.
