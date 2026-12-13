@@ -159,3 +159,23 @@ No native certification or deprecation tag was applied by these documentation ch
 ## Evidence standard
 
 A workspace-reported state is not equivalent to independent verification. Mark a task as validated only when the record includes reproducible evidence such as a Databricks run URL, query output, object metadata, test result, dashboard render, Genie evaluation record or exported configuration. Do not claim deployment, certification, production readiness or successful execution from documentation alone.
+
+
+## 9. Certification readiness audit update (2026-12-13)
+
+The owner-supplied, read-only Genie Code audit (run `c13555b6`) reports 11 objects in `dev_learning.gold`: 9 MANAGED tables and 2 METRIC_VIEW objects. All 11 are reported associated with `corporate_learning/learning_operations`. All 11 remain In Validation; no asset is eligible for certification and no native `system.certification_status` tag was applied.
+
+Key findings:
+- 17/17 data-quality checks passed in one manual execution only. This is not continuous monitoring.
+- Data Quality Monitoring returned `HEALTH_STATUS_UNMONITORED`; freshness/monitoring remains open.
+- 0 declared catalog constraints, although grain/key columns were inspected.
+- No `data_sensitivity` classification was applied.
+- `dim_learner` exposes `name`; masking is not documented.
+- Formal Business Owners and Data Stewards are not assigned. The individual technical owner is not a substitute.
+- Programmatic grants review was incomplete because `information_schema.grants` was unavailable. Do not infer that grants are absent.
+- Active Learner and Completion definitions remain provisional and require business approval.
+- Metric Views are reported as supported by the workspace certification capability, but require semantic validation including GL-010 non-additivity.
+
+Priority sequence: assign Business Owners/Data Stewards; prioritize `dim_course`, `fact_enrollment`, and `mart_learning_engagement`; approve definitions; establish freshness and scheduled DQM; classify and secure learner data; declare constraints and comments; validate facts/marts; validate Metric Views after their sources; then repeat the audit and collect approvals.
+
+The detailed asset-level findings and limitations are recorded in [Certification Readiness Audit](certification_readiness_audit.md). This audit was read-only. No Databricks object, permission, job, tag or certification state was changed by these documentation updates.
