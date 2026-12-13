@@ -25,6 +25,7 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 - [Data Governance and Unity Catalog Operating Model](governance/data_governance.md)
 - [Unity Catalog Semantics: Domains, Pages, Wikis, Tags and Metric Views](governance/unity_catalog_semantics.md)
 - [Unity Catalog Semantics Setup Runbook](governance/unity_catalog_setup_runbook.md)
+- [Genie Ontology Operating Model](governance/genie_ontology_operating_model.md)
 - [Data Asset Certification and Deprecation Policy](governance/data_asset_certification.md)
 
 ## Consumption
