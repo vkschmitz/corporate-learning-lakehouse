@@ -81,3 +81,36 @@ For every Genie Code-assisted change, record:
 - Git commit SHA.
 
 A Genie Code interaction is not itself deployment evidence. Only reproducible workspace results and versioned artifacts establish implementation status.
+
+
+## Prompt template: Corporate Learning Domains, Subdomains and Pages
+
+> Work only in the Azure Databricks workspace and repository `vkschmitz/corporate-learning-lakehouse`. Read these files first:
+> - `docs/governance/data_governance.md`
+> - `docs/governance/unity_catalog_setup_runbook.md`
+> - all eight Markdown files under `docs/governance/pages/`
+> - `docs/delivery/implementation_status.md`
+>
+> **Phase 1, discovery (read-only):**
+> 1. Inspect the current Unity Catalog Domain/Subdomain inventory. Confirm whether only the default `General` Domain exists. Return exact names, IDs, parent IDs, descriptions, ownership and available operations.
+> 2. Confirm whether this workspace/account supports creating Subdomains and Pages, and whether the Pages bulk-import action is available. Do not assume feature availability from documentation alone.
+> 3. Inspect the exact current assets in `dev_learning.gold`: tables, Metric Views and Genie Agent. Return fully qualified names, object types, existence, row counts where safe, and environment classification. Identify the eight Gold objects individually, distinguishing the seven analytical/business objects from `data_quality_results`.
+> 4. Check which object types can be associated with Domains/Subdomains in this workspace. Do not assume Genie Agent or Metric Views are eligible.
+> 5. Compare the live state with the GitHub source files and report differences.
+>
+> **Target taxonomy:**
+> - Domain: `Corporate Learning` (technical slug `corporate_learning` only if required by the product).
+> - Subdomains under it: `Learning Operations`, `Data Literacy`, `AI Enablement`.
+> - Learning Operations is the only currently evidenced business scope. Data Literacy and AI Enablement are future subdomains and must remain without assets until their own sources, definitions and owners exist.
+>
+> **Critical policy conflict to resolve before asset association:**
+> The repository's current policy reserves official business Domain/Subdomain associations for approved production Gold assets. The reported workspace currently uses `dev_learning`, a development catalog. Therefore do not attach any `dev_learning` table, Metric View or Genie Agent to the Domain/Subdomain unless the user explicitly approves a documented DEV exception. Do not treat `dev_learning.gold` as production. Do not attach `data_quality_results` by default. Report this as a decision gate.
+>
+> **Phase 2, proposal only:**
+> Return the exact create/update plan for the Domain, three Subdomains and eight Pages. For each Page, include title, source Markdown file, proposed parent Domain/Subdomain, draft/published status, missing owner/steward, related assets and unresolved business definitions. The eight Pages are: Corporate Learning Overview, Learner, Course, Enrollment, Learning Engagement, Learning Feedback, Active Learner and Course Completion.
+>
+> If the product exposes the exact **Bulk import pages** action, specify the exact steps to submit all eight source files in one batch. If not, explain the supported alternative. Do not create eight separate Pages through unsupported workarounds.
+>
+> **Execution gate:** Do not create, update, publish, associate, tag, grant, alter or delete anything in this run. Stop after the discovery report and proposal. Wait for explicit approval of the Domain/Subdomain creation, Page import/publication status and the DEV asset-association policy.
+>
+> In the report, separate directly observed facts, inferred recommendations and decisions requiring approval. Include exact object IDs, errors, screenshots or query evidence where available.
