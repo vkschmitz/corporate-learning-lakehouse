@@ -44,7 +44,7 @@ class GoldNotebookContractTests(unittest.TestCase):
 
     def test_latest_quality_gate_precedes_publication(self):
         self.assertIn("data_quality_results", self.source)
-        self.assertIn("quality_summary[\"check_count\"] != 17", self.source)
+        self.assertIn("quality_summary[\"check_count\"] < 17", self.source)
         self.assertIn("quality_summary[\"failed_count\"] != 0", self.source)
         self.assertLess(
             self.source.index("Preflight passed"),
