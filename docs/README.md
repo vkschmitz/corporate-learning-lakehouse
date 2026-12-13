@@ -1,28 +1,35 @@
-# Documentation Index
+# Documentation
 
-## Business and product context
-- [Business Context](01_business_context.md)
-- [Data Model](13_data_model.md)
-- [Business Metric Catalog](14_metric_catalog.md)
+The documentation is grouped by purpose. Start with the architecture overview, then use the subject area relevant to your task.
 
-## Architecture and engineering
-- [Architecture Overview](architecture.md)
-- [Bronze Ingestion](02_bronze_learning_ingestion.md)
-- [Silver Transformations](03_silver_learning_transformations.md)
-- [Gold Learning Metrics](04_gold_learning_metrics.md)
-- [Databricks Notebook Plan](notebooks.md)
-- [SQL Analytics](09_sql_analytics.md)
+## Architecture
+- [Architecture and Governance Blueprint](architecture.md)
 
-## Trust, governance and consumption
-- [Data Quality](05_data_quality.md)
-- [BI and Dashboards](06_bi_dashboards.md)
-- [Semantic Layer](07_semantic_layer.md)
-- [Observability](08_observability.md)
-- [Databricks Genie Readiness](10_databricks_genie.md)
-- [Dashboard Design](11_dashboard_design.md)
-- [Data Governance](12_data_governance.md)
+## Business
+- [Business Context](business/business_context.md)
+- [Data Model](business/data_model.md)
+- [Metric Catalog](business/metric_catalog.md)
 
-## Delivery transparency
-- [Implementation Status](15_implementation_status.md)
+## Engineering
+- [Bronze Ingestion](engineering/bronze_ingestion.md)
+- [Silver Transformations](engineering/silver_transformations.md)
+- [Gold Models](engineering/gold_models.md)
+- [Data Quality](engineering/data_quality.md)
+- [Observability](engineering/observability.md)
+- [SQL Analytics](engineering/sql_analytics.md)
+- [Databricks Notebook Plan](engineering/notebooks.md)
 
-The documentation describes a target design unless a page explicitly identifies an existing repository artifact or execution evidence.
+## Governance
+- [Data Governance and Unity Catalog Operating Model](governance/data_governance.md)
+- [Unity Catalog Semantics: Domains, Pages, Wikis, Tags and Metric Views](governance/unity_catalog_semantics.md)
+
+## Consumption
+- [BI and Dashboards](consumption/bi_dashboards.md)
+- [Dashboard Design](consumption/dashboard_design.md)
+- [Semantic Layer](consumption/semantic_layer.md)
+- [Databricks Genie](consumption/databricks_genie.md)
+
+## Delivery
+- [Implementation Status](delivery/implementation_status.md)
+
+The documentation describes a target design unless it explicitly identifies a repository artifact or execution evidence as implemented.
