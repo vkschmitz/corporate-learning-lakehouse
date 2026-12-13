@@ -60,22 +60,22 @@ For separate lifecycle environments, consider `dev_learning`, `test_learning` an
 | Domains / Subdomains | Business discovery taxonomy | Corporate Learning > Learning Operations |
 | Pages | Governed concepts and authoritative business definitions | Active Learner, Course Completion |
 | Table Wikis (Beta) | Collaborative table documentation | grain, source, usage, caveats |
-| Tags | Classification and discovery metadata | sensitivity, domain, layer, lifecycle |
+| Custom tags | Classification and discovery metadata | sensitivity, domain, layer, data product |
 | Metric Views | Governed reusable KPI logic | Completion Rate |
-| Certification / Deprecation | Trust and lifecycle signals | validated Gold mart |
+| Certification / Deprecation | Native trust and lifecycle signals | certified or deprecated asset |
 
 Tags are not security controls. Enforce access with Unity Catalog privileges and, where needed, row filters and column masks.
 
-### Suggested tags
+### Suggested custom tags
 
 - `business_domain=corporate_learning`
 - `business_subdomain=learning_operations`
 - `medallion_layer=bronze|silver|gold`
 - `data_sensitivity=internal|confidential|restricted` (confirm enterprise classification policy)
 - `data_product=learning_analytics`
-- `lifecycle_status=draft|validated|certified|deprecated`
+- `lifecycle_status=draft|validated|approved_for_certification` (optional internal workflow tag)
 
-Only apply tag values supported by the organization's approved taxonomy and the target workspace's governed-tag capabilities.
+Do not create a custom tag to imitate Databricks certification. The native managed tag is `system.certification_status`, with the documented values `certified` and `deprecated`. It is distinct from the custom tags above and is not a maturity scale.
 
 ### Page governance
 
@@ -113,7 +113,7 @@ A technically valid record is not automatically fit for a business decision. Bus
 
 Track source, ingestion batch, transformation version, published table, metric and consuming dashboard or Genie asset. Review audit logs and lineage as part of operational governance.
 
-Use certification only after owner approval, quality validation and metric verification. Deprecate replaced or misleading assets with a documented replacement path.
+Certify only after owner approval, quality validation and metric verification. Deprecate replaced or misleading assets with a documented replacement path. Apply the native status only according to the criteria and permissions described in the [Data Asset Certification and Deprecation Policy](data_asset_certification.md).
 
 ## 10. Governance workflow
 
@@ -124,10 +124,11 @@ Use certification only after owner approval, quality validation and metric verif
 5. Publish metadata, Pages and table Wiki documentation.
 6. Implement Unity Catalog privileges and relevant policies.
 7. Validate lineage and metric definitions.
-8. Certify the asset when evidence supports trust.
-9. Monitor quality, access and usage.
-10. Review ownership, definitions and retention periodically.
+8. Assess certification eligibility and obtain owner approval.
+9. Apply the native certification status only when the evidence is complete.
+10. Monitor quality, access and usage.
+11. Review ownership, definitions and retention periodically.
 
 ## 11. Implementation status
 
-This document describes the target governance model. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time.
+This document describes the target governance model. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time. See [Implementation Status](../delivery/implementation_status.md).
