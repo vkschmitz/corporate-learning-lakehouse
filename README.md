@@ -67,7 +67,7 @@ From the repository root:
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions is configured to run the same tests on pushes to `main` and pull requests.
+GitHub Actions runs the source contract tests and compiles the notebook Python files. The latest verified run passed: [workflow run #53](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123873771).
 
 ## Deploy to Azure Databricks
 
@@ -110,7 +110,7 @@ corporate-learning-lakehouse/
 - [x] Commit local source contract tests and CI workflow.
 - [x] Commit Databricks Asset Bundle job definition.
 - [x] Document certification policy and Unity Catalog Semantics setup.
-- [x] Confirm GitHub Actions test run ([run #47](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123812925)).
+- [x] Pass source contract tests and notebook syntax compilation in GitHub Actions ([run #53](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123873771)).
 - [ ] Validate and deploy the Databricks Asset Bundle.
 - [ ] Execute pipeline and verify Delta outputs.
 - [ ] Configure Domains, Subdomains, Pages, Wikis and classification tags.
