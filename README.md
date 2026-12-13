@@ -52,7 +52,9 @@ See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.
 | Consumption | `sql/10_gold_consumption_views.sql` | Ordinary SQL consumption views |
 | Semantics | `sql/20_metric_views.sql` | Unity Catalog Metric Views |
 | Governance | `sql/30_classification_tags.sql` | Business domain, subdomain, layer and data product tags |
+| Validation | `sql/40_metric_view_validation.sql` | Metric View regression queries and expected sample totals |
 | Semantic documentation | `docs/governance/pages/` and `docs/governance/table_wikis/` | Draft content for Unity Catalog Pages and table Wikis |
+| Genie evaluation | `docs/consumption/genie_evaluation.md` | Evaluation questions and acceptance criteria for a future Genie Space |
 | Automation | `databricks.yml` | Databricks Asset Bundle job |
 | Tests | `tests/test_raw_contracts.py` | Local source data contract tests |
 | CI | `.github/workflows/quality-checks.yml` | Automated tests on push and pull request |
