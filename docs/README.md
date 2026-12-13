@@ -17,11 +17,12 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 - [Data Quality](engineering/data_quality.md)
 - [Observability](engineering/observability.md)
 - [SQL Analytics](engineering/sql_analytics.md)
-- [Databricks Notebook Plan](engineering/notebooks.md)
+- [Databricks Notebooks and Pipeline](engineering/notebooks.md)
 
 ## Governance
 - [Data Governance and Unity Catalog Operating Model](governance/data_governance.md)
 - [Unity Catalog Semantics: Domains, Pages, Wikis, Tags and Metric Views](governance/unity_catalog_semantics.md)
+- [Unity Catalog Semantics Setup Runbook](governance/unity_catalog_setup_runbook.md)
 - [Data Asset Certification and Deprecation Policy](governance/data_asset_certification.md)
 
 ## Consumption
@@ -33,4 +34,4 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 ## Delivery
 - [Implementation Status](delivery/implementation_status.md)
 
-The documentation describes a target design unless it explicitly identifies a repository artifact or execution evidence as implemented.
+The documentation distinguishes code committed to the repository from resources actually deployed in Azure Databricks.
