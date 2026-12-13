@@ -11,7 +11,7 @@ The Gold notebook source was revised after the audit. The current committed impl
 - Protects existing target tables by default; replacement requires the explicit `allow_overwrite=true` widget.
 - Writes tables sequentially, not as one cross-table transaction. If a run fails partway through, inspect the published targets before an intentional overwrite rerun.
 
-Static contract tests were added under `tests/test_gold_notebook_contract.py` and governance guardrail tests under `tests/test_governance_guardrails.py`. These are repository changes only. They do not prove that notebook 04 has run in Databricks or that the eight Gold objects exist.
+Static contract tests were added under `tests/test_gold_notebook_contract.py` and governance guardrail tests under `tests/test_governance_guardrails.py`. These are repository changes only. The project owner's subsequent workspace validation report separately states that the eight Gold tables were published; see the evidence section below.
 
 ## 1. Corporate Learning Lakehouse
 
@@ -129,15 +129,13 @@ Classification: 1 = implemented and validated; 2 = implemented but not validated
 
 ## 6. Corporate Learning Genie validation evidence (2026-12-13)\n\nThe project owner supplied a final functional validation report confirming the Corporate Learning pipeline, eight Gold tables, Metric Views and Genie Agent configuration. The report states pipeline run `c13555b6` with 17/17 quality checks passed, and final Genie benchmark run `01f1f7193a6a19679ac214ba43ace26d` with 11/11 cases passing. Supporting runs: GL-001–GL-010 `01f1f7186f091f65bfa2f4d928408e9f`; AMB-005 corrected rerun `01f1f7192ac311a48a34c80a961f7e53`.\n\nThe final Genie suite covers GL-001–GL-010 and AMB-005. AMB-001–AMB-004 require direct chat validation and remain open. GL-001 and GL-006 used fact-table COUNT(*) instead of the Metric View, with correct matching sample results; reinforce semantic-layer preference in agent instructions.\n\nThese are owner-reported workspace execution results. This repository update records the evidence supplied; it does not independently query the Databricks workspace. Production readiness, broad generalization and full manual ambiguity coverage are not claimed.\n\n## 7. Next execution sequence
 
-1. Resolve the Auto Mode block and execute `notebooks/04_gold_models.py` in the development environment.
-2. Validate all eight Gold objects: existence, schema, row count, grain, keys, lineage and quality.
-3. Stop and report errors before creating downstream assets.
-4. Execute and validate the two Corporate Learning Metric Views.
-5. Create the Corporate Learning Genie Agent using only approved, queryable Gold and Metric View sources.
-6. Run the ten GL evaluation cases and five ambiguity tests; record generated SQL, actual results and reviewer.
-7. Review and apply governance metadata only within the approved production boundary.
-8. Version reviewed workspace artifacts and update this status with run links and commit SHAs.
-9. Plan DEV/PRD isolation, job scheduling and operational monitoring.
+1. Execute AMB-001 through AMB-004 manually in the Corporate Learning Analytics Genie Agent; retain prompts, responses and pass/fail decisions.
+2. Update the agent instruction to prefer governed Metric Views for GL-001 and GL-006 where the required measure is available, then rerun the relevant regression cases.
+3. Preserve exportable evidence for the eight Gold tables, both Metric Views, Genie Agent configuration, pipeline run and evaluation runs.
+4. Reconcile repository documentation and commit reviewed workspace artifacts/configuration where export is supported.
+5. Configure and validate Domains, Subdomains, Pages, table Wikis and classification tags within the approved environment boundary.
+6. Define DEV/PRD isolation, group-based least-privilege grants, ownership and certification approval workflow.
+7. Design job scheduling, monitoring, alerting and operational ownership before production release.
 
 ## Evidence standard
 
