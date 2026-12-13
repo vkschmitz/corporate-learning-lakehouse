@@ -62,6 +62,7 @@ For separate lifecycle environments, consider `dev_learning`, `test_learning` an
 | Table Wikis (Beta) | Collaborative table documentation | grain, source, usage, caveats |
 | Custom tags | Classification and discovery metadata | sensitivity, domain, layer, data product |
 | Metric Views | Governed reusable KPI logic | Completion Rate |
+| Genie Ontology | Unified modeled and learned business context for Genie experiences | Learning Operations concepts and KPIs |
 | Certification / Deprecation | Native trust and lifecycle signals | certified or deprecated asset |
 
 The starter implementation applies the first four classification keys through [sql/30_classification_tags.sql](../../sql/30_classification_tags.sql). Other suggested tags require approval and are not applied by that script. Tags are not security controls. Enforce access with Unity Catalog privileges and, where needed, row filters and column masks.
@@ -77,7 +78,7 @@ The starter implementation applies the first four classification keys through [s
 
 Do not create a custom tag to imitate Databricks certification. The native managed tag is `system.certification_status`, with the documented values `certified` and `deprecated`. It is distinct from the custom tags above and is not a maturity scale.
 
-Use the [Unity Catalog Semantics Setup Runbook](unity_catalog_setup_runbook.md) to configure the workspace objects. The repository contains draft content for the initial [Pages](pages/) and [table Wikis](table_wikis/), not published workspace objects.
+Use the [Unity Catalog Semantics Setup Runbook](unity_catalog_setup_runbook.md) and [Genie Ontology Operating Model](genie_ontology_operating_model.md) to configure and govern workspace semantics. The repository contains draft content for the initial [Pages](pages/) and [table Wikis](table_wikis/), not published workspace objects.
 
 ### Page governance
 
@@ -133,7 +134,7 @@ Certify only after owner approval, quality validation and metric verification. D
 
 ## 11. Implementation status
 
-Governance policies, setup instructions, Page/Wiki drafts, classification-tag SQL and Metric View SQL are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time. See [Implementation Status](../delivery/implementation_status.md).
+Governance policies, setup instructions, Page/Wiki drafts, classification-tag SQL, Metric View SQL and the Genie Ontology operating model are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time. See [Implementation Status](../delivery/implementation_status.md).
 
 ## 12. Production Domain/Subdomain association boundary
 
