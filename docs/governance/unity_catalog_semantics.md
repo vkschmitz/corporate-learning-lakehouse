@@ -87,3 +87,13 @@ Follow the [Unity Catalog Semantics Setup Runbook](unity_catalog_setup_runbook.m
 - [Mark data as certified or deprecated](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/)
 
 Feature availability and preview status can change. Validate the current Azure Databricks workspace before implementation.
+
+## 10. Production-only business taxonomy assignment
+
+For the Gaming & Academic Analytics workspace target, use Domains/Subdomains as the official business-discovery taxonomy for approved assets in the production Gold boundary. Do not assign the production association by default to Bronze, Silver, development Gold or operational objects.
+
+Serving views and Metric Views may be associated when they expose approved Gold production data. Dashboards and Genie Spaces may be associated when they are governed business-consumption experiences based on those assets. They are not Gold tables; the association represents business context, not physical layer membership.
+
+The catalog name `workspace` does not establish that an environment is production. Confirm the environment boundary before assigning production status or certification.
+
+See [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md).
