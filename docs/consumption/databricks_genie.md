@@ -45,8 +45,8 @@ Prefer Metric Views for governed KPIs. Avoid adding redundant or poorly document
 
 ## Evaluation
 
-Maintain a test set with question, expected metric/SQL logic, expected result and evaluation status. Include ambiguous questions, missing filters, zero-enrollment cases, denominator behavior and non-additive distinct counts.
+The [Genie Evaluation Set](genie_evaluation.md) contains 10 baseline questions, expected measures, synthetic expected totals, ambiguity tests and release criteria. The SQL regression queries are in [sql/40_metric_view_validation.sql](../../sql/40_metric_view_validation.sql).
 
 ## Implementation status
 
-This document describes readiness requirements. A Genie Space, configuration, verified query set and evaluation results are not currently committed or deployed.
+The evaluation set and expected baselines are committed. A Genie Space, generated SQL evaluation run and approved acceptance report are not currently available.
