@@ -4,7 +4,7 @@ A portfolio project for designing a corporate learning analytics platform using 
 
 The project connects **Corporate Learning, Data Literacy and AI Enablement** to a governed analytical foundation. Its current source data represents Learning Operations through synthetic learners, courses, enrollments, learning events and feedback.
 
-> **Implementation status:** source CSVs, documentation, starter PySpark notebooks, SQL scripts, local contract tests, GitHub Actions workflow and a Databricks Asset Bundle are committed. They have not yet been executed or deployed in an Azure Databricks workspace. See [Implementation Status](docs/delivery/implementation_status.md).
+> **Implementation status:** the 2026-12-13 workspace audit reports that Corporate Learning Bronze, Silver and quality checks are implemented in the DEV workspace; Gold publication remains blocked at notebook 04. Gaming & Academic schema migration is also workspace-reported, with notebook and dashboard revalidation pending. These states are audit-reported, not independently queried by this GitHub integration. See [Implementation Status](docs/delivery/implementation_status.md).
 
 ## Business questions
 
@@ -51,10 +51,11 @@ See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.
 | Gold | `notebooks/04_gold_models.py` | Dimensions, facts and analytical marts |
 | Consumption | `sql/10_gold_consumption_views.sql` | Ordinary SQL consumption views |
 | Semantics | `sql/20_metric_views.sql` | Unity Catalog Metric Views |
-| Governance | `sql/30_classification_tags.sql` | Business domain, subdomain, layer and data product tags |
+| Governance | `sql/30_classification_tags.sql` | Read-only tag inventory and production-only classification template |
 | Validation | `sql/40_metric_view_validation.sql` | Metric View regression queries and expected sample totals |
 | Semantic documentation | `docs/governance/pages/` and `docs/governance/table_wikis/` | Draft content for Unity Catalog Pages and table Wikis |
-| Genie evaluation | `docs/consumption/genie_evaluation.md` | Evaluation questions and acceptance criteria for a future Genie Space |
+| Genie evaluation | `docs/consumption/genie_evaluation.md` | Evaluation questions and acceptance criteria for a future Genie Agent |
+| Genie Code | `docs/consumption/genie_code_and_agents.md` | Safe development workflow, prompts and execution evidence standards |
 | Automation | `databricks.yml` | Databricks Asset Bundle job |
 | Tests | `tests/test_raw_contracts.py` | Local source data contract tests |
 | CI | `.github/workflows/quality-checks.yml` | Automated tests on push and pull request |
@@ -86,7 +87,7 @@ databricks bundle run learning_lakehouse_pipeline -t dev
 
 5. Inspect `dev_learning.gold.data_quality_results` and validate Gold outputs.
 6. Run the SQL consumption and Metric View scripts after the pipeline succeeds and workspace feature requirements are confirmed.
-7. Apply classification tags with `sql/30_classification_tags.sql` and configure Domains, Subdomains, Pages, table Wikis and access controls using the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md).
+7. Do not apply business Domain/Subdomain tags to Bronze, Silver or DEV Gold. After an approved PRD boundary and named business approvals exist, follow the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md). The current `sql/30_classification_tags.sql` is read-only.
 
 Deployment requires a configured Azure Databricks workspace and appropriate permissions. No credentials or tokens belong in this repository.
 
@@ -118,7 +119,7 @@ corporate-learning-lakehouse/
 - [ ] Configure Domains, Subdomains, Pages, Wikis and classification tags.
 - [ ] Validate Genie Ontology availability and curate modeled business context.
 - [ ] Create and query Metric Views.
-- [ ] Publish dashboards and configure/evaluate Genie.
+- [ ] Create and evaluate the Corporate Learning Genie Agent after Gold and Metric Views pass.
 - [ ] Apply native certification status only to approved assets.
 - [ ] Add production-grade incremental ingestion, quarantine, monitoring and infrastructure automation.
 
@@ -134,4 +135,4 @@ The Gaming & Academic Analytics workload has a separate documented migration tar
 
 The production business taxonomy rule is explicit: associate Domains/Subdomains with approved business assets in the production Gold boundary. Serving views, dashboards and Genie Spaces may be associated when they are governed consumption assets based on those approved Gold production assets. Bronze, Silver, development Gold and operational assets are not assigned the production Domain/Subdomain association by default.
 
-Read the [Gaming & Academic Workspace Migration Target](docs/architecture/gaming_academic_workspace_migration.md) for the inventory, schema responsibilities, migration sequence, validation and safety controls. The document describes the target state, not proof of completed Databricks execution.
+Read the [Gaming & Academic Workspace Migration](docs/architecture/gaming_academic_workspace_migration.md) for the reported post-migration inventory, schema responsibilities, validation status and safety controls. The current implementation status distinguishes workspace-reported facts from independently reproducible evidence.
