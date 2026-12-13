@@ -2,117 +2,119 @@
 
 ## 1. Purpose and scope
 
-This policy defines when a Corporate Learning Lakehouse asset may be presented as trusted for business use in Azure Databricks. It distinguishes the native Databricks certification signal from the project's internal readiness workflow.
+This policy defines how Corporate Learning Lakehouse assets become trusted for business use in Azure Databricks. It separates the native Databricks certification signal from the project's internal readiness workflow.
 
-**Current state:** this document defines a target policy. The repository contains synthetic CSVs and documentation only. No asset in this project is currently certified in a live Unity Catalog workspace.
+**Workspace-reported baseline (2026-12-13):** Corporate Learning has a reported inventory of 9 tables and 2 Metric Views in `dev_learning.gold`. The project Domain and Subdomain structure and eight Pages are reported as published. No asset has been reported as natively certified. This repository records owner-supplied workspace evidence; it does not independently query the workspace.
 
 ## 2. Native Databricks certification signal
 
-Azure Databricks uses the managed system tag `system.certification_status` with these documented values:
+The managed system tag `system.certification_status` represents the native trust/lifecycle signal:
 
-- `certified`: the asset has been reviewed and meets the organization's standards for trusted use.
-- `deprecated`: the asset is outdated, replaced, or should no longer be selected for new use.
+- `certified`: reviewed and approved for trusted use.
+- `deprecated`: outdated, replaced, or not recommended for new use.
 
-This is a binary trust/lifecycle signal, not a maturity scale. Do not use the native tag for intermediate states such as draft, in validation or pending approval.
+This is not a maturity scale. Do not use native tag values for Draft, In Validation, or Approved for Certification.
 
-The system tag is distinct from:
-- Databricks product or professional certifications.
-- Custom business metadata tags.
-- The project's internal approval workflow.
+The system tag is distinct from Databricks product/professional certifications, custom business metadata tags, and the internal approval workflow.
 
-The Azure Databricks documentation identifies support for governed data and workspace asset types, including catalogs, schemas, tables, views, volumes, functions, registered models, dashboards, Genie agents, Databricks apps and notebooks. Support can evolve. Confirm the current supported object types in the target Azure workspace before applying the tag to an object type beyond tables and views.
+Databricks documents certification/deprecation support for governed data and selected workspace asset types. Support may vary by object type and workspace version. Before applying a tag, verify the current support matrix and permissions for the exact object type in the target Azure Databricks workspace. Do not assume that every object discoverable in the UI supports the same certification operation.
 
-Official documentation:
-- [Mark data as certified or deprecated, Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/)
+Official documentation: [Azure Databricks data governance and certification](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/).
 
-## 3. Project readiness workflow
+## 3. Internal readiness workflow
 
-Use the following internal workflow before applying a native status:
+Use these internal states in the GitHub register or governance workflow:
 
-1. **Draft:** asset is being designed or built.
-2. **In validation:** technical and business checks are running.
-3. **Approved for certification:** owner and steward have reviewed the evidence.
-4. **Certified:** apply the native Databricks system tag `certified`.
-5. **Deprecated:** apply the native Databricks system tag `deprecated` when the asset is no longer recommended for new use.
+1. **Draft:** asset is being designed or documented.
+2. **In Validation:** technical, data-quality, security, and business checks are underway.
+3. **Approved for Certification:** required evidence has been reviewed and the designated Business Owner and Data Steward have explicitly approved.
+4. **Certified:** the native Databricks `system.certification_status=certified` signal has been applied by an authorized principal after approval.
+5. **Deprecated:** the asset is no longer recommended for new use; apply the native `deprecated` signal where supported and approved.
 
-The first three states are internal project workflow states. They are not native values of `system.certification_status`. Track them in delivery records, issues or a governance register, not by inventing values for the system tag.
+The first three states are internal workflow states, not native system-tag values. Never invent custom values for the managed system tag.
 
 ## 4. Minimum certification criteria
 
-An asset is eligible only when all applicable criteria have evidence:
+An asset is eligible only when all applicable criteria have documented evidence:
 
 | Criterion | Required evidence |
 |---|---|
-| Business accountability | Named business owner and technical steward |
-| Purpose and scope | Intended use, consumers, exclusions and limitations documented |
-| Business definition | Approved definition, grain, keys and metric logic where applicable |
-| Technical validity | Schema, types, primary key and relationship checks |
-| Data quality | Automated checks for critical rules, with passing results and remediation path |
+| Business accountability | Named Business Owner and Data Steward, with explicit approval |
+| Purpose and scope | Intended use, consumers, exclusions, limitations, and support contact |
+| Business definition | Approved definition, grain, keys, and metric logic where applicable |
+| Technical validity | Schema, data types, keys, relationship and referential-integrity checks |
+| Data quality | Automated critical checks, passing results, thresholds, exceptions, and remediation path |
 | Lineage | Traceable source and transformation path |
-| Freshness | Agreed refresh expectation and monitoring or operational evidence |
-| Security and privacy | Classification, least-privilege grants and treatment of sensitive fields |
-| Consumer readiness | Table description/Wiki, related Page and downstream use documented |
-| Change management | Versioning, support contact and deprecation/replacement approach |
+| Freshness and operations | Agreed refresh expectation, monitoring, failure handling, and operational owner |
+| Security and privacy | Classification, least-privilege access, sensitive-field treatment, and approved purpose |
+| Consumer readiness | Table Wiki or equivalent documentation, related Page, and downstream-use context |
+| Change management | Versioning, change review, support contact, and replacement/deprecation approach |
 
-Certification is not a substitute for access control, privacy review, data contracts or ongoing monitoring. Reassess certification after material schema, logic, source or purpose changes.
+A passing pipeline run is evidence, not automatic certification of every output. Map tests to individual assets and review each asset independently. Certification does not replace access control, privacy review, data contracts, or ongoing monitoring. Reassess after material changes to schema, logic, source, purpose, or risk.
 
-## 5. Candidate assets for this project
+## 5. Corporate Learning candidate scope
 
-The following are proposed names in the target Gold model, not deployed tables. Certification is conditional on implementation and evidence.
+The 2026-12-13 owner-supplied inventory reports 9 tables and 2 Metric Views in `dev_learning.gold`. The following names are candidates based on project documentation and must be reconciled against live workspace metadata before a decision:
 
-| Candidate asset | Recommendation | Conditions before certification |
+| Candidate | Initial priority | Additional review before certification |
 |---|---|---|
-| `gold.dim_course` | High priority | Stable course key, validated attributes, owner and documented course lifecycle |
-| `gold.fact_enrollment` | High priority | One row per enrollment, validated status mapping, date rules and completion definition |
-| `gold.mart_learning_engagement` | High priority | Agreed qualifying events, grain, time-window logic and clear duration caveats |
-| `gold.fact_learning_event` | Later | Unique event key, event taxonomy, duplicate handling and duration validation |
-| `gold.fact_feedback` | Conditional | Rating scale validation, duplicate handling, response-bias caveat and restricted free-text access |
-| `gold.dim_learner` | Conditional | Data minimization, privacy classification, restricted identifiers and approved consumer purpose |
+| `dim_course` | High | Stable course key, attributes, lifecycle and owner |
+| `fact_enrollment` | High | One row per enrollment, status mapping, dates and completion definition |
+| `mart_course_performance` | High | Grain, metric definitions, filters and aggregation behavior |
+| `mart_learning_engagement` | High | Qualifying events, time windows, grain and duration caveats |
+| `mv_course_performance` | High | Governed measures, dimensions, aggregation semantics and query validation |
+| `mv_learning_engagement` | High | Governed measures, dimensions, aggregation semantics and query validation |
+| `dim_learner` | Conditional | Data minimization, privacy classification, restricted identifiers and purpose |
+| `fact_learning_event` | Conditional | Event taxonomy, unique key, duplicates and duration validation |
+| `fact_feedback` | Conditional | Rating scale, duplicates, response bias and restricted free-text access |
+| `mart_course_feedback` | Conditional | Confirm live existence, grain, aggregation and sensitive content handling |
+| `data_quality_results` | Operational | Confirm live existence, rule definitions, run traceability and operational purpose |
 
-Do not certify Bronze raw landing tables by default. Bronze assets should prioritize source fidelity, traceability and controlled access. Silver assets may be certified only where there is a clear, reusable consumer contract and the same evidence criteria are met. Gold is a sensible starting point, not an automatic certification tier.
+The table above is a candidate register, not proof that every named object exists or is eligible. The live workspace inventory is authoritative. Resolve any discrepancy before changing the register or applying a native status.
 
-## 6. Certification SQL examples
+Do not certify Bronze raw landing tables by default. Silver assets may be certified only when they have a clear reusable consumer contract and meet the same evidence criteria. Gold is a sensible starting point, not an automatic certification tier. Metric Views require semantic validation in addition to their underlying data checks.
 
-After the target object exists and the approval evidence is complete, an authorized principal can apply the native system tag. Example:
+## 6. Native tag application boundary
+
+Applying a native certification or deprecation status is a governed change. It requires:
+- Confirmed object existence and supported object type.
+- Completed evidence record.
+- Explicit approval by the designated Business Owner and Data Steward.
+- Confirmation of the authorized principal and required workspace privileges.
+- A recorded change/commit or approval reference.
+
+Illustrative SQL only; do not execute without the preceding approvals and permission checks:
 
 ```sql
 SET TAG ON TABLE dev_learning.gold.fact_enrollment
   `system.certification_status` = `certified`;
-
-SET TAG ON TABLE dev_learning.gold.old_enrollment_summary
-  `system.certification_status` = `deprecated`;
 ```
 
-These are illustrative commands. The referenced objects must exist, and the executing principal must have the required privileges. Azure Databricks documents the `ASSIGN` privilege on the governed system tag; object ownership or the required `APPLY TAG`, `USE SCHEMA` and `USE CATALOG` privileges may also be required, depending on the operation and workspace configuration. Validate exact permissions in the target workspace.
-
-For discovery, Databricks documents search filtering such as:
-
-```text
-type:table certificationStatus:certified
-```
-
-Search syntax and supported object types should be verified against the workspace UI/version.
+The exact syntax, supported object types, tag privileges, and required object privileges must be checked against the current workspace documentation and configuration. This policy does not authorize applying tags.
 
 ## 7. Deprecation procedure
 
 Before marking an asset deprecated:
 
-1. Identify the reason and approving owner.
-2. Identify a replacement asset, if one exists.
-3. Notify known downstream consumers and update related Pages, Wikis and Metric Views.
-4. Assess dashboards, Genie instructions, jobs and queries that depend on the asset.
-5. Apply the native `deprecated` status where supported.
-6. Retain or remove the asset according to retention, audit and platform policies. Deprecation alone does not delete data or revoke access.
+1. Record the reason and approving owner.
+2. Identify a replacement, if one exists.
+3. Identify downstream Pages, Wikis, Metric Views, dashboards, Genie instructions, jobs, queries, and applications.
+4. Notify known consumers and update documentation.
+5. Obtain approval and verify native tag support and permissions.
+6. Apply the native `deprecated` status where supported.
+7. Retain or remove the asset according to retention, audit, and platform policies. Deprecation alone does not delete data or revoke access.
 
-## 8. Ownership and review
+## 8. Roles and review
 
-- **Business owner:** approves definition, intended use and business fitness.
-- **Data steward:** coordinates metadata, evidence, review and consumer communication.
-- **Technical owner:** provides lineage, tests, freshness and operational evidence.
-- **Platform/security owner:** validates permissions and supported workspace capabilities.
+- **Business Owner:** approves business definition, intended use, and fitness.
+- **Data Steward:** coordinates metadata, evidence, review, and consumer communication.
+- **Technical Owner:** supplies lineage, tests, freshness, and operational evidence.
+- **Platform/Security Owner:** validates permissions, security controls, and supported workspace capabilities.
 
-Review certified assets at a defined cadence and after material changes or recurring quality incidents. The organization should define the review interval and escalation path before production rollout.
+A creator or technical owner ID is not automatically a formally designated Business Owner or Data Steward. Record unassigned roles as pending; do not infer them from the account that created an object.
+
+Define a review cadence and escalation path before production rollout. Reassess certification after material changes or recurring quality incidents.
 
 ## 9. Implementation boundary
 
-This repository documents the proposed policy and candidate assets. It does not create Databricks tables, execute SQL, apply system tags, configure permissions or certify any asset. See [Implementation Status](../delivery/implementation_status.md).
+This policy and its supporting register are documentation. They do not create Databricks objects, execute SQL, apply system tags, configure permissions, or certify assets. Workspace states are marked as owner-reported unless accompanied by independently reproducible evidence. See [Implementation Status](../delivery/implementation_status.md), [Certification Criteria](certification_criteria.md), [Certification Register](certification_register.md), [Certification Evidence](certification_evidence.md), and [Deprecation Procedure](certification_deprecation.md).
