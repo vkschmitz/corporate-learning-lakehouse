@@ -2,16 +2,14 @@
 
 ## Purpose
 
-This inventory is the reconciliation register for assets across the Corporate Learning Lakehouse repository, Azure Databricks Workspace and Unity Catalog. It is a controlled template until each row is populated from a live workspace export or verified query.
-
-Do not interpret a proposed name, target schema or reported resource as proof that the object exists.
+This inventory reconciles assets across the Corporate Learning Lakehouse repository, Azure Databricks Workspace and Unity Catalog. The latest workspace inventory was supplied in a read-only compliance audit dated 2026-12-13. Because this repository connection does not query Databricks, workspace details are marked **workspace-reported** and must be supported by exported metadata or reproducible query evidence before being treated as independently verified.
 
 ## Asset status vocabulary
 
 | Status | Meaning |
 |---|---|
-| Reported | Mentioned by a user or workspace assistant; not independently verified |
-| Found | Located in the live workspace or Unity Catalog with its exact identifier and type |
+| Reported | Mentioned in the user-supplied audit; not independently queried by this repository connection |
+| Found | Located with an exact identifier and type in a live workspace query or export |
 | Versioned | Definition or source artifact is committed to GitHub |
 | Validated | Executed successfully and checked against an expected result |
 | Published | Approved for its intended consumer audience |
@@ -21,10 +19,9 @@ Do not interpret a proposed name, target schema or reported resource as proof th
 ## Inventory fields
 
 For every asset, record:
-
 - Project / subject area.
 - Exact fully qualified identifier or workspace path.
-- Asset type (table, view, Metric View, notebook, dashboard, Genie Agent, SQL query, job, volume, Page, tag or other).
+- Asset type.
 - Catalog, schema or workspace folder.
 - Medallion layer / consumption role.
 - Environment boundary (DEV, TEST, PRD or unconfirmed).
@@ -37,58 +34,78 @@ For every asset, record:
 - Validation evidence, date and reviewer.
 - Status, issue and next action.
 
-## Known project boundaries
+## Corporate Learning Lakehouse
 
-### Corporate Learning Lakehouse
+Catalog: `dev_learning`. Workspace audit reports:
+- 5 managed Bronze tables: `users`, `courses`, `enrollments`, `learning_events`, `feedback`.
+- 5 managed Silver tables with the same entity names.
+- Gold contains only `data_quality_results`, with 17 checks passing in run `c13555b6`.
+- Volume: `dev_learning.bronze.landing`, containing five CSV files.
+- Notebooks: 00 project overview and notebooks 01–04.
+- Notebook 04 is blocked by Auto Mode; eight expected Gold business objects are not yet validated.
+- Corporate Metric Views and Corporate Learning Genie Agent are not created.
+- No Jobs, alerts or saved queries were reported.
 
-The repository starter uses catalog `dev_learning` with sibling schemas `bronze`, `silver` and `gold`. Its source files and code are committed, but the implementation status document must be consulted for workspace execution evidence.
+Reported sample baselines: 10 enrollments, 7 completed, 70.0% completion, 5 feedback submissions, weighted rating 4.6, 10 events, 6 active learners and 1,025 recorded learning minutes. These are synthetic sample expectations, not production KPIs.
 
-### Gaming & Academic Analytics
+## Gaming & Academic Analytics
 
-The reported migration target uses sibling schemas under catalog `workspace`:
+Catalog: `workspace`. The 2026-12-13 audit reports a schema-per-layer migration and 24 objects:
 
-- `learning_bronze`
-- `learning_silver`
-- `learning_gold`
-- `learning_serving`
-- `learning_ops`
+| Schema | Reported contents | Count |
+|---|---|---:|
+| `learning_bronze` | Bronze source table | 1 |
+| `learning_silver` | Silver cleaned table | 1 |
+| `learning_gold` | Gold analytical tables | 4 |
+| `learning_serving` | Serving tables, SQL views and one Metric View | 15 |
+| `learning_ops` | Quality and observability objects | 3 |
+| **Total** | | **24** |
 
-This is a target architecture, not proof that all schemas or objects have been migrated. The environment represented by catalog `workspace` remains unconfirmed until verified.
+Reported key objects:
+- Bronze: `bronze_gaming_academic_performance`.
+- Silver: `silver_gaming_academic_clean`.
+- Gold: `gold_grades_by_genre`, `gold_sleep_performance`, `gold_behavior_segments`, `gold_performance_levels`.
+- Serving Metric View: `learning_serving.gaming_academic_metric_view`.
+- Operational objects: `quality_gaming_academic_checks`, `pipeline_observability_metrics`, `pipeline_observability_summary`.
 
-## Reported Gaming & Academic inventory
+The audit reports that serving views depend on serving tables and the Metric View depends on `learning_silver.gaming_academic_clean`; a validation query returned 8,000 rows. Exact names and definitions for the other serving assets must be exported to complete this inventory.
 
-The following inventory was reported during project work and must be revalidated in the live workspace. It is not a verified current-state catalog.
+### Workspace-only artifacts and validation
 
-| Reported asset group | Reported examples | Verification |
+| Asset | Reported state | Next action |
 |---|---|---|
-| Bronze | `bronze_gaming_academic_performance` | Pending live inventory |
-| Silver | `silver_gaming_academic_clean` | Pending live inventory |
-| Gold | `gold_grades_by_genre`, `gold_sleep_performance`, `gold_behavior_segments`, `gold_performance_levels` | Pending live inventory |
-| SQL views | Five `vw_*` views | Exact names and definitions pending |
-| SQL queries | Two `sql_*` resources | Exact names and paths pending |
-| Metric View | `gaming_academic_metric_view` | Location and definition pending |
-| Quality / observability | `quality_gaming_academic_checks`, `pipeline_observability_metrics`, `pipeline_observability_summary` | Pending live inventory |
-| Notebooks | Eight notebooks in `Learning/gaming-academic/01–08` | Workspace paths and exports pending |
-| Dashboards | Dashboard assets reported in the workspace | Exact names, types and exports pending |
-| Genie Agent | Gaming Academic Performance Assistant | Agent exists by user report; resource validation pending |
+| Notebooks 01–08 | Workspace-only | Export, review and run end to end |
+| Dashboard `.lvdash.json` | Workspace-only; dataset points to `learning_serving.gaming_academic_metric_view` | Export, version and verify widget rendering |
+| Metric View YAML | Workspace-only | Export and commit reviewed definition |
+| Source CSV | `data/raw/Gaming_Academic_Performance.csv` absent from repository | Confirm provenance and redistribution rights before export |
+| Gaming Academic Performance Assistant | Deleted at user's request | Do not recreate without new approval |
+| Fleet and Bakehouse Genie assets | In Trash | Permanent deletion not confirmed |
+| `learning_analytics` schema | Empty, 0 objects | Retain pending dependency check and explicit drop approval |
 
-## Known stale Genie references
+The audit reports zero remaining legacy `learning_analytics` references in the repository, eight Gaming notebooks and dashboard definition. It also reports 88 reference updates. Re-run automated searches and notebooks to preserve reproducible evidence.
 
-A Genie configuration warning reported that these five names do not exist at the specified legacy location:
+The catalog name `workspace` does not establish a production boundary. No separate production catalog or DEV/PRD boundary was reported.
 
-- `workspace.learning_analytics.dashboard_performance_distribution`
-- `workspace.learning_analytics.dashboard_sleep_grade_analysis`
-- `workspace.learning_analytics.dashboard_study_gaming_matrix`
-- `workspace.learning_analytics.dashboard_gaming_profile_distribution`
-- `workspace.learning_analytics.dashboard_executive_summary`
+## Genie and dashboard references
 
-The warning establishes that the references are unresolved at those identifiers. It does not establish whether equivalent dashboards, tables or views exist elsewhere. Search by exact name and distinguish Unity Catalog objects from Databricks dashboard resources before proposing replacements.
+The audit reports no active Genie Spaces. The Gaming Academic Performance Assistant was deleted. Corporate Learning Genie has not been created. The previous five legacy dashboard references were reported unresolved; the current dashboard reportedly points to the serving Metric View. Keep dashboard resources separate from queryable Unity Catalog tables and views.
 
-Do not mechanically replace `learning_analytics` with `learning_serving`. A dashboard is a workspace consumption asset, not automatically a Unity Catalog table or view.
+## Unity Catalog governance state
+
+The audit reports:
+- 0 custom tags applied.
+- 0 explicit table grants.
+- Schema privileges limited to factory defaults.
+- Domains and Subdomains not configured.
+- 8 Page drafts and 7 Table Wiki drafts, none published.
+- No assets certified.
+- No DEV/PRD catalog boundary.
+
+Apply official business Domain/Subdomain associations only to approved production Gold business assets. Do not associate Bronze, Silver, development Gold or operational objects by default. Serving assets, dashboards and Genie Agents may be associated only when they are governed consumption assets based on approved production Gold data.
 
 ## Reconciliation workflow
 
-1. Export or query the live Workspace and Unity Catalog inventories.
+1. Export or query live Workspace and Unity Catalog inventories.
 2. Resolve exact object types and fully qualified locations.
 3. Record environment, owner, grants, lineage and dependencies.
 4. Compare live assets with repository paths and definitions.
@@ -96,15 +113,11 @@ Do not mechanically replace `learning_analytics` with `learning_serving`. A dash
 6. Agree the canonical source location for each code artifact.
 7. Export and review notebooks, SQL, Metric View definitions and dashboard definitions where supported.
 8. Validate assets in the target workspace.
-9. Update this register and `docs/delivery/implementation_status.md`.
+9. Update this register and [Implementation Status](../delivery/implementation_status.md).
 10. Retire old objects only after downstream validation, approval and a rollback window.
-
-## Domain / Subdomain policy
-
-For Gaming & Academic, official business Domain/Subdomain association is reserved for approved business assets in a verified production Gold boundary. Serving views, dashboards and Genie Agents may be associated when they are governed consumption assets based on those approved production Gold assets. Bronze, Silver, development Gold and operational assets are not automatically associated.
-
-A dashboard or Genie Agent is not a Gold table. Its association expresses business context and discovery, not physical layer membership.
 
 ## Evidence standard
 
 A row may move to **Found** only with a live identifier and object type. It may move to **Versioned** only after the source artifact is committed. It may move to **Validated** only with execution evidence and expected-result checks. Preserve links to workspace runs, query history, screenshots or exported metadata where available.
+
+Workspace-reported information must not be described as independently verified. The catalog name, a committed document or generated code is not proof of deployment, production readiness or certification.
