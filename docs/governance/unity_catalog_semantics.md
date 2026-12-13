@@ -8,7 +8,7 @@ This guide maps the business knowledge model for Corporate Learning to Unity Cat
 
 **Technical organization:** metastore > catalog > schema > table, view, volume, function or model.
 
-**Business semantics:** domains and subdomains group assets by business purpose; Pages define governed business concepts; table Wikis document individual tables; tags classify assets; Metric Views define reusable KPIs; certification and deprecation communicate trust and lifecycle.
+**Business semantics:** Domains and Subdomains group assets by business purpose; Pages define governed business concepts; table Wikis document individual tables; tags classify assets; Metric Views define reusable KPIs; certification and deprecation communicate trust and lifecycle.
 
 ## 2. Proposed business taxonomy
 
@@ -56,11 +56,11 @@ Use a consistent table Wiki template:
 
 Example: the Wiki for `gold.fact_enrollment` should state that one row represents one enrollment, identify the source enrollment entity, define completion status handling, list its learner and course relationships, and link to the Enrollment and Course Completion Pages.
 
-## 5. Tags
+## 5. Tags: classification versus certification
 
 Tags provide metadata for classification and discovery. Tags do not grant or deny access.
 
-Suggested tag vocabulary, subject to the workspace's governed-tag capabilities and enterprise policy:
+Suggested custom tag vocabulary, subject to enterprise policy and workspace capabilities:
 
 | Tag key | Example values | Use |
 |---|---|---|
@@ -69,9 +69,11 @@ Suggested tag vocabulary, subject to the workspace's governed-tag capabilities a
 | medallion_layer | bronze, silver, gold | Data processing layer |
 | data_sensitivity | internal, confidential, restricted | Sensitivity classification |
 | data_product | learning_analytics | Data product |
-| lifecycle_status | draft, validated, certified, deprecated | Lifecycle metadata |
+| lifecycle_status | draft, validated, approved_for_certification | Internal workflow metadata, if the organization chooses to track it as a custom tag |
 
-Apply tags consistently to relevant assets. Do not treat a tag such as `restricted` as a substitute for Unity Catalog grants, row filters or column masks.
+Do not put `certified` or `deprecated` in a custom lifecycle tag as a substitute for the native Databricks certification signal. Azure Databricks provides the managed system tag `system.certification_status` with the documented values `certified` and `deprecated`. It is a separate system tag, not a user-defined tag. See the [Data Asset Certification and Deprecation Policy](data_asset_certification.md).
+
+Tags are not security controls. Enforce access with Unity Catalog grants and, where needed, row filters and column masks.
 
 ## 6. Metric Views
 
@@ -91,7 +93,9 @@ For each metric, document grain, dimensions, numerator, denominator, filters, ex
 
 ## 7. Certification and deprecation
 
-Certify an asset only after its owner, definition, quality checks, lineage and intended use are validated. Deprecate assets that are replaced, misleading or no longer supported, and provide a replacement reference.
+Use the native `system.certification_status` tag only after the asset passes the approval criteria. The supported values are `certified` and `deprecated`, not maturity stages. Do not certify assets simply because they are in the Gold layer.
+
+The project's readiness workflow, candidate asset matrix, SQL examples and deprecation procedure are maintained in the [Data Asset Certification and Deprecation Policy](data_asset_certification.md). Confirm support for each object type in the target Azure Databricks workspace before applying the system tag beyond documented table/view use cases.
 
 ## 8. Practical implementation sequence
 
@@ -101,9 +105,9 @@ Certify an asset only after its owner, definition, quality checks, lineage and i
 4. Create Domains and Subdomains for business discovery.
 5. Add table descriptions and table Wikis.
 6. Create Pages for authoritative business concepts.
-7. Apply approved tags.
+7. Apply approved custom classification tags.
 8. Implement Metric Views from validated Gold data.
-9. Evaluate certification and deprecation signals.
+9. Review certification eligibility and apply native status only after approval.
 10. Configure Genie using curated assets and verified business context.
 
 ## 9. Documentation references
@@ -113,6 +117,7 @@ Certify an asset only after its owner, definition, quality checks, lineage and i
 - [Pages](https://learn.microsoft.com/en-us/azure/databricks/uc-semantic/pages)
 - [Unity Catalog Wikis](https://learn.microsoft.com/en-us/azure/databricks/uc-semantic/wikis)
 - [Unity Catalog metric views](https://learn.microsoft.com/en-us/azure/databricks/metric-views/)
+- [Mark data as certified or deprecated](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/)
 - [What is Unity Catalog?](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog)
 - [Unity Catalog best practices](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/best-practices)
 
