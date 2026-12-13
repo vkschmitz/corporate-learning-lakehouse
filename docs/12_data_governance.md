@@ -1,57 +1,133 @@
-# Data Governance Model
+# Data Governance and Unity Catalog Operating Model
 
-## Purpose
+## 1. Purpose
 
-Define the minimum governance controls for a trustworthy corporate learning analytics product.
+This document defines the governance operating model for the Corporate Learning Lakehouse and maps it to Azure Databricks Unity Catalog. It is a design blueprint, not a claim that the controls are configured in a live workspace.
 
-## Roles and accountability
+## 2. Governance scope
+
+Governance covers:
+- Business purpose and domain ownership.
+- Data ownership and stewardship.
+- Business glossary and metadata.
+- Data quality and fitness for use.
+- Classification, privacy and access.
+- Lineage, auditability and lifecycle.
+- Metric definitions and certification.
+- Discovery and documentation for human and AI consumers.
+
+## 3. Roles and accountability
 
 | Role | Accountability |
 |---|---|
-| Business data owner | Approves purpose, definitions, access expectations and quality thresholds |
+| Business data owner | Approves purpose, definitions, access requirements and quality thresholds |
 | Data steward | Maintains business glossary, metadata, issue triage and rule alignment |
-| Data platform owner | Operates storage, access, reliability and platform controls |
-| Data engineer / analytics engineer | Implements ingestion, transformations, tests and technical lineage |
-| Analytics consumer | Uses metrics within documented definitions and access conditions |
+| Data platform owner | Operates platform foundations, access and reliability |
+| Data / analytics engineer | Implements ingestion, transformations, tests and technical lineage |
+| Analytics consumer | Uses assets within documented purpose, definitions and access conditions |
 
-These are proposed accountabilities for the portfolio model, not assigned real people.
+Assign ownership to groups where practical. Production catalogs and schemas should not depend on one individual account.
 
-## Governance domains
+## 4. Business taxonomy: Domains and Subdomains
 
-### Ownership and stewardship
-Assign an owner and steward to each critical entity and published metric. Record escalation paths and review cadence.
+Unity Catalog Domains and Subdomains group governed assets by business purpose for discovery. They do not replace the catalog-schema-object namespace.
 
-### Metadata and business glossary
-Document business definitions for learner, enrollment, completion, active learner, learning event and learning track.
+Proposed taxonomy:
 
-### Data quality
-Link each critical data element to validation rules, thresholds, issue ownership and remediation status.
+| Domain | Subdomain | Scope |
+|---|---|---|
+| Corporate Learning | Learning Operations | Learners, courses, enrollments, learning events and feedback |
+| Corporate Learning | Data Literacy | Data capability journeys and learning outcomes, future extension |
+| Corporate Learning | AI Enablement | AI learning, adoption and outcome evidence, future extension |
 
-### Classification and privacy
-Learner records can contain personal information. Minimize identifiers, avoid publishing names in broad-access analytical layers, and restrict free-text feedback. Apply purpose limitation, retention and deletion rules before using real data.
+The current CSVs support Learning Operations. Do not classify assets as Data Literacy or AI Enablement merely because the project is related to those initiatives. Use the subdomain that reflects the actual content and intended business use of each asset.
 
-### Access control
-Apply least privilege by role and dataset. Separate administrative access from consumption access. Review permissions periodically.
+## 5. Technical organization: Unity Catalog
 
-### Lineage and traceability
-Track source file, ingestion batch, transformation version and downstream products. Consumers should be able to trace a KPI back to its source entities and definition.
+Unity Catalog follows `metastore.catalog.schema.object`.
 
-### Metric governance
-Every certified metric should have a name, definition, grain, calculation, owner, refresh expectation and known limitations.
+Recommended initial pattern:
+- Catalog: `dev_learning` for development.
+- Schemas: `bronze`, `silver`, `gold`.
+- Objects: tables, views, volumes, functions and models.
 
-## Databricks governance target
+For separate lifecycle environments, consider `dev_learning`, `test_learning` and `prod_learning`. Create additional catalogs only when there is a real isolation, ownership, workspace or access boundary. Do not create catalogs solely to mirror every business label.
 
-Unity Catalog is a target implementation option for catalog, schema, table, permission, lineage and audit controls. No Unity Catalog configuration is included in the current repository.
+## 6. Metadata and semantic knowledge
 
-## Governance operating cycle
+| Capability | Governance purpose | Example |
+|---|---|---|
+| Domains / Subdomains | Business discovery taxonomy | Corporate Learning > Learning Operations |
+| Pages | Governed concepts and authoritative business definitions | Active Learner, Course Completion |
+| Table Wikis (Beta) | Collaborative table documentation | grain, source, usage, caveats |
+| Tags | Classification and discovery metadata | sensitivity, domain, layer, lifecycle |
+| Metric Views | Governed reusable KPI logic | Completion Rate |
+| Certification / Deprecation | Trust and lifecycle signals | validated Gold mart |
 
-1. Define business purpose and owner.
-2. Classify the data and approve access.
-3. Document the data contract and metric definition.
-4. Implement quality and lineage controls.
-5. Monitor issues and consumer feedback.
-6. Review definitions, access and retention periodically.
+Tags are not security controls. Enforce access with Unity Catalog privileges and, where needed, row filters and column masks.
 
-## Status
+### Suggested tags
 
-Governance model documented. No production governance configuration is deployed through this repository.
+- `business_domain=corporate_learning`
+- `business_subdomain=learning_operations`
+- `medallion_layer=bronze|silver|gold`
+- `data_sensitivity=internal|confidential|restricted` (confirm enterprise classification policy)
+- `data_product=learning_analytics`
+- `lifecycle_status=draft|validated|certified|deprecated`
+
+Only apply tag values supported by the organization's approved taxonomy and the target workspace's governed-tag capabilities.
+
+### Page governance
+
+Each Page should include definition, scope, inclusion/exclusion rules, owner, steward, related tables, related metrics, examples and known limitations. Pages should be authoritative business knowledge, not a duplicate of every technical column description.
+
+### Table Wiki governance
+
+Each table Wiki should include purpose, grain, key, source, lineage, column meanings, sensitive attributes, refresh expectation, quality rules, owner, steward and downstream dependencies.
+
+## 7. Data quality
+
+Critical entities require:
+- Primary-key completeness and uniqueness.
+- Referential integrity between learner, course, enrollment, event and feedback.
+- Valid date and status domains.
+- Non-negative duration.
+- Rating within the documented scale.
+- Freshness expectations.
+- Explicit quarantine and remediation procedures.
+
+A technically valid record is not automatically fit for a business decision. Business owners approve definitions and thresholds.
+
+## 8. Privacy and access control
+
+- Use least privilege.
+- Grant access to groups rather than individuals whenever possible.
+- Distinguish metadata discovery from permission to query data.
+- Use `BROWSE` for discovery where appropriate.
+- Require `USE CATALOG` and `USE SCHEMA` as applicable, plus object-level privileges.
+- Use row filters and column masks when access needs differ within a dataset.
+- Avoid exposing names and free-text feedback in broadly accessible marts.
+- Define retention and deletion before loading real learner data.
+
+## 9. Lineage, audit and lifecycle
+
+Track source, ingestion batch, transformation version, published table, metric and consuming dashboard or Genie asset. Review audit logs and lineage as part of operational governance.
+
+Use certification only after owner approval, quality validation and metric verification. Deprecate replaced or misleading assets with a documented replacement path.
+
+## 10. Governance workflow
+
+1. Register the business asset and intended use.
+2. Assign owner and steward.
+3. Classify the data and determine access requirements.
+4. Define schema, data contract and quality rules.
+5. Publish metadata, Pages and table Wiki documentation.
+6. Implement Unity Catalog privileges and relevant policies.
+7. Validate lineage and metric definitions.
+8. Certify the asset when evidence supports trust.
+9. Monitor quality, access and usage.
+10. Review ownership, definitions and retention periodically.
+
+## 11. Implementation status
+
+This document describes the target governance model. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time.
