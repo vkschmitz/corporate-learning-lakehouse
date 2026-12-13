@@ -2,40 +2,39 @@
 
 ## Purpose
 
-Convert Bronze source records into consistent, analytics-ready entities while preserving traceability to the source.
+Convert Bronze source records into consistent, typed, analytics-ready entities while preserving traceability.
 
-## Target entities
+## Implemented starter artifact
 
-- silver_users
-- silver_courses
-- silver_enrollments
-- silver_learning_events
-- silver_feedback
+[notebooks/02_silver_standardization.py](../../notebooks/02_silver_standardization.py) standardizes the five Bronze entities and writes Delta tables to `dev_learning.silver`.
 
-## Transformation standards
+## Target entities and transformations
 
-| Area | Rule |
+| Entity | Key transformations |
 |---|---|
-| Naming | lowercase snake_case |
-| Keys | Preserve source identifiers and validate uniqueness |
-| Dates | Parse to DATE or TIMESTAMP with an explicit timezone convention |
-| Numeric fields | Cast duration_hours, duration_minutes and rating to numeric types |
-| Status | Standardize enrollment status to an approved domain |
-| Text | Trim whitespace; do not silently rewrite learner feedback |
-| Duplicates | Detect by primary key and apply a documented rule |
-| Relationships | Validate user_id and course_id references |
+| users | Trim text, parse created_at as DATE |
+| courses | Trim text, cast duration_hours to DECIMAL, parse created_at |
+| enrollments | Normalize status, parse enrollment_date and completion_date |
+| learning_events | Normalize event_type, parse event_timestamp, cast duration |
+| feedback | Cast rating to INT, parse submitted_at, preserve comment in Silver |
 
-## Relationship checks
+## Relationship rules
 
-- enrollments.user_id must reference users.user_id.
-- enrollments.course_id must reference courses.course_id.
-- learning_events.user_id and course_id must reference valid entities.
-- feedback.user_id and course_id must reference valid entities.
+- enrollments.user_id references users.user_id.
+- enrollments.course_id references courses.course_id.
+- learning_events.user_id and course_id reference valid entities.
+- feedback.user_id and course_id reference valid entities.
 
-## Important semantic caveats
+These relationships are checked by [notebooks/03_quality_checks.py](../../notebooks/03_quality_checks.py), which runs after Silver publication and blocks Gold publication on critical failures.
 
-A learning event is not automatically a unique learner or a completed course. Completion should be derived from an agreed source of truth, preferably enrollment status and completion_date, with event records used as supporting activity evidence.
+## Semantic safeguards
 
-## Implementation status
+A learning event is not automatically a unique learner or a completed course. Completion is sourced from normalized enrollment status and completion_date. Event records provide supporting activity evidence.
 
-Transformation rules are documented. Silver tables and executable transformations are not present in the current repository snapshot.
+## Privacy
+
+The feedback comment is retained in Silver for traceability, but it is intentionally excluded from the Gold fact table in the starter model. Apply restricted access to raw and Silver data, learner names and free-text fields according to the organization's privacy classification.
+
+## Status
+
+Starter transformation notebook committed. Workspace execution and Delta table creation have not yet been evidenced.
