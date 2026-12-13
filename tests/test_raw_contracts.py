@@ -69,6 +69,22 @@ class RawContractTests(unittest.TestCase):
         for row in self.data["learning_events.csv"]:
             self.assertGreaterEqual(float(row["duration_minutes"]), 0)
 
+    def test_learning_metric_baselines(self):
+        enrollments = self.data["enrollments.csv"]
+        completed = [row for row in enrollments if row["status"].strip().lower() == "completed"]
+        self.assertEqual(len(enrollments), 10)
+        self.assertEqual(len(completed), 7)
+        self.assertAlmostEqual(100.0 * len(completed) / len(enrollments), 70.0)
+
+        feedback = self.data["feedback.csv"]
+        self.assertEqual(len(feedback), 5)
+        self.assertAlmostEqual(sum(int(row["rating"]) for row in feedback) / len(feedback), 4.6)
+
+        events = self.data["learning_events.csv"]
+        self.assertEqual(len(events), 10)
+        self.assertEqual(len({row["user_id"] for row in events}), 6)
+        self.assertEqual(sum(int(row["duration_minutes"]) for row in events), 1025)
+
     def test_completed_enrollments_have_valid_completion_dates(self):
         for row in self.data["enrollments.csv"]:
             if row["status"].strip().lower() == "completed":
