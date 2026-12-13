@@ -1,61 +1,65 @@
 # Implementation Status and Evidence
 
-This page distinguishes assets currently present in the repository from proposed architecture, governance policy and future implementation.
+This page distinguishes code committed to GitHub from components actually executed or deployed in Azure Databricks.
 
 ## Present in the repository
 
 | Component | Evidence | Status |
 |---|---|---|
-| Synthetic learner source | data/raw/users.csv | Present |
-| Synthetic course source | data/raw/courses.csv | Present |
-| Synthetic enrollment source | data/raw/enrollments.csv | Present |
-| Synthetic learning event source | data/raw/learning_events.csv | Present |
-| Synthetic feedback source | data/raw/feedback.csv | Present |
-| Business and architecture documentation | docs/ | Present as design documentation |
-| Governance operating model | docs/governance/data_governance.md | Documented, not deployed |
-| Unity Catalog Semantics design | docs/governance/unity_catalog_semantics.md | Documented, not deployed |
-| Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied to live assets |
+| Synthetic learner, course, enrollment, event and feedback CSVs | data/raw/*.csv | Present |
+| Business, architecture and governance documentation | docs/ | Documented |
+| Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied |
+| Environment bootstrap SQL | sql/00_environment_setup.sql | Committed, not executed |
+| Gold consumption SQL views | sql/10_gold_consumption_views.sql | Committed, not executed |
+| Bronze ingestion notebook | notebooks/01_bronze_ingestion.py | Committed, not executed |
+| Silver standardization notebook | notebooks/02_silver_standardization.py | Committed, not executed |
+| Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
+| Gold modeling notebook | notebooks/04_gold_models.py | Committed, not executed |
+| Local source contract tests | tests/test_raw_contracts.py | Committed, CI run pending verification |
+| GitHub Actions workflow | .github/workflows/quality-checks.yml | Committed, run pending verification |
+| Databricks Asset Bundle job | databricks.yml and databricks/resources/ | Committed, bundle validation/deployment pending |
 
-## Not present in the current repository snapshot
+## Not yet evidenced as deployed
 
 | Component | Status |
 |---|---|
-| Executable Databricks notebooks | Not committed |
-| PySpark ingestion and transformation code | Not committed |
-| Delta Bronze, Silver or Gold tables | Not deployed or evidenced |
-| Automated data quality tests | Not committed |
-| Pipeline observability implementation | Not committed |
-| SQL model files under sql/ | Not committed |
-| Dashboard definitions or deployed dashboards | Not committed |
-| Unity Catalog configuration | Not committed or deployed |
-| Domains and Subdomains configuration | Not committed or deployed |
-| Pages and table Wikis configuration | Not committed or deployed |
-| Governed tags and Metric Views | Not committed or deployed |
+| Azure Databricks catalog, schemas and landing volume | Not created/evidenced |
+| Bronze, Silver and Gold Delta tables | Not created/evidenced |
+| Successful end-to-end Databricks job run | Not evidenced |
+| Persisted quality results from a workspace run | Not evidenced |
+| SQL consumption views | Not created/evidenced |
+| Unity Catalog Domains and Subdomains | Not configured/evidenced |
+| Pages and table Wikis | Not configured/evidenced |
+| Custom governed tags and Metric Views | Not configured/evidenced |
 | Native `system.certification_status` tags | Not applied; no project asset is certified |
-| Databricks Genie Space configuration | Not committed or deployed |
+| Databricks Genie Space | Not configured/evidenced |
+| Production-grade incremental ingestion, quarantine and monitoring | Not implemented |
 | Azure infrastructure and Terraform | Not committed |
 
-## Certification status boundary
+## Certification boundary
 
-The certification policy defines eligibility criteria, a proposed internal approval workflow and candidate Gold assets. The names in the policy are target-model proposals, not existing tables. The native Databricks system tag has not been applied. A documented policy must not be represented as a certified data product or a deployed Unity Catalog control.
+The certification policy defines eligibility criteria, an internal approval workflow and candidate assets. Candidate names are target-model proposals. The native Databricks system tag has not been applied. A documented policy or committed notebook must not be represented as a certified data product or deployed Unity Catalog control.
 
 ## Evidence standard
 
-A component should move to Implemented only when the repository contains the relevant code or configuration and the project includes reproducible execution evidence, such as test results, screenshots, run metadata or documented deployment steps.
+Move a component to **Implemented** only when the repository contains the relevant code/configuration and there is reproducible evidence, such as:
+- successful GitHub Actions run;
+- successful Databricks bundle validation and deployment;
+- successful Databricks job run with run URL and output;
+- table and schema verification queries;
+- quality results and test evidence;
+- screenshots or export of configured governance metadata.
 
-A data asset should move to Certified only after the criteria in [Data Asset Certification and Deprecation Policy](../governance/data_asset_certification.md) are met and the native system tag is applied in the target workspace.
+A data asset moves to **Certified** only after the policy criteria are met, owner approval is recorded and the native system tag is applied in the target workspace.
 
-## Suggested delivery increments
+## Next delivery increments
 
-1. Source contracts and schema validation.
-2. Bronze ingestion with metadata and repeatable loads.
-3. Silver transformations with referential integrity checks.
-4. Gold dimensional model and metric marts.
-5. Automated quality tests and observability.
-6. Business metadata, Pages and table Wikis.
-7. Metric Views and BI dashboards.
-8. Certification approval and native system tags.
-9. Genie configuration and evaluation.
-10. Governance and infrastructure automation.
-
-Update this page whenever implementation status changes.
+1. Validate and run GitHub source contract tests.
+2. Configure Databricks CLI authentication and validate the bundle.
+3. Create catalog, schemas and landing volume.
+4. Upload synthetic source CSVs and run the pipeline.
+5. Validate quality results and Gold row counts.
+6. Configure business semantics, access and metadata.
+7. Implement Metric Views and dashboard/Genie consumption.
+8. Apply certification only to approved assets.
+9. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
