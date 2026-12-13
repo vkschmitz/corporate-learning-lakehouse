@@ -83,13 +83,13 @@ See [Gaming & Academic Workspace Migration](../architecture/gaming_academic_work
 | Custom tags | 0 tags applied | Apply only after classification and scope approval |
 | Table grants | 0 explicit table grants reported | Review effective ownership and group-based least privilege |
 | Schema privileges | Factory defaults only reported | Validate access model before broader consumption |
-| Domains / Subdomains | Only default General Domain reported; project taxonomy not created | Create Corporate Learning and three Subdomains after live inventory and feature/permission checks; DEV asset association remains a policy decision |
-| Pages | 8 repository drafts, not published | Bulk-import or use supported workspace workflow after checking duplicates; retain draft status until owners/stewards approve definitions |
+| Domains / Subdomains | Only default General Domain reported; project taxonomy not created | Create Corporate Learning and three Subdomains; associate every eligible dev_learning.gold asset with Learning Operations under the explicit project-scoped DEV exception |
+| Pages | 8 repository drafts, not published | Bulk-import/update all eight Pages; link each to related Gold assets and ensure Overview links every live Gold asset |
 | Table Wikis | Audit reports 7 drafts, not published; repository contains 8 Wiki draft files | Reconcile workspace draft count; publish only after table grain, source and ownership review |
 | Certification | No assets certified | Correct; certification requires explicit approval and evidence |
 | DEV / PRD boundary | Not implemented | Do not treat `workspace` as production; define a separate boundary before production release |
 
-The agreed taxonomy rule remains: official business Domain/Subdomain association is reserved for approved production Gold business assets. Bronze, Silver, Gold DEV and operational objects do not receive production business taxonomy by default. Serving, Metric Views, dashboards and Genie Agents may be associated only when they are governed consumption assets based on approved production Gold data.
+For Corporate Learning, an explicit project-scoped DEV exception applies: every eligible object in dev_learning.gold, including operational data_quality_results, must be associated with Corporate Learning > Learning Operations. Bronze and Silver remain outside this association. This does not make DEV production. Metric Views and the Genie Agent are semantic/consumption assets and may be associated only if the current feature supports those object types; report them separately from Gold-table coverage.
 
 ## 4. Repository and version-control reconciliation
 
@@ -141,8 +141,7 @@ These are owner-reported workspace execution results. This repository update rec
 2. Update the agent instruction to prefer governed Metric Views for GL-001 and GL-006 where the required measure is available, then rerun the relevant regression cases.
 3. Preserve exportable evidence for the eight Gold tables, both Metric Views, Genie Agent configuration, pipeline run and evaluation runs.
 4. Reconcile repository documentation and commit reviewed workspace artifacts/configuration where export is supported.
-5. Create the Corporate Learning Domain and three Subdomains after read-only discovery; import the eight Pages using the supported bulk workflow, preserving draft status where approvals are missing.
-6. Resolve the documented DEV-versus-PRD policy before associating any `dev_learning` assets; do not attach `data_quality_results` or unsupported asset types by default.
+5. Create the Corporate Learning Domain and three Subdomains after inventory; associate 100% of eligible dev_learning.gold assets with Learning Operations under the explicit DEV exception. Import/update all eight Pages and link them to related Gold assets; Overview must link every live Gold asset. Do not associate Bronze/Silver. Report unsupported asset types individually.
 7. Configure and validate Table Wikis and classification tags within the approved environment boundary.
 8. Define DEV/PRD isolation, group-based least-privilege grants, ownership and certification approval workflow.
 9. Design job scheduling, monitoring, alerting and operational ownership before production release.
