@@ -22,7 +22,7 @@ The five current CSVs belong primarily to Corporate Learning > Learning Operatio
 
 ## 3. Pages
 
-Pages are governed business concept documents for people and Genie One to use as authoritative context.
+Pages are governed business concept documents for people and Genie One to use as authoritative context. Azure Databricks announced Genie Ontology general availability on November 9, 2026; verify the target workspace's Pages availability and required permissions before publishing.
 
 Recommended initial Pages: Corporate Learning Overview, Learner, Course, Enrollment, Active Learner, Course Completion, Learning Engagement and Learning Feedback.
 
@@ -86,7 +86,7 @@ Follow the [Unity Catalog Semantics Setup Runbook](unity_catalog_setup_runbook.m
 - [Unity Catalog Wikis](https://learn.microsoft.com/en-us/azure/databricks/uc-semantics/wikis)
 - [Mark data as certified or deprecated](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/)
 
-Feature availability and preview status can change. Validate the current Azure Databricks workspace before implementation.
+Genie Ontology was announced as generally available on November 9, 2026. Table Wikis have a separate Beta lifecycle. Validate each capability independently in the target workspace. See the [Genie Ontology Operating Model](genie_ontology_operating_model.md).
 
 ## 10. Production-only business taxonomy assignment
 
@@ -96,4 +96,4 @@ Serving views and Metric Views may be associated when they expose approved Gold 
 
 The catalog name `workspace` does not establish that an environment is production. Confirm the environment boundary before assigning production status or certification.
 
-See [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md).
+See [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md) and the [Genie Ontology Operating Model](genie_ontology_operating_model.md).
