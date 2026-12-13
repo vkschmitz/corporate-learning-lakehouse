@@ -8,6 +8,7 @@ This page distinguishes code committed to GitHub from components actually execut
 |---|---|---|
 | Synthetic source CSVs | data/raw/*.csv | Present |
 | Business, architecture and governance documentation | docs/ | Documented |
+| Cross-platform asset inventory register | docs/architecture/asset_inventory.md | Template and reported inventory; live reconciliation pending |
 | Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied |
 | Unity Catalog Semantics runbook | docs/governance/unity_catalog_setup_runbook.md | Documented, not executed |
 | Unity Catalog Page drafts | docs/governance/pages/ | Draft content, not published |
@@ -24,28 +25,43 @@ This page distinguishes code committed to GitHub from components actually execut
 | Local source contract tests and notebook syntax check | tests/ and notebooks/ | Passed in GitHub Actions run [#54](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123908878) |
 | GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#64](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49124023189) |
 | Databricks Asset Bundle job | databricks.yml and databricks/resources/ | Committed, bundle validation/deployment pending |
-| Genie evaluation set | docs/consumption/genie_evaluation.md | Draft acceptance criteria, not executed |
+| Corporate Learning Genie evaluation set | docs/consumption/genie_evaluation.md | Baseline criteria documented; execution not evidenced |
+| Gaming & Academic Genie troubleshooting and evaluation guidance | docs/consumption/databricks_genie.md and docs/consumption/genie_evaluation.md | Documented from user-reported warning; live remediation not verified |
 
 ## Not yet evidenced as deployed
 
 | Component | Status |
 |---|---|
-| Azure Databricks catalog, schemas and landing volume | Not created/evidenced |
-| Bronze, Silver and Gold Delta tables | Not created/evidenced |
-| Successful end-to-end Databricks job run | Not evidenced |
-| Persisted quality results from a workspace run | Not evidenced |
-| SQL consumption views and Metric Views | Not created/evidenced |
-| Unity Catalog Domains and Subdomains | Not configured/evidenced |
-| Pages and table Wikis | Not published/evidenced |
-| Custom classification tags | Not applied/evidenced |
+| Corporate Learning Azure Databricks catalog, schemas and landing volume | Not created/evidenced in this repository |
+| Corporate Learning Bronze, Silver and Gold Delta tables | Not created/evidenced in this repository |
+| Successful end-to-end Corporate Learning Databricks job run | Not evidenced |
+| Persisted Corporate Learning quality results from a workspace run | Not evidenced |
+| Corporate Learning SQL consumption views and Metric Views | Not created/evidenced |
+| Corporate Learning Unity Catalog Domains and Subdomains | Not configured/evidenced |
+| Corporate Learning Pages and table Wikis | Not published/evidenced |
+| Corporate Learning custom classification tags | Not applied/evidenced |
 | Native `system.certification_status` tags | Not applied; no project asset is certified |
-| Databricks Genie Space | Not configured/evidenced |
+| Corporate Learning Genie Agent | Not configured/evidenced |
 | Production-grade incremental ingestion, quarantine and monitoring | Not implemented |
 | Azure infrastructure and Terraform | Not committed |
 
+### Gaming & Academic workspace-reported state
+
+| Component | Reported state | Evidence status |
+|---|---|---|
+| Gaming Academic Performance Assistant | User reports that the Genie Agent was created | Workspace configuration not independently inspected |
+| Serverless Starter Warehouse | Reported as the selected warehouse | Permissions and execution not independently validated |
+| Five `workspace.learning_analytics.dashboard_*` references | Genie warning says these identifiers do not exist | Stale references reported; replacement mapping pending |
+| Target schemas `learning_bronze`, `learning_silver`, `learning_gold`, `learning_serving`, `learning_ops` | Documented as migration target | Actual creation and migration not evidenced |
+| Eight Gaming & Academic notebooks | Reported in Workspace | Export and Git versioning pending |
+| Gaming & Academic Metric View and dashboards | Reported as workspace assets | Exact definitions, locations and validation pending |
+| Monthly comparison request | Genie returned a processing error | Root cause not established; date-dimension support must be checked |
+
+The reported Gaming & Academic Agent is distinct from the Corporate Learning Genie evaluation baseline. Do not mark the Gaming migration complete until the sources, schema mapping, dashboard dependencies and evaluation results have been verified.
+
 ## Certification boundary
 
-The certification policy defines eligibility criteria, an internal approval workflow and candidate assets. Candidate names are target-model proposals. The native Databricks system tag has not been applied. A documented policy or committed notebook must not be represented as a certified data product or deployed Unity Catalog control.
+The certification policy defines eligibility criteria, an internal approval workflow and candidate assets. Candidate names are target-model proposals. The native system tag has not been applied. A documented policy or committed notebook must not be represented as a certified data product or deployed Unity Catalog control.
 
 ## Evidence standard
 
@@ -55,24 +71,29 @@ Move a component to **Implemented** only when the repository contains the releva
 - successful Databricks job run with run URL and output;
 - table and schema verification queries;
 - quality results and test evidence;
-- screenshots or export of configured governance metadata.
+- screenshots or export of configured governance metadata;
+- Genie evaluation records with generated SQL, actual result, expected result and reviewer.
 
 A data asset moves to **Certified** only after the policy criteria are met, owner approval is recorded and the native system tag is applied in the target workspace.
 
 ## Next delivery increments
 
-1. Configure Databricks CLI authentication and validate the bundle.
-2. Create catalog, schemas and landing volume.
-3. Upload synthetic source CSVs and run the pipeline.
-4. Validate quality results and Gold row counts.
-5. Configure business semantics, access and metadata.
-6. Query Metric Views and validate measure aggregation.
-7. Configure dashboards and Genie, then execute the evaluation set.
-8. Apply certification only to approved assets.
-9. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
+1. Reconcile the Gaming & Academic live inventory with the [Asset Inventory](../architecture/asset_inventory.md).
+2. Resolve the five reported stale Genie references by verifying exact resource types and locations; do not mechanically rename schemas.
+3. Inspect whether Gaming & Academic data contains a valid observation date before enabling monthly trend questions.
+4. Export and review the eight Gaming & Academic notebooks, Metric View definition, SQL and dashboard assets; confirm data redistribution rights before committing extracts.
+5. Configure Databricks CLI authentication and validate the Corporate Learning Asset Bundle.
+6. Create the Corporate Learning catalog, schemas and landing volume.
+7. Upload synthetic source CSVs and run the Corporate Learning pipeline.
+8. Validate quality results and Gold row counts.
+9. Configure business semantics, access and metadata.
+10. Query Metric Views and validate measure aggregation.
+11. Configure dashboards and Genie, then execute the evaluation set.
+12. Apply certification only to approved assets.
+13. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
 
 ## Gaming & Academic workspace migration
 
-The target schema-per-layer design and migration controls are documented in [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md). The live workspace inventory and proposed schema moves were reported during the working session, but this repository update is documentation only. It does not verify that schemas were created, tables/views moved or recreated, notebooks edited, dashboards updated, or the Genie Space reconfigured.
+The target schema-per-layer design and migration controls are documented in [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md). The live workspace inventory and proposed schema moves were reported during the working session, but this repository update is documentation only. It does not verify that schemas were created, tables/views moved or recreated, notebooks edited, dashboards updated, or the Genie Agent reconfigured.
 
 Update this section only after workspace evidence is available. In particular, verify the catalog's environment boundary before describing `workspace.learning_gold` as production Gold or associating production Domains/Subdomains.
