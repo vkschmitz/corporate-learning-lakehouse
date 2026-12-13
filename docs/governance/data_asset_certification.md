@@ -17,7 +17,7 @@ This is not a maturity scale. Do not use native tag values for Draft, In Validat
 
 The system tag is distinct from Databricks product/professional certifications, custom business metadata tags, and the internal approval workflow.
 
-Databricks documents certification/deprecation support for governed data and selected workspace asset types. Support may vary by object type and workspace version. Before applying a tag, verify the current support matrix and permissions for the exact object type in the target Azure Databricks workspace. Do not assume that every object discoverable in the UI supports the same certification operation.
+Workspace documentation reviewed in the owner-supplied 2026-12-13 audit reports native certification support for tables, views, Metric Views and several other governed workspace asset types. The same audit reports that Pages use curator permissions in the Domain experience rather than `SET TAG`. Treat this as workspace-reported capability, not proof that the current principal can apply the tag. Before any change, verify support for the exact object type and the required permissions in the target workspace. The audit reports `ASSIGN` on the governed system tag for assignment, or the relevant SQL privileges (`APPLY TAG`, `USE SCHEMA`, `USE CATALOG`) for SQL tag operations; validate the current privilege model with the platform owner.
 
 Official documentation: [Azure Databricks data governance and certification](https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/).
 
@@ -52,31 +52,33 @@ An asset is eligible only when all applicable criteria have documented evidence:
 
 A passing pipeline run is evidence, not automatic certification of every output. Map tests to individual assets and review each asset independently. Certification does not replace access control, privacy review, data contracts, or ongoing monitoring. Reassess after material changes to schema, logic, source, purpose, or risk.
 
-## 5. Corporate Learning candidate scope
+## 5. Corporate Learning audited inventory and eligibility
 
-The 2026-12-13 owner-supplied inventory reports 9 tables and 2 Metric Views in `dev_learning.gold`. The following names are candidates based on project documentation and must be reconciled against live workspace metadata before a decision:
+The owner-supplied, read-only Unity Catalog audit dated 2026-12-13 (run `c13555b6`) reports 11 objects in `dev_learning.gold`: 9 managed tables and 2 Metric Views. All 11 are reported associated with `corporate_learning/learning_operations`. The audit reports zero declared catalog constraints, no formal Business Owners or Data Stewards, no `data_sensitivity` classification, no native certification tags, and no eligible assets at this time.
 
-| Candidate | Initial priority | Additional review before certification |
-|---|---|---|
-| `dim_course` | High | Stable course key, attributes, lifecycle and owner |
-| `fact_enrollment` | High | One row per enrollment, status mapping, dates and completion definition |
-| `mart_course_performance` | High | Grain, metric definitions, filters and aggregation behavior |
-| `mart_learning_engagement` | High | Qualifying events, time windows, grain and duration caveats |
-| `mv_course_performance` | High | Governed measures, dimensions, aggregation semantics and query validation |
-| `mv_learning_engagement` | High | Governed measures, dimensions, aggregation semantics and query validation |
-| `dim_learner` | Conditional | Data minimization, privacy classification, restricted identifiers and purpose |
-| `fact_learning_event` | Conditional | Event taxonomy, unique key, duplicates and duration validation |
-| `fact_feedback` | Conditional | Rating scale, duplicates, response bias and restricted free-text access |
-| `mart_course_feedback` | Conditional | Confirm live existence, grain, aggregation and sensitive content handling |
-| `data_quality_results` | Operational | Confirm live existence, rule definitions, run traceability and operational purpose |
+| Asset | Live type reported | Internal state | Certification disposition / principal blockers |
+|---|---|---|---|
+| `dim_learner` | MANAGED table | In Validation | Conditional. Assign owner/steward; classify personal data; approve purpose and minimization; document masking for `name`; review access. |
+| `dim_course` | MANAGED table | In Validation | High priority. Assign owner/steward; add comment; declare key/constraints; define freshness and monitoring; approve business definitions. |
+| `fact_enrollment` | MANAGED table | In Validation | High priority. Assign owner/steward; add comment; declare grain/key constraints; define freshness and continuous monitoring; approve completion rules. |
+| `fact_learning_event` | MANAGED table | In Validation | Assign owner/steward; document event taxonomy and qualifying-event definition; add constraints/comment; define freshness and monitoring. |
+| `fact_feedback` | MANAGED table | In Validation | Assign owner/steward; document response-bias caveat and consumption restrictions; review privacy; add constraints/comment and monitoring. |
+| `mart_course_feedback` | MANAGED table | In Validation | Assign owner/steward; approve aggregation and grain; document privacy/consumer restrictions; add constraints/comment and monitoring. |
+| `mart_course_performance` | MANAGED table | In Validation | High priority. Assign owner/steward; approve measures and aggregation definitions; add constraints/comment; define freshness and monitoring. |
+| `mart_learning_engagement` | MANAGED table | In Validation | High priority. Assign owner/steward; approve Active Learner and engagement definitions; add constraints/comment; define freshness and monitoring. |
+| `data_quality_results` | MANAGED table | In Validation | Operational support asset. Keep in inventory, but not a consumer-facing certification candidate under the current policy. |
+| `mv_course_performance` | METRIC_VIEW | In Validation | Assess after source tables. Assign owner/steward; validate measures, aggregation and non-additivity behavior (GL-010). |
+| `mv_learning_engagement` | METRIC_VIEW | In Validation | Assess after source tables. Assign owner/steward; validate measures, aggregation and non-additivity behavior (GL-010). |
 
-The table above is a candidate register, not proof that every named object exists or is eligible. The live workspace inventory is authoritative. Resolve any discrepancy before changing the register or applying a native status.
+The audit reports 17/17 quality checks passing in one manual execution. This is a point-in-time result, not continuous monitoring or asset-level certification. Data Quality Monitoring returned `HEALTH_STATUS_UNMONITORED`. The audit also reports that grain/key columns were inspected but no catalog constraints were declared. Active Learner and Completion definitions remain provisional in Pages and require business approval.
 
-Do not certify Bronze raw landing tables by default. Silver assets may be certified only when they have a clear reusable consumer contract and meet the same evidence criteria. Gold is a sensible starting point, not an automatic certification tier. Metric Views require semantic validation in addition to their underlying data checks.
+Metric Views are included in the supported object types reported by the workspace audit. Their eligibility still depends on semantic validation, including additive/non-additive behavior, and on the readiness of their source tables.
+
+The operational `data_quality_results` table remains in the inventory with internal state In Validation for governance tracking, but is not a certification candidate unless its business purpose changes and the policy is formally revised.
 
 ## 6. Native tag application boundary
 
-Applying a native certification or deprecation status is a governed change. It requires:
+Applying a native certification or deprecation status is a governed change. The 2026-12-13 audit reports no `system.certification_status` tags in Gold and confirms that no tag was applied during the read-only assessment. It requires:
 - Confirmed object existence and supported object type.
 - Completed evidence record.
 - Explicit approval by the designated Business Owner and Data Steward.
@@ -115,6 +117,10 @@ A creator or technical owner ID is not automatically a formally designated Busin
 
 Define a review cadence and escalation path before production rollout. Reassess certification after material changes or recurring quality incidents.
 
-## 9. Implementation boundary
+## 9. Audit reference and implementation boundary
+
+The detailed owner-supplied audit snapshot, including evidence, per-object status, limitations and remediation sequence, is recorded in [Certification Readiness Audit](../delivery/certification_readiness_audit.md). The audit is read-only and does not constitute business approval or native certification.
+
+
 
 This policy and its supporting register are documentation. They do not create Databricks objects, execute SQL, apply system tags, configure permissions, or certify assets. Workspace states are marked as owner-reported unless accompanied by independently reproducible evidence. See [Implementation Status](../delivery/implementation_status.md), [Certification Criteria](certification_criteria.md), [Certification Register](certification_register.md), [Certification Evidence](certification_evidence.md), and [Deprecation Procedure](certification_deprecation.md).
