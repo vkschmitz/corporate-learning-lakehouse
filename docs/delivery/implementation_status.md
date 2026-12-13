@@ -10,9 +10,12 @@ This page distinguishes code committed to GitHub from components actually execut
 | Business, architecture and governance documentation | docs/ | Documented |
 | Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied |
 | Unity Catalog Semantics runbook | docs/governance/unity_catalog_setup_runbook.md | Documented, not executed |
+| Unity Catalog Page drafts | docs/governance/pages/ | Draft content, not published |
+| Table Wiki drafts | docs/governance/table_wikis/ | Draft content, not published |
 | Environment bootstrap SQL | sql/00_environment_setup.sql | Committed, not executed |
 | Gold consumption SQL views | sql/10_gold_consumption_views.sql | Committed, not executed |
 | Unity Catalog Metric View definitions | sql/20_metric_views.sql | Committed, not executed |
+| Classification tag SQL | sql/30_classification_tags.sql | Committed, not executed |
 | Bronze ingestion notebook | notebooks/01_bronze_ingestion.py | Committed, not executed |
 | Silver standardization notebook | notebooks/02_silver_standardization.py | Committed, not executed |
 | Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
@@ -31,8 +34,8 @@ This page distinguishes code committed to GitHub from components actually execut
 | Persisted quality results from a workspace run | Not evidenced |
 | SQL consumption views and Metric Views | Not created/evidenced |
 | Unity Catalog Domains and Subdomains | Not configured/evidenced |
-| Pages and table Wikis | Not configured/evidenced |
-| Custom governed tags | Not configured/evidenced |
+| Pages and table Wikis | Not published/evidenced |
+| Custom classification tags | Not applied/evidenced |
 | Native `system.certification_status` tags | Not applied; no project asset is certified |
 | Databricks Genie Space | Not configured/evidenced |
 | Production-grade incremental ingestion, quarantine and monitoring | Not implemented |
