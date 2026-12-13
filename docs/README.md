@@ -36,6 +36,10 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 - [Genie Code and Agent-Assisted Development](consumption/genie_code_and_agents.md)
 - [Genie Evaluation Sets](consumption/genie_evaluation.md)
 
+## AI Governance Blueprint
+
+The companion [AI Governance Blueprint](../ai-governance-blueprint/README.md) provides a lifecycle-based operating model, risk assessment, roles, reference architecture and reusable templates. It is maintained separately from the Corporate Learning data platform documentation.
+
 ## Delivery
 - [Implementation Status](delivery/implementation_status.md)
 
