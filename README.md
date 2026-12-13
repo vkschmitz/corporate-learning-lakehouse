@@ -4,7 +4,7 @@ A portfolio project for designing a corporate learning analytics platform using 
 
 The project connects **Corporate Learning, Data Literacy and AI Enablement** to a governed analytical foundation. Its current source data represents Learning Operations through synthetic learners, courses, enrollments, learning events and feedback.
 
-> **Implementation status:** the 2026-12-13 workspace audit reports that Corporate Learning Bronze, Silver and quality checks are implemented in the DEV workspace; Gold publication remains blocked at notebook 04. Gaming & Academic schema migration is also workspace-reported, with notebook and dashboard revalidation pending. These states are audit-reported, not independently queried by this GitHub integration. See [Implementation Status](docs/delivery/implementation_status.md).
+> **Implementation status (2026-12-13):** the project owner reports the Corporate Learning pipeline and eight Gold tables published, two Metric Views created and tested, and the Corporate Learning Analytics Genie Agent configured. The pipeline quality run passed 17/17 checks, and the Genie evaluation suite passed 11/11 cases (GL-001–GL-010 plus AMB-005). AMB-001–AMB-004 still require manual validation. These are owner-reported workspace results, not an independent live query by this GitHub integration. See [Implementation Status](docs/delivery/implementation_status.md) and [Genie Evaluation](docs/consumption/genie_evaluation.md).
 
 ## Business questions
 
@@ -54,7 +54,7 @@ See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.
 | Governance | `sql/30_classification_tags.sql` | Read-only tag inventory and production-only classification template |
 | Validation | `sql/40_metric_view_validation.sql` | Metric View regression queries and expected sample totals |
 | Semantic documentation | `docs/governance/pages/` and `docs/governance/table_wikis/` | Draft content for Unity Catalog Pages and table Wikis |
-| Genie evaluation | `docs/consumption/genie_evaluation.md` | Evaluation questions and acceptance criteria for a future Genie Agent |
+| Genie evaluation | `docs/consumption/genie_evaluation.md` | Evaluation protocol, expected baselines, executed GL results and pending manual ambiguity tests |
 | Genie Code | `docs/consumption/genie_code_and_agents.md` | Safe development workflow, prompts and execution evidence standards |
 | Automation | `databricks.yml` | Databricks Asset Bundle job |
 | Tests | `tests/` | Source contracts, Gold notebook safety and governance guardrails |
@@ -115,11 +115,13 @@ corporate-learning-lakehouse/
 - [x] Document certification policy and Unity Catalog Semantics setup.
 - [x] Pass source contracts, metric baseline regression tests and notebook syntax compilation in GitHub Actions ([run #64](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49124023189)).
 - [ ] Validate and deploy the Databricks Asset Bundle.
-- [ ] Execute pipeline and verify Delta outputs.
+- [x] Execute Corporate Learning pipeline and pass 17/17 quality checks (workspace-reported run `c13555b6`).
+- [x] Publish and validate eight Corporate Learning Gold tables (owner-reported).
+- [x] Create and test two Corporate Learning Metric Views (owner-reported).
+- [x] Configure Corporate Learning Analytics Genie Agent and pass 11/11 benchmark cases (owner-reported; see evaluation run IDs).
+- [ ] Manually validate Genie ambiguity cases AMB-001–AMB-004 and retain transcripts.
 - [ ] Configure Domains, Subdomains, Pages, Wikis and classification tags.
 - [ ] Validate Genie Ontology availability and curate modeled business context.
-- [ ] Create and query Metric Views.
-- [ ] Create and evaluate the Corporate Learning Genie Agent after Gold and Metric Views pass.
 - [ ] Apply native certification status only to approved assets.
 - [ ] Add production-grade incremental ingestion, quarantine, monitoring and infrastructure automation.
 
