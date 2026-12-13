@@ -20,8 +20,8 @@ This page distinguishes code committed to GitHub from components actually execut
 | Silver standardization notebook | notebooks/02_silver_standardization.py | Committed, not executed |
 | Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
 | Gold modeling notebook | notebooks/04_gold_models.py | Committed, not executed |
-| Local source contract tests | tests/test_raw_contracts.py | Committed, CI run pending verification |
-| GitHub Actions workflow | .github/workflows/quality-checks.yml | Committed, run pending verification |
+| Local source contract tests | tests/test_raw_contracts.py | Passed in GitHub Actions run [#47](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123812925) |
+| GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#47](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123812925) |
 | Databricks Asset Bundle job | databricks.yml and databricks/resources/ | Committed, bundle validation/deployment pending |
 
 ## Not yet evidenced as deployed
@@ -59,7 +59,7 @@ A data asset moves to **Certified** only after the policy criteria are met, owne
 
 ## Next delivery increments
 
-1. Verify GitHub source contract test run.
+1. Maintain the passing GitHub source contract tests and extend them as source contracts evolve.
 2. Configure Databricks CLI authentication and validate the bundle.
 3. Create catalog, schemas and landing volume.
 4. Upload synthetic source CSVs and run the pipeline.
