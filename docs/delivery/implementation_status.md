@@ -6,11 +6,13 @@ This page distinguishes code committed to GitHub from components actually execut
 
 | Component | Evidence | Status |
 |---|---|---|
-| Synthetic learner, course, enrollment, event and feedback CSVs | data/raw/*.csv | Present |
+| Synthetic source CSVs | data/raw/*.csv | Present |
 | Business, architecture and governance documentation | docs/ | Documented |
 | Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied |
+| Unity Catalog Semantics runbook | docs/governance/unity_catalog_setup_runbook.md | Documented, not executed |
 | Environment bootstrap SQL | sql/00_environment_setup.sql | Committed, not executed |
 | Gold consumption SQL views | sql/10_gold_consumption_views.sql | Committed, not executed |
+| Unity Catalog Metric View definitions | sql/20_metric_views.sql | Committed, not executed |
 | Bronze ingestion notebook | notebooks/01_bronze_ingestion.py | Committed, not executed |
 | Silver standardization notebook | notebooks/02_silver_standardization.py | Committed, not executed |
 | Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
@@ -27,10 +29,10 @@ This page distinguishes code committed to GitHub from components actually execut
 | Bronze, Silver and Gold Delta tables | Not created/evidenced |
 | Successful end-to-end Databricks job run | Not evidenced |
 | Persisted quality results from a workspace run | Not evidenced |
-| SQL consumption views | Not created/evidenced |
+| SQL consumption views and Metric Views | Not created/evidenced |
 | Unity Catalog Domains and Subdomains | Not configured/evidenced |
 | Pages and table Wikis | Not configured/evidenced |
-| Custom governed tags and Metric Views | Not configured/evidenced |
+| Custom governed tags | Not configured/evidenced |
 | Native `system.certification_status` tags | Not applied; no project asset is certified |
 | Databricks Genie Space | Not configured/evidenced |
 | Production-grade incremental ingestion, quarantine and monitoring | Not implemented |
@@ -54,12 +56,13 @@ A data asset moves to **Certified** only after the policy criteria are met, owne
 
 ## Next delivery increments
 
-1. Validate and run GitHub source contract tests.
+1. Verify GitHub source contract test run.
 2. Configure Databricks CLI authentication and validate the bundle.
 3. Create catalog, schemas and landing volume.
 4. Upload synthetic source CSVs and run the pipeline.
 5. Validate quality results and Gold row counts.
 6. Configure business semantics, access and metadata.
-7. Implement Metric Views and dashboard/Genie consumption.
-8. Apply certification only to approved assets.
-9. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
+7. Query Metric Views and validate measure aggregation.
+8. Configure dashboards and Genie consumption.
+9. Apply certification only to approved assets.
+10. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
