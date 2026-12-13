@@ -53,6 +53,11 @@ class RawContractTests(unittest.TestCase):
                     self.assertIn(row["user_id"], users)
                     self.assertIn(row["course_id"], courses)
 
+    def test_enrollment_statuses_follow_the_source_contract(self):
+        allowed = {"completed", "in_progress", "cancelled"}
+        for row in self.data["enrollments.csv"]:
+            self.assertIn(row["status"].strip().lower(), allowed)
+
     def test_ratings_are_between_one_and_five(self):
         for row in self.data["feedback.csv"]:
             self.assertGreaterEqual(int(row["rating"]), 1)
