@@ -4,7 +4,7 @@
 
 This document defines how the Corporate Learning Lakehouse should govern business context for the Azure Databricks Genie experience. It complements, rather than replaces, the Genie Agent curation and Unity Catalog Semantics runbooks.
 
-**Feature status:** Azure Databricks currently documents Genie Ontology as Public Preview. Confirm availability, regional support, account/workspace enablement and current product behavior before making it a production dependency.
+**Feature status (December 2026):** Azure Databricks announced Genie Ontology general availability on November 9, 2026. Confirm the feature and dependent Unity Catalog Semantics capabilities are available in the target Azure region and workspace, and verify any account-specific prerequisites. This operating model is a design reference, not evidence that the feature is configured in this project workspace. [Azure Databricks November 2026 release notes](https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/november).
 
 Official references:
 - [Genie Ontology](https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology/)
