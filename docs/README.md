@@ -29,9 +29,10 @@ The documentation is grouped by purpose. Start with the architecture overview, t
 - [BI and Dashboards](consumption/bi_dashboards.md)
 - [Dashboard Design](consumption/dashboard_design.md)
 - [Semantic Layer](consumption/semantic_layer.md)
-- [Databricks Genie](consumption/databricks_genie.md)
+- [Databricks Genie Readiness](consumption/databricks_genie.md)
+- [Genie Evaluation Set](consumption/genie_evaluation.md)
 
 ## Delivery
 - [Implementation Status](delivery/implementation_status.md)
 
-The documentation distinguishes code committed to the repository from resources actually deployed in Azure Databricks.
+The documentation distinguishes code committed to the repository from components actually executed or deployed in Azure Databricks.
