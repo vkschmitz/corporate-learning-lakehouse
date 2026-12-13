@@ -6,8 +6,8 @@ Describe how the curated learning analytics model can support natural-language a
 
 ## Prerequisites
 
-1. A provisioned Databricks workspace and SQL warehouse.
-2. Curated Gold or semantic tables with stable schemas.
+1. A provisioned Databricks workspace and supported SQL warehouse/compute.
+2. Curated Gold tables and validated Unity Catalog Metric Views.
 3. Descriptions for tables, columns, dimensions and measures.
 4. Explicit join relationships and verified SQL examples.
 5. Access permissions aligned with data classification.
@@ -17,32 +17,35 @@ Describe how the curated learning analytics model can support natural-language a
 
 **Corporate Learning Analytics**
 
-Potential tables:
-- mart_learning_engagement
-- mart_course_performance
-- mart_learning_funnel
-- dim_learner
-- dim_course
+Potential assets:
+- `dev_learning.gold.mv_course_performance`
+- `dev_learning.gold.mv_learning_engagement`
+- `dev_learning.gold.dim_course`
+- `dev_learning.gold.dim_learner`
+- `dev_learning.gold.fact_enrollment`
+
+Prefer Metric Views for governed KPIs. Avoid adding redundant or poorly documented tables that introduce competing definitions.
 
 ## Example questions
 
 - Which learning tracks had the most enrollments in the selected period?
-- What is the completion rate by department?
+- What is the weighted completion rate by department?
 - Which courses have high enrollment but low completion?
-- How does feedback vary by course level?
-- Which departments have the highest share of active learners?
+- How does the feedback-weighted average rating vary by course level?
+- Which departments have the highest share of active learners in a selected month?
 
 ## Guardrails
 
 - Define active learner and completion rate explicitly.
 - Require period context for trend questions.
+- Do not sum distinct active learner counts across non-additive groups.
 - Avoid unsupported conclusions about skill gains or productivity.
 - Do not expose personal comments or learner-level data unless authorized.
 - Validate generated SQL and results before treating answers as trusted.
 
 ## Evaluation
 
-Maintain a test set with question, expected SQL logic, expected result and evaluation status. Include ambiguous questions, missing filters and edge cases such as zero enrollments.
+Maintain a test set with question, expected metric/SQL logic, expected result and evaluation status. Include ambiguous questions, missing filters, zero-enrollment cases, denominator behavior and non-additive distinct counts.
 
 ## Implementation status
 
