@@ -127,7 +127,15 @@ GitHub documentation updates performed through the connected GitHub integration 
 
 Classification: 1 = implemented and validated; 2 = implemented but not validated; 3 = documented but not implemented; 4 = pending; 5 = blocked. Classifications based on the 2026-12-13 audit remain workspace-reported unless a reproducible artifact is linked.
 
-## 6. Corporate Learning Genie validation evidence (2026-12-13)\n\nThe project owner supplied a final functional validation report confirming the Corporate Learning pipeline, eight Gold tables, Metric Views and Genie Agent configuration. The report states pipeline run `c13555b6` with 17/17 quality checks passed, and final Genie benchmark run `01f1f7193a6a19679ac214ba43ace26d` with 11/11 cases passing. Supporting runs: GL-001–GL-010 `01f1f7186f091f65bfa2f4d928408e9f`; AMB-005 corrected rerun `01f1f7192ac311a48a34c80a961f7e53`.\n\nThe final Genie suite covers GL-001–GL-010 and AMB-005. AMB-001–AMB-004 require direct chat validation and remain open. GL-001 and GL-006 used fact-table COUNT(*) instead of the Metric View, with correct matching sample results; reinforce semantic-layer preference in agent instructions.\n\nThese are owner-reported workspace execution results. This repository update records the evidence supplied; it does not independently query the Databricks workspace. Production readiness, broad generalization and full manual ambiguity coverage are not claimed.\n\n## 7. Next execution sequence
+## 6. Corporate Learning Genie validation evidence (2026-12-13)
+
+The project owner supplied a final functional validation report confirming the Corporate Learning pipeline, eight Gold tables, Metric Views and Genie Agent configuration. The report states pipeline run `c13555b6` with 17/17 quality checks passed, and final Genie benchmark run `01f1f7193a6a19679ac214ba43ace26d` with 11/11 cases passing. Supporting runs: GL-001–GL-010 `01f1f7186f091f65bfa2f4d928408e9f`; AMB-005 corrected rerun `01f1f7192ac311a48a34c80a961f7e53`.
+
+The final Genie suite covers GL-001–GL-010 and AMB-005. AMB-001–AMB-004 require direct chat validation and remain open. GL-001 and GL-006 used fact-table COUNT(*) instead of the Metric View, with correct matching sample results; reinforce semantic-layer preference in agent instructions.
+
+These are owner-reported workspace execution results. This repository update records the evidence supplied; it does not independently query the Databricks workspace. Production readiness, broad generalization and full manual ambiguity coverage are not claimed.
+
+## 7. Next execution sequence
 
 1. Execute AMB-001 through AMB-004 manually in the Corporate Learning Analytics Genie Agent; retain prompts, responses and pass/fail decisions.
 2. Update the agent instruction to prefer governed Metric Views for GL-001 and GL-006 where the required measure is available, then rerun the relevant regression cases.
