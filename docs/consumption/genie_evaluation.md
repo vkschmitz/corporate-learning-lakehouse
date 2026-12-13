@@ -170,5 +170,5 @@ Do not publish either Genie Agent as trusted until:
 
 ## Current status
 
-- Corporate Learning: questions and expected synthetic baselines are documented; workspace execution and Genie evaluation are not evidenced in this repository.
+- Corporate Learning: the project owner reports the pipeline, eight Gold tables, two Metric Views and Genie Agent as implemented/configured. The final agent benchmark suite passed 11/11 (GL-001–GL-010 plus AMB-005). AMB-001–AMB-004 remain pending manual validation. Run IDs and case-level results are recorded above; they have not been independently re-run by this GitHub integration.
 - Gaming & Academic: the agent and stale-reference warning were reported by the user; the actual current Sources, generated SQL, evaluation results and replacement mappings are not yet committed as evidence.
