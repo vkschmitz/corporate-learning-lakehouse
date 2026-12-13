@@ -2,6 +2,17 @@
 
 This document separates repository artifacts, workspace-reported implementation and independently reproducible evidence. The latest workspace inventory below was supplied in the read-only compliance audit dated 2026-12-13. It is recorded as **workspace-reported evidence**; this repository connection does not independently query the Databricks workspace.
 
+## 1.1 Repository-side Gold hardening (GitHub)
+
+The Gold notebook source was revised after the audit. The current committed implementation:
+- Requires a recent passing quality run with at least 17 distinct checks and no failures.
+- Builds and validates all eight expected Gold outputs before the first write.
+- Checks non-empty outputs, declared primary-key uniqueness and fact-to-dimension references.
+- Protects existing target tables by default; replacement requires the explicit `allow_overwrite=true` widget.
+- Writes tables sequentially, not as one cross-table transaction. If a run fails partway through, inspect the published targets before an intentional overwrite rerun.
+
+Static contract tests were added under `tests/test_gold_notebook_contract.py` and governance guardrail tests under `tests/test_governance_guardrails.py`. These are repository changes only. They do not prove that notebook 04 has run in Databricks or that the eight Gold objects exist.
+
 ## 1. Corporate Learning Lakehouse
 
 ### Workspace-reported implementation
@@ -74,7 +85,7 @@ See [Gaming & Academic Workspace Migration](../architecture/gaming_academic_work
 | Schema privileges | Factory defaults only reported | Validate access model before broader consumption |
 | Domains / Subdomains | Not configured | Documented model only |
 | Pages | 8 drafts, not published | Publish only after business definition and owner/steward review |
-| Table Wikis | 7 drafts, not published | Publish after table grain, source and ownership review |
+| Table Wikis | Audit reports 7 drafts, not published; repository contains 8 Wiki draft files | Reconcile workspace draft count; publish only after table grain, source and ownership review |
 | Certification | No assets certified | Correct; certification requires explicit approval and evidence |
 | DEV / PRD boundary | Not implemented | Do not treat `workspace` as production; define a separate boundary before production release |
 
