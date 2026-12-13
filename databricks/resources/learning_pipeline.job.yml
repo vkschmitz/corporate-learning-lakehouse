@@ -7,7 +7,7 @@ resources:
       tasks:
         - task_key: bronze_ingestion
           notebook_task:
-            notebook_path: ../notebooks/01_bronze_ingestion.py
+            notebook_path: notebooks/01_bronze_ingestion.py
             source: WORKSPACE
             base_parameters:
               catalog: ${var.catalog}
@@ -17,7 +17,7 @@ resources:
           depends_on:
             - task_key: bronze_ingestion
           notebook_task:
-            notebook_path: ../notebooks/02_silver_standardization.py
+            notebook_path: notebooks/02_silver_standardization.py
             source: WORKSPACE
             base_parameters:
               catalog: ${var.catalog}
@@ -25,7 +25,7 @@ resources:
           depends_on:
             - task_key: silver_standardization
           notebook_task:
-            notebook_path: ../notebooks/03_quality_checks.py
+            notebook_path: notebooks/03_quality_checks.py
             source: WORKSPACE
             base_parameters:
               catalog: ${var.catalog}
@@ -33,7 +33,7 @@ resources:
           depends_on:
             - task_key: quality_checks
           notebook_task:
-            notebook_path: ../notebooks/04_gold_models.py
+            notebook_path: notebooks/04_gold_models.py
             source: WORKSPACE
             base_parameters:
               catalog: ${var.catalog}
