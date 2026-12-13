@@ -22,7 +22,7 @@ This page distinguishes code committed to GitHub from components actually execut
 | Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
 | Gold modeling notebook | notebooks/04_gold_models.py | Committed, not executed |
 | Local source contract tests and notebook syntax check | tests/ and notebooks/ | Passed in GitHub Actions run [#54](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123908878) |
-| GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#54](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123908878) |
+| GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#64](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49124023189) |
 | Databricks Asset Bundle job | databricks.yml and databricks/resources/ | Committed, bundle validation/deployment pending |
 | Genie evaluation set | docs/consumption/genie_evaluation.md | Draft acceptance criteria, not executed |
 
