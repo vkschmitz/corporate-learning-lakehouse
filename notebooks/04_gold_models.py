@@ -94,7 +94,7 @@ if quality_summary["failed_count"] != 0 or quality_summary["critical_failed_coun
 
 print(
     f"Preflight passed: quality run {latest_run_id}, "
-    f"{quality_summary['check_count']}/17 checks passed."
+    f"{quality_summary['check_count']} checks passed (minimum required: 17)."
 )
 
 # COMMAND ----------
