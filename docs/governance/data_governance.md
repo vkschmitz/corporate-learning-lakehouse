@@ -134,7 +134,9 @@ Certify only after owner approval, quality validation and metric verification. D
 
 ## 11. Implementation status
 
-Governance policies, setup instructions, Page/Wiki drafts, classification-tag SQL, Metric View SQL and the Genie Ontology operating model are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is deployed by this repository at this time. See [Implementation Status](../delivery/implementation_status.md).
+Governance policies, setup instructions, eight Page drafts, Wiki drafts, classification-tag SQL, Metric View SQL and the Genie Ontology operating model are committed. The latest workspace report states that only the default `General` Domain exists and that none of the Corporate Learning Domains/Subdomains or Pages have been created/published. This repository does not independently verify the live workspace. See [Implementation Status](../delivery/implementation_status.md).
+
+The next workspace task is to create the `Corporate Learning` Domain and its three Subdomains, then import the eight Pages using the supported bulk workflow. Asset association is a separate decision: because the current catalog is `dev_learning`, the existing production-only association policy blocks attaching DEV assets until an explicit exception or production boundary is approved.
 
 ## 12. Production Domain/Subdomain association boundary
 
