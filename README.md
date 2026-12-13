@@ -51,6 +51,8 @@ See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.
 | Gold | `notebooks/04_gold_models.py` | Dimensions, facts and analytical marts |
 | Consumption | `sql/10_gold_consumption_views.sql` | Ordinary SQL consumption views |
 | Semantics | `sql/20_metric_views.sql` | Unity Catalog Metric Views |
+| Governance | `sql/30_classification_tags.sql` | Business domain, subdomain, layer and data product tags |
+| Semantic documentation | `docs/governance/pages/` and `docs/governance/table_wikis/` | Draft content for Unity Catalog Pages and table Wikis |
 | Automation | `databricks.yml` | Databricks Asset Bundle job |
 | Tests | `tests/test_raw_contracts.py` | Local source data contract tests |
 | CI | `.github/workflows/quality-checks.yml` | Automated tests on push and pull request |
@@ -82,7 +84,7 @@ databricks bundle run learning_lakehouse_pipeline -t dev
 
 5. Inspect `dev_learning.gold.data_quality_results` and validate Gold outputs.
 6. Run the SQL consumption and Metric View scripts after the pipeline succeeds and workspace feature requirements are confirmed.
-7. Configure Domains, Subdomains, Pages, table Wikis, classification tags and access controls using the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md).
+7. Apply classification tags with `sql/30_classification_tags.sql` and configure Domains, Subdomains, Pages, table Wikis and access controls using the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md).
 
 Deployment requires a configured Azure Databricks workspace and appropriate permissions. No credentials or tokens belong in this repository.
 
