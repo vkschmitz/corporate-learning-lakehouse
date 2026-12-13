@@ -73,14 +73,16 @@ latest_run_id = latest_run_ids[0]
 latest_results = quality.filter(F.col("run_id") == F.lit(latest_run_id))
 quality_summary = latest_results.agg(
     F.count("*").alias("check_count"),
+    F.countDistinct("check_id").alias("distinct_check_count"),
     F.sum(F.when(F.col("status") == "FAIL", 1).otherwise(0)).alias("failed_count"),
     F.sum(F.when((F.col("severity") == "ERROR") & (F.col("status") == "FAIL"), 1).otherwise(0)).alias("critical_failed_count"),
 ).first()
 
-if quality_summary["check_count"] != 17:
+if quality_summary["check_count"] < 17 or quality_summary["distinct_check_count"] != quality_summary["check_count"]:
     raise RuntimeError(
-        f"Expected 17 checks in latest quality run {latest_run_id}; "
-        f"found {quality_summary['check_count']}. Review notebook 03 output."
+        f"Expected at least 17 distinct checks in latest quality run {latest_run_id}; "
+        f"found {quality_summary['check_count']} rows and "
+        f"{quality_summary['distinct_check_count']} distinct check IDs. Review notebook 03 output."
     )
 if quality_summary["failed_count"] != 0 or quality_summary["critical_failed_count"] != 0:
     raise RuntimeError(
@@ -278,6 +280,8 @@ for item in validation_results:
 # MAGIC ## 4. Publish Gold outputs
 # MAGIC By default, existing target tables are protected. Set allow_overwrite=true
 # MAGIC only for an intentional rerun after reviewing the existing objects.
+# MAGIC Writes occur table by table, not as one cross-table transaction. If a write
+# MAGIC fails partway through, inspect the published objects before an intentional rerun.
 
 # COMMAND ----------
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {gold}")
