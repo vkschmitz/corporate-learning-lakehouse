@@ -40,7 +40,7 @@ Proposed taxonomy:
 | Corporate Learning | Data Literacy | Data capability journeys and learning outcomes, future extension |
 | Corporate Learning | AI Enablement | AI learning, adoption and outcome evidence, future extension |
 
-The current CSVs support Learning Operations. Do not classify assets as Data Literacy or AI Enablement merely because the project is related to those initiatives. Use the subdomain that reflects the actual content and intended business use of each asset.
+The current CSVs and all current Gold assets support Learning Operations. Do not classify assets as Data Literacy or AI Enablement merely because the project is related to those initiatives. Use the subdomain that reflects the actual content and intended business use of each asset.
 
 ## 5. Technical organization: Unity Catalog
 
@@ -136,7 +136,51 @@ Certify only after owner approval, quality validation and metric verification. D
 
 Governance policies, setup instructions, eight Page drafts, Wiki drafts, classification-tag SQL, Metric View SQL and the Genie Ontology operating model are committed. The latest workspace report states that only the default `General` Domain exists and that none of the Corporate Learning Domains/Subdomains or Pages have been created/published. This repository does not independently verify the live workspace. See [Implementation Status](../delivery/implementation_status.md).
 
-The next workspace task is to create the `Corporate Learning` Domain and its three Subdomains, then import the eight Pages using the supported bulk workflow. Asset association is a separate decision: because the current catalog is `dev_learning`, the existing production-only association policy blocks attaching DEV assets until an explicit exception or production boundary is approved.
+The next workspace task is to create the Corporate Learning Domain and its three Subdomains, import the eight Pages using the supported bulk workflow, and associate every eligible asset in dev_learning.gold with Corporate Learning > Learning Operations. This is an explicit, project-scoped DEV exception. It does not authorize Bronze/Silver associations or treat DEV as production.
+
+
+## Corporate Learning Gold asset association and Page coverage
+
+For this project, every existing eligible asset in dev_learning.gold must be associated with the Corporate Learning business taxonomy. This is an explicit, project-scoped DEV exception to the general production-only guidance. It does not authorize associations for Bronze or Silver and does not establish that DEV is production.
+
+### Domain and Subdomain assignment
+
+- Domain: Corporate Learning.
+- Subdomain for every current Gold asset: Learning Operations.
+- Data Literacy and AI Enablement are created as future-facing Subdomains and remain without asset associations until dedicated data products and business definitions exist.
+- Include operational Gold assets such as data_quality_results in the Domain/Subdomain association because they monitor this data product. Identify them as operational/quality assets, not learner-facing analytical datasets.
+
+### Live inventory and completeness rule
+
+The workspace report describes eight Gold tables, seven business/analytical assets plus data_quality_results. The repository also contains eight Table Wiki drafts, and their names may not match the final live inventory. Genie Code must reconcile these lists against the live schema before association. The live dev_learning.gold inventory is authoritative for object existence and exact names.
+
+Acceptance criteria:
+1. Enumerate every table and view in dev_learning.gold; include object name, type, row count where safe, and business/operational role.
+2. Associate 100% of eligible Gold tables/views with Corporate Learning > Learning Operations, including data_quality_results.
+3. Do not omit an asset because it lacks a Wiki draft. Create or update its Wiki draft only after confirming live schema and columns; do not invent metadata.
+4. Record unsupported object types or association failures individually. Do not report completion until every eligible Gold object has a verified association.
+5. Metric Views and the Genie Agent are semantic/consumption assets, not Gold tables. Associate them with the same business context only if the current Databricks feature supports those object types; report them separately from Gold-table coverage.
+
+### Page-to-asset relationship matrix
+
+Validate every relationship against live columns, joins and Metric View definitions before publishing. A Page may reference multiple assets, and an asset may be referenced by multiple Pages.
+
+| Page | Required related Gold assets / semantic assets |
+|---|---|
+| Corporate Learning Overview | Every live object in dev_learning.gold, including data_quality_results; both Metric Views as related semantic assets if supported |
+| Learner | dim_learner, fact_enrollment, fact_learning_event, fact_feedback, mart_learning_engagement |
+| Course | dim_course, fact_enrollment, fact_learning_event, fact_feedback, mart_course_performance, mart_course_feedback |
+| Enrollment | fact_enrollment, dim_learner, dim_course |
+| Course Completion | fact_enrollment, dim_course, mart_course_performance, and the completion measure in mv_course_performance if defined there |
+| Active Learner | dim_learner, fact_learning_event, mart_learning_engagement, and the active learner measure in mv_learning_engagement |
+| Learning Engagement | fact_learning_event, dim_learner, dim_course, mart_learning_engagement, and relevant measures in mv_learning_engagement |
+| Learning Feedback | fact_feedback, dim_course, mart_course_feedback, and the weighted rating measure in mv_course_performance only if actually defined there |
+
+If live Gold names differ or additional objects exist, update the matrix so every live Gold asset appears at least once. The Overview Page must always link to all Gold assets. Do not map a concept to an asset based only on its name; verify grain, columns and lineage.
+
+### Table Wiki completeness
+
+Every live Gold table must have a corresponding Table Wiki or an explicit documented reason why Wiki publication is unavailable. The eight existing Wiki drafts are starting material, not proof of complete coverage. Reconcile draft filenames to live Gold object names, create missing drafts from observed metadata, and flag obsolete drafts rather than publishing them against the wrong table.
 
 ## 12. Production Domain/Subdomain association boundary
 
