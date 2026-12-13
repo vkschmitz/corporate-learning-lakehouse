@@ -70,3 +70,9 @@ A data asset moves to **Certified** only after the policy criteria are met, owne
 7. Configure dashboards and Genie, then execute the evaluation set.
 8. Apply certification only to approved assets.
 9. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
+
+## Gaming & Academic workspace migration
+
+The target schema-per-layer design and migration controls are documented in [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md). The live workspace inventory and proposed schema moves were reported during the working session, but this repository update is documentation only. It does not verify that schemas were created, tables/views moved or recreated, notebooks edited, dashboards updated, or the Genie Space reconfigured.
+
+Update this section only after workspace evidence is available. In particular, verify the catalog's environment boundary before describing `workspace.learning_gold` as production Gold or associating production Domains/Subdomains.
