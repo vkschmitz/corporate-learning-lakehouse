@@ -10,7 +10,7 @@ The architecture is a target design. The repository currently contains synthetic
 
 ```text
 BUSINESS DOMAIN: CORPORATE LEARNING
-  Learning & Development | Data Literacy | AI Enablement
+  Learning Operations | Data Literacy | AI Enablement
                          |
                          v
 SOURCES
@@ -37,8 +37,9 @@ BUSINESS SEMANTICS
   Domains and Subdomains: business discovery taxonomy
   Pages: governed business concepts and definitions
   Table Wikis: meaning, use, sources and collaboration
-  Tags: classification and discovery attributes
+  Custom tags: classification and discovery
   Metric Views: governed KPI definitions
+  Native certification status: certified / deprecated
                          |
                          v
 CONSUMPTION
@@ -148,10 +149,10 @@ These capabilities complement the technical object hierarchy. They are not inter
 |---|---|---|
 | Domains and Subdomains | Business-aligned grouping of data assets for discovery | Corporate Learning > Learning Operations, Data Literacy, AI Enablement |
 | Pages | Governed business concepts and authoritative definitions for users and Genie One | Learning Enrollment, Active Learner, Course Completion, Learning Engagement |
-| Table Wikis (Beta) | Collaborative documentation of a table's meaning, intended use and sources | Wiki for each certified Gold table, including grain, columns, source and caveats |
-| Tags | Classification and discovery attributes applied to governed assets | domain, subdomain, layer, data_sensitivity, data_product, certification_status |
+| Table Wikis (Beta) | Collaborative documentation of a table's meaning, intended use and sources | Wiki for each important Gold table, including grain, columns, source and caveats |
+| Custom tags | Classification and discovery attributes applied to governed assets | domain, subdomain, layer, data_sensitivity, data_product |
 | Metric Views | Reusable governed business KPI definitions | Enrollment Count, Completion Rate, Active Learners, Recorded Learning Minutes |
-| Certification / Deprecation | Trust and lifecycle signals for assets | Certify validated Gold assets; deprecate replaced or unsafe assets |
+| Native certification status | Trust and lifecycle signal | `system.certification_status=certified` or `deprecated` after approval |
 
 ### Proposed Pages
 
@@ -174,7 +175,7 @@ For each important table, document:
 - Quality rules and known limitations.
 - Related Pages, metrics and downstream assets.
 
-### Proposed governed tags
+### Proposed custom tags
 
 | Tag key | Example values | Purpose |
 |---|---|---|
@@ -183,7 +184,9 @@ For each important table, document:
 | medallion_layer | bronze, silver, gold | Processing layer |
 | data_sensitivity | public, internal, confidential, restricted | Sensitivity classification, aligned to enterprise policy |
 | data_product | learning_analytics | Data product grouping |
-| lifecycle_status | draft, validated, certified, deprecated | Lifecycle signal, subject to supported Databricks controls |
+| lifecycle_status | draft, validated, approved_for_certification | Optional internal readiness workflow metadata |
+
+Do not use a custom tag as a substitute for Databricks certification. The managed system tag `system.certification_status` has its own documented values, `certified` and `deprecated`. It is not a maturity scale. See the [Data Asset Certification and Deprecation Policy](governance/data_asset_certification.md).
 
 Tags are metadata, not access controls by themselves. Use Unity Catalog privileges and applicable row filters or column masks to enforce access. Governed tags and tag policies must be checked against the features available in the target Azure Databricks workspace.
 
@@ -210,7 +213,15 @@ Ownership should be assigned to accountable groups where possible, especially fo
 - Consider row filters and column masks for sensitive data.
 - Review audit logs, lineage and access requests.
 
-## 9. Current sources and analytical limits
+## 9. Data asset certification and deprecation
+
+Certification is a trust signal, not an automatic consequence of being in Gold. Candidate assets must meet the minimum evidence criteria: owner and steward, approved definition, grain and keys, automated quality checks, lineage, freshness, security/privacy review and consumer documentation.
+
+Azure Databricks documents the managed system tag `system.certification_status` with values `certified` and `deprecated`. Intermediate states such as draft, in validation and approved for certification belong to an internal workflow, not to this system tag. Confirm object-type support and required privileges in the target Azure Databricks workspace before applying it.
+
+The project policy, proposed candidate matrix and SQL examples are in [Data Asset Certification and Deprecation Policy](governance/data_asset_certification.md). The current repository does not apply the tag to any live asset.
+
+## 10. Current sources and analytical limits
 
 The repository currently contains synthetic CSV files for learners, courses, enrollments, learning events and feedback. It does not contain dedicated AI interaction telemetry, competency assessments, validated skill measures, cost data or organizational outcome measures.
 
@@ -221,11 +232,11 @@ Therefore:
 - Competency gain and business impact cannot be inferred from course completion alone.
 - AI adoption and productivity impact require additional evidence sources.
 
-## 10. Implementation status
+## 11. Implementation status
 
-This is a target architecture and governance blueprint. The GitHub repository does not currently deploy Unity Catalog, create Domains, Pages, Wikis, tags or Metric Views, or provision Databricks resources. These items become implemented only after configuration and evidence are committed.
+This is a target architecture and governance blueprint. The GitHub repository does not currently deploy Unity Catalog, create Domains, Pages, Wikis, tags or Metric Views, apply certification statuses, or provision Databricks resources. These items become implemented only after configuration and evidence are committed. See [Implementation Status](delivery/implementation_status.md).
 
-## 11. Architecture decision summary
+## 12. Architecture decision summary
 
 | Decision | Rationale |
 |---|---|
@@ -235,6 +246,7 @@ This is a target architecture and governance blueprint. The GitHub repository do
 | Bronze/Silver/Gold are schemas in the initial project pattern | Avoids unnecessary catalog proliferation for a small project |
 | Pages define reusable business concepts | Supports consistent interpretation by people and Genie |
 | Table Wikis document table-specific meaning | Captures table grain, sources and operational context |
-| Tags classify but do not grant access | Separates metadata from security enforcement |
+| Custom tags classify but do not grant access | Separates metadata from security enforcement |
 | Metric Views govern KPIs | Reduces metric drift across consumers |
+| Native certification status signals trust/lifecycle | Separates certified/deprecated from internal readiness states |
 | Governance is cross-cutting | Connects ownership, privacy, quality, lineage and access |
