@@ -16,7 +16,28 @@ This runbook translates the project's business taxonomy into Azure Databricks Un
 
 ## 1. Create the business Domain and Subdomains
 
-In the workspace, open the Discover experience and use the Domains management capability available to your account. The proposed taxonomy is:
+### Target configuration for this workspace
+
+Create the business taxonomy objects, subject to feature availability and permission checks:
+
+- Domain display name: **Corporate Learning**
+- Suggested technical slug: `corporate_learning` (use only if the UI/API requires a slug; preserve the display name).
+- Subdomain: **Learning Operations**
+- Subdomain: **Data Literacy**
+- Subdomain: **AI Enablement**
+
+Do not create a second domain if an equivalent object already exists. Inspect existing Domains and Subdomains first, match by stable ID/name, and report any collision.
+
+The current workspace inventory reported only the default **General** domain. Reconfirm this live before creation.
+
+In this project, the current catalog is `dev_learning`. The existing governance policy reserves official business asset associations for approved production Gold assets. Therefore:
+- Create the Domain and all three Subdomains if supported.
+- Do not attach `dev_learning` objects to the business taxonomy until the owner explicitly approves a documented DEV exception or a production catalog is available.
+- Do not associate operational quality tables with Learning Operations by default.
+- Do not attach a Genie Agent or Metric View unless the current Domains feature explicitly supports that asset type and the asset's environment/business eligibility is confirmed.
+- If the UI/API supports only certain securable types, report unsupported types rather than inventing a workaround.
+
+The proposed taxonomy is:
 
 | Domain | Subdomain | Scope |
 |---|---|---|
@@ -29,6 +50,10 @@ Assign assets to the most accurate business area. The five current synthetic sou
 Domain/Subdomain availability and administration experience may vary by workspace rollout. Validate current UI and account permissions.
 
 ## 2. Create and publish Pages
+
+There are eight Page drafts in [governance/pages](pages/). Import them using the supported bulk-import workflow if the workspace exposes it. If the exact **Bulk import pages** action is available in the current chat/UI, use it; otherwise report the supported import mechanism and do not simulate an unavailable action.
+
+Before publishing, check for existing Pages by title and stable identifier to avoid duplicates. Preserve the eight source files as version-controlled source of truth. Create/update the Pages with their current content, and keep draft status where business owner/steward approval or provisional definitions are still missing.
 
 Create Pages from the drafts in [governance/pages](pages/):
 
@@ -99,8 +124,12 @@ Certification is separate from Domains, Pages, Wikis, tags, Metric Views and acc
 
 ## 8. Verification checklist
 
+- [ ] Current Domain inventory captured, including IDs and parent-child relationships.
+- [ ] Corporate Learning Domain exists exactly once.
+- [ ] Learning Operations, Data Literacy and AI Enablement Subdomains exist under Corporate Learning.
+- [ ] DEV/PRD association policy explicitly resolved; do not associate DEV assets by default.
+- [ ] Eight Pages imported without duplicates; publication status and owner/steward gaps recorded.
 - [ ] Approved DEV/PRD environment boundary exists.
-- [ ] Corporate Learning Domain and approved Subdomains exist.
 - [ ] Current assets are assigned only where business purpose and environment policy permit.
 - [ ] Core Pages are published with named owners and stewards.
 - [ ] Table Wikis are published only for validated tables where feature availability permits.
