@@ -34,11 +34,11 @@ The sample is small and supports prototyping, not statistical inference or produ
 The project separates two complementary models:
 
 1. **Unity Catalog technical namespace:** metastore, catalog, schema and securable objects.
-2. **Unity Catalog Semantics:** Domains/Subdomains, Pages, table Wikis, custom tags, Metric Views and native certification/deprecation signals.
+2. **Unity Catalog Semantics and Genie Ontology:** Domains/Subdomains, Pages, table Wikis, custom tags, Metric Views and native certification/deprecation signals provide modeled business context; Genie Ontology combines governed context with learned context from existing assets and usage.
 
 The initial target pattern is one environment-specific catalog such as `dev_learning`, with `bronze`, `silver` and `gold` schemas. Business discovery taxonomy is Corporate Learning > Learning Operations, Data Literacy and AI Enablement. The current CSVs belong to Learning Operations; the other subdomains require additional sources.
 
-See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.md), the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md) and the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
+See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.md), the [Unity Catalog Setup Runbook](docs/governance/unity_catalog_setup_runbook.md), the [Genie Ontology Operating Model](docs/governance/genie_ontology_operating_model.md) and the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
 
 ## Implemented starter artifacts
 
@@ -116,6 +116,7 @@ corporate-learning-lakehouse/
 - [ ] Validate and deploy the Databricks Asset Bundle.
 - [ ] Execute pipeline and verify Delta outputs.
 - [ ] Configure Domains, Subdomains, Pages, Wikis and classification tags.
+- [ ] Validate Genie Ontology availability and curate modeled business context.
 - [ ] Create and query Metric Views.
 - [ ] Publish dashboards and configure/evaluate Genie.
 - [ ] Apply native certification status only to approved assets.
