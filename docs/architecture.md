@@ -37,6 +37,7 @@ BUSINESS SEMANTICS
   Domains and Subdomains: business discovery taxonomy
   Pages: governed business concepts and definitions
   Table Wikis: table-specific meaning, use and sources
+  Genie Ontology: unified modeled and learned business context for Genie experiences
   Custom tags: classification and discovery
   Metric Views: governed KPI definitions
   Native certification status: certified / deprecated
@@ -101,6 +102,7 @@ The committed Gold notebook publishes dimensions, facts and marts. Enrollment an
 | Table Wikis (Beta) | Collaborative table-specific documentation | Wiki template in setup runbook |
 | Custom tags | Classification and discovery metadata | Tag vocabulary in governance docs |
 | Metric Views | Reusable governed KPI logic | [sql/20_metric_views.sql](../sql/20_metric_views.sql) |
+| Genie Ontology | Unified modeled and learned business context | [Genie Ontology operating model](governance/genie_ontology_operating_model.md) |
 | Native certification status | Trust and lifecycle signal | [Certification policy](governance/data_asset_certification.md) |
 
 Metric Views are not ordinary SQL views. The project includes two native Metric View definitions: course performance and learning engagement. Validate runtime, permissions and feature availability in the target workspace before running the script.
@@ -148,7 +150,7 @@ Therefore:
 
 ## 11. Implementation status
 
-Starter code and deployment configuration are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, permissions or certification workflow is evidenced as deployed. See [Implementation Status](delivery/implementation_status.md).
+Starter code and deployment configuration are committed. No live Unity Catalog configuration, Domains, Pages, Wikis, tags, Metric Views, Genie Ontology configuration, permissions or certification workflow is evidenced as deployed. See [Implementation Status](delivery/implementation_status.md) and the [Genie Ontology Operating Model](governance/genie_ontology_operating_model.md).
 
 ## 12. Gaming & Academic workspace migration target
 
