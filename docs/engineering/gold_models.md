@@ -2,38 +2,43 @@
 
 ## Purpose
 
-Publish reusable business-level models for reporting and analytical consumption.
+Publish reusable business-level dimensions, facts and marts for reporting and analytical consumption.
 
-## Recommended dimensional model
+## Implemented starter artifact
+
+[notebooks/04_gold_models.py](../../notebooks/04_gold_models.py) builds the proposed Gold entities after the quality gate succeeds.
+
+## Target dimensional model
 
 | Model | Grain | Purpose |
 |---|---|---|
 | dim_learner | One row per learner | Department, persona and country |
 | dim_course | One row per course | Track, level, language and duration |
 | fact_enrollment | One row per enrollment | Enrollment lifecycle and completion |
-| fact_learning_event | One row per event | Learning activity and event duration |
-| fact_feedback | One row per feedback submission | Learner experience |
+| fact_learning_event | One row per event | Learning activity and recorded duration |
+| fact_feedback | One row per feedback submission | Rating and learner experience, without free-text comment |
 
-## Recommended marts
+## Marts
 
-- mart_learning_engagement: learner activity by period and organizational segment.
-- mart_course_performance: enrollments, completions and feedback by course.
-- mart_learning_funnel: enrollment to completion progression.
-- mart_track_adoption: participation by learning track, department and persona.
+- mart_course_feedback: feedback count and average rating by course.
+- mart_course_performance: enrollment, completion and feedback measures by course.
+- mart_learning_engagement: monthly active learners, event count and recorded minutes by department and track.
+
+Enrollment and feedback are aggregated independently before joining in course performance to avoid fact-to-fact fan-out.
 
 ## Modeling rules
 
 - Declare the grain of every fact table.
 - Avoid joining facts directly when this can multiply rows.
 - Use conformed dimensions for shared slicing.
-- Define time dimensions and reporting periods consistently.
 - Retain numerator and denominator fields behind published rates.
 - Document exclusions and treatment of incomplete or cancelled records.
+- Do not interpret recorded event duration as verified focused learning time.
 
 ## AI Enablement extension
 
 AI adoption analysis requires additional entities such as AI use case, interaction event, adoption assessment and outcome measure. These are not present in the current CSV sample and must not be inferred from course enrollment alone.
 
-## Implementation status
+## Status
 
-Gold model design documented. No executable Gold model or deployed Delta table is included in this repository snapshot.
+Gold notebook code is committed. Tables are not considered deployed until a successful Databricks job run is evidenced.
