@@ -30,11 +30,12 @@ Do not create a second domain if an equivalent object already exists. Inspect ex
 
 The current workspace inventory reported only the default **General** domain. Reconfirm this live before creation.
 
-In this project, the current catalog is `dev_learning`. The existing governance policy reserves official business asset associations for approved production Gold assets. Therefore:
+In this project, the current catalog is dev_learning. The user explicitly approved a project-scoped DEV exception: associate every eligible asset in dev_learning.gold with Corporate Learning > Learning Operations. This includes data_quality_results as an operational quality asset. This exception does not apply to Bronze or Silver and does not imply that DEV is production.
+
 - Create the Domain and all three Subdomains if supported.
-- Do not attach `dev_learning` objects to the business taxonomy until the owner explicitly approves a documented DEV exception or a production catalog is available.
-- Do not associate operational quality tables with Learning Operations by default.
-- Do not attach a Genie Agent or Metric View unless the current Domains feature explicitly supports that asset type and the asset's environment/business eligibility is confirmed.
+- Enumerate the live Gold schema first and reconcile the actual inventory with the eight Wiki drafts and the reported baseline of eight Gold tables (seven business/analytical assets plus data_quality_results).
+- Associate 100% of eligible Gold tables/views with Learning Operations. Do not omit assets that lack a Wiki draft.
+- Associate Metric Views and the Genie Agent with the same business context only if the feature supports those object types; report them separately from Gold tables.
 - If the UI/API supports only certain securable types, report unsupported types rather than inventing a workaround.
 
 The proposed taxonomy is:
@@ -45,7 +46,7 @@ The proposed taxonomy is:
 | Corporate Learning | Data Literacy | Data learning journeys, assessments and competency evidence, when added |
 | Corporate Learning | AI Enablement | AI learning, usage adoption and outcome evidence, when added |
 
-Assign assets to the most accurate business area. The five current synthetic source entities belong primarily to Learning Operations. Do not assign assets to Data Literacy or AI Enablement solely because a course title mentions those topics.
+Assign assets to the most accurate business area. All current Gold assets belong to Learning Operations, including the quality results asset as operational metadata. Do not assign assets to Data Literacy or AI Enablement solely because a course title mentions those topics.
 
 Domain/Subdomain availability and administration experience may vary by workspace rollout. Validate current UI and account permissions.
 
@@ -68,7 +69,7 @@ Create Pages from the drafts in [governance/pages](pages/):
 | Learning Engagement | [learning_engagement.md](pages/learning_engagement.md) | Events and recorded duration |
 | Learning Feedback | [learning_feedback.md](pages/learning_feedback.md) | Ratings and response bias |
 
-Each Page requires an accountable business owner and steward before publication. Validate provisional definitions, especially qualifying event types and eligible enrollment denominator. Keep the content in Draft until the business review is complete.
+Each Page must link to its relevant Gold assets using the Page's supported related-assets/related-objects capability. The Overview Page must link to every live Gold asset. Use the Page-to-asset matrix in data_governance.md as the initial mapping, but validate against live schemas, joins and Metric Views. Each Page requires an accountable business owner and steward before publication. Validate provisional definitions, especially qualifying event types and eligible enrollment denominator. Keep the content in Draft until the business review is complete.
 
 Pages represent concepts that can span multiple tables. Do not use a Page as a substitute for table-specific documentation.
 
@@ -88,9 +89,9 @@ Drafts are available under [governance/table_wikis](table_wikis/):
 
 Publish each Wiki only after the corresponding table exists and its grain, source, columns, owner and steward have been validated. Azure Databricks Wiki support is Beta and availability may vary.
 
-## 4. Classification tags: production-only business association
+## 4. Classification tags and Domain association
 
-The current workspace audit reports only the development catalog `dev_learning` and no separate PRD catalog. Therefore, **do not apply official business Domain/Subdomain tags to Bronze, Silver or development Gold assets**.
+For this Corporate Learning project, the approved DEV exception applies only to Domain/Subdomain association of all eligible dev_learning.gold assets. It does not change the separate policy for production certification or security classification. Do not apply business Domain/Subdomain associations to Bronze or Silver. Do not treat dev_learning as production.
 
 The starter [sql/30_classification_tags.sql](../../sql/30_classification_tags.sql) is deliberately read-only. It inventories current tags and candidate Gold tables. It contains a commented future production example; it does not apply tags.
 
@@ -98,7 +99,7 @@ After an approved production boundary exists:
 1. Confirm the exact production catalog and approved Gold assets.
 2. Obtain business owner and steward approval.
 3. Confirm the enterprise tag vocabulary and whether tags are governed.
-4. Apply business Domain/Subdomain associations only to approved production Gold assets.
+4. For Corporate Learning DEV, associate every eligible dev_learning.gold table/view with Corporate Learning > Learning Operations; for production environments, follow the approved production policy.
 5. Associate serving views, Metric Views, dashboards and Genie Agents only when they are governed consumption assets based on approved production Gold data.
 6. Validate tag visibility and record the SQL, principal, timestamp and results.
 
@@ -127,10 +128,12 @@ Certification is separate from Domains, Pages, Wikis, tags, Metric Views and acc
 - [ ] Current Domain inventory captured, including IDs and parent-child relationships.
 - [ ] Corporate Learning Domain exists exactly once.
 - [ ] Learning Operations, Data Literacy and AI Enablement Subdomains exist under Corporate Learning.
-- [ ] DEV/PRD association policy explicitly resolved; do not associate DEV assets by default.
+- [ ] Project-scoped DEV exception applied: every eligible dev_learning.gold table/view is associated with Corporate Learning > Learning Operations; no Bronze/Silver associations.
 - [ ] Eight Pages imported without duplicates; publication status and owner/steward gaps recorded.
 - [ ] Approved DEV/PRD environment boundary exists.
-- [ ] Current assets are assigned only where business purpose and environment policy permit.
+- [ ] Live Gold inventory reconciled against repository drafts; 100% of eligible Gold assets associated and linked from at least one Page.
+- [ ] Corporate Learning Overview Page links to every live Gold asset.
+- [ ] Every other Page links to relevant Gold assets per the approved mapping.
 - [ ] Core Pages are published with named owners and stewards.
 - [ ] Table Wikis are published only for validated tables where feature availability permits.
 - [ ] Classification tags follow the approved vocabulary and production-only business association rule.
