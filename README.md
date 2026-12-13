@@ -110,7 +110,7 @@ corporate-learning-lakehouse/
 - [x] Commit local source contract tests and CI workflow.
 - [x] Commit Databricks Asset Bundle job definition.
 - [x] Document certification policy and Unity Catalog Semantics setup.
-- [ ] Confirm GitHub Actions test run.
+- [x] Confirm GitHub Actions test run ([run #47](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123812925)).
 - [ ] Validate and deploy the Databricks Asset Bundle.
 - [ ] Execute pipeline and verify Delta outputs.
 - [ ] Configure Domains, Subdomains, Pages, Wikis and classification tags.
