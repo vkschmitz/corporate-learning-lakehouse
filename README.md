@@ -34,11 +34,11 @@ The sample is small and supports prototyping, not statistical inference or produ
 The project separates two complementary models:
 
 1. **Unity Catalog technical namespace:** metastore, catalog, schema and securable objects.
-2. **Unity Catalog Semantics:** Domains/Subdomains, Pages, table Wikis, tags, Metric Views and certification/deprecation signals.
+2. **Unity Catalog Semantics:** Domains/Subdomains, Pages, table Wikis, custom tags, Metric Views and native certification/deprecation signals.
 
 The initial target pattern is one environment-specific catalog such as `dev_learning`, with `bronze`, `silver` and `gold` schemas. Business discovery taxonomy is Corporate Learning > Learning Operations, Data Literacy and AI Enablement. The current CSVs belong to Learning Operations; the other subdomains require additional sources.
 
-See [Architecture](docs/architecture.md) and the [Documentation Index](docs/README.md).
+See [Architecture](docs/architecture.md), the [Documentation Index](docs/README.md), and the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
 
 ## Repository structure
 
@@ -52,13 +52,13 @@ corporate-learning-lakehouse/
 ├── docs/
 │   ├── business/           # Business context, model and metrics
 │   ├── engineering/        # Medallion, quality, SQL and observability
-│   ├── governance/         # Governance and Unity Catalog Semantics
+│   ├── governance/         # Governance, semantics and certification policy
 │   ├── consumption/        # BI, semantic layer and Genie
 │   └── delivery/           # Implementation status
 ├── notebooks/              # Reserved for executable Databricks notebooks
 ├── scripts/                # Helper scripts
 ├── sql/                    # SQL models and DDL
-└── tests/                   # Automated tests
+└── tests/                  # Automated tests
 ```
 
 ## How to explore
@@ -67,7 +67,8 @@ corporate-learning-lakehouse/
 2. Review the [Business Context](docs/business/business_context.md) and [Data Model](docs/business/data_model.md).
 3. Review the [Unity Catalog governance model](docs/governance/data_governance.md).
 4. Explore [Domains, Pages, Wikis, Tags and Metric Views](docs/governance/unity_catalog_semantics.md).
-5. Check [Implementation Status](docs/delivery/implementation_status.md) to distinguish design from working implementation.
+5. Review the [Data Asset Certification Policy](docs/governance/data_asset_certification.md).
+6. Check [Implementation Status](docs/delivery/implementation_status.md) to distinguish design from working implementation.
 
 ## Roadmap
 
@@ -81,6 +82,7 @@ corporate-learning-lakehouse/
 - [ ] Publish AI/BI dashboards.
 - [ ] Configure and evaluate Databricks Genie.
 - [ ] Add AI adoption, competency and outcome data only when reliable sources exist.
+- [ ] Apply native certification status only to assets that pass the documented approval criteria.
 
 ## Author
 
