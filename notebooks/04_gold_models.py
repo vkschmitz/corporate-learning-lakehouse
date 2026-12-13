@@ -74,7 +74,7 @@ latest_results = quality.filter(F.col("run_id") == F.lit(latest_run_id))
 quality_summary = latest_results.agg(
     F.count("*").alias("check_count"),
     F.sum(F.when(F.col("status") == "FAIL", 1).otherwise(0)).alias("failed_count"),
-    F.sum(F.when(F.col("severity") == "ERROR", 1).otherwise(0)).alias("critical_count"),
+    F.sum(F.when((F.col("severity") == "ERROR") & (F.col("status") == "FAIL"), 1).otherwise(0)).alias("critical_failed_count"),
 ).first()
 
 if quality_summary["check_count"] != 17:
@@ -82,12 +82,12 @@ if quality_summary["check_count"] != 17:
         f"Expected 17 checks in latest quality run {latest_run_id}; "
         f"found {quality_summary['check_count']}. Review notebook 03 output."
     )
-if quality_summary["failed_count"] != 0 or quality_summary["critical_count"] != 0:
+if quality_summary["failed_count"] != 0 or quality_summary["critical_failed_count"] != 0:
     raise RuntimeError(
         f"Quality gate failed for run {latest_run_id}: "
         f"checks={quality_summary['check_count']}, "
         f"failed={quality_summary['failed_count']}, "
-        f"critical={quality_summary['critical_count']}. Gold publication blocked."
+        f"critical_failed={quality_summary['critical_failed_count']}. Gold publication blocked."
     )
 
 print(
