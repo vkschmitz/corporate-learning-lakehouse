@@ -1,102 +1,133 @@
 # Implementation Status and Evidence
 
-This page distinguishes code committed to GitHub from components actually executed or deployed in Azure Databricks.
+This document separates repository artifacts, workspace-reported implementation and independently reproducible evidence. The latest workspace inventory below was supplied in the read-only compliance audit dated 2026-12-13. It is recorded as **workspace-reported evidence**; this repository connection does not independently query the Databricks workspace.
 
-## Present in the repository
+## 1. Corporate Learning Lakehouse
 
-| Component | Evidence | Status |
+### Workspace-reported implementation
+
+| Component | Reported state | Evidence / qualification |
 |---|---|---|
-| Synthetic source CSVs | data/raw/*.csv | Present |
-| Business, architecture and governance documentation | docs/ | Documented |
-| Cross-platform asset inventory register | docs/architecture/asset_inventory.md | Template and reported inventory; live reconciliation pending |
-| Asset certification policy | docs/governance/data_asset_certification.md | Documented, not applied |
-| Unity Catalog Semantics runbook | docs/governance/unity_catalog_setup_runbook.md | Documented, not executed |
-| Genie Ontology operating model | docs/governance/genie_ontology_operating_model.md | Documented against current GA product model; workspace configuration not evidenced |
-| Unity Catalog Page drafts | docs/governance/pages/ | Draft content, not published |
-| Table Wiki drafts | docs/governance/table_wikis/ | Draft content, not published |
-| Environment bootstrap SQL | sql/00_environment_setup.sql | Committed, not executed |
-| Gold consumption SQL views | sql/10_gold_consumption_views.sql | Committed, not executed |
-| Unity Catalog Metric View definitions | sql/20_metric_views.sql | Committed, not executed |
-| Classification tag SQL | sql/30_classification_tags.sql | Committed, not executed |
-| Metric View validation queries | sql/40_metric_view_validation.sql | Committed, not executed |
-| Bronze ingestion notebook | notebooks/01_bronze_ingestion.py | Committed, not executed |
-| Silver standardization notebook | notebooks/02_silver_standardization.py | Committed, not executed |
-| Data quality notebook | notebooks/03_quality_checks.py | Committed, not executed |
-| Gold modeling notebook | notebooks/04_gold_models.py | Committed, not executed |
-| Local source contract tests and notebook syntax check | tests/ and notebooks/ | Passed in GitHub Actions run [#54](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49123908878) |
-| GitHub Actions workflow | .github/workflows/quality-checks.yml | Executed successfully, run [#64](https://github.com/vkschmitz/corporate-learning-lakehouse/actions/runs/49124023189) |
-| Databricks Asset Bundle job | databricks.yml and databricks/resources/ | Committed, bundle validation/deployment pending |
-| Corporate Learning Genie evaluation set | docs/consumption/genie_evaluation.md | Baseline criteria documented; execution not evidenced |
-| Gaming & Academic Genie troubleshooting and evaluation guidance | docs/consumption/databricks_genie.md and docs/consumption/genie_evaluation.md | Documented from user-reported warning; live remediation not verified |
+| Catalog and schemas | `dev_learning` with Bronze, Silver and Gold schemas | Reported by Unity Catalog information schema |
+| Landing volume | `dev_learning.bronze.landing` | Contains five source CSV files |
+| Bronze tables | 5 managed tables: users, courses, enrollments, learning_events, feedback | Notebook 01 reported executed; row counts 10/8/10/10/5 |
+| Silver tables | 5 managed tables matching the Bronze entities | Notebook 02 reported executed; row counts 10/8/10/10/5 |
+| Quality results | `data_quality_results` in Gold; 17 checks passed | Run ID `c13555b6`; 17/17 PASS |
+| Gold business models | Not completed | Notebook 04 blocked by Databricks Auto Mode; eight planned objects remain unvalidated |
+| Metric Views | Not created in workspace | `sql/20_metric_views.sql` remains a repository definition; depends on Gold models |
+| Corporate Learning Genie Agent | Not created | Subject-area design and evaluation set are documented only |
+| Genie evaluation | Not executed | Requires validated Gold, Metric Views and a configured Genie Agent |
+| Jobs and alerts | 0 Jobs and 0 alerts reported | No scheduled production pipeline evidenced |
 
-## Not yet evidenced as deployed
+### Current sample baselines
 
-| Component | Status |
-|---|---|
-| Corporate Learning Azure Databricks catalog, schemas and landing volume | Not created/evidenced in this repository |
-| Corporate Learning Bronze, Silver and Gold Delta tables | Not created/evidenced in this repository |
-| Successful end-to-end Corporate Learning Databricks job run | Not evidenced |
-| Persisted Corporate Learning quality results from a workspace run | Not evidenced |
-| Corporate Learning SQL consumption views and Metric Views | Not created/evidenced |
-| Corporate Learning Unity Catalog Domains and Subdomains | Not configured/evidenced |
-| Corporate Learning Pages and table Wikis | Not published/evidenced |
-| Corporate Learning custom classification tags | Not applied/evidenced |
-| Native `system.certification_status` tags | Not applied; no project asset is certified |
-| Corporate Learning Genie Agent | Not configured/evidenced |
-| Genie Ontology modeled knowledge (Domains, Pages, Metric Views and certification signals) | Not configured/evidenced as a complete workspace implementation |
-| Production-grade incremental ingestion, quarantine and monitoring | Not implemented |
-| Azure infrastructure and Terraform | Not committed |
+The audit reports that the Silver data matches the documented synthetic evaluation baseline:
 
-### Gaming & Academic workspace-reported state
+| Measure | Reported value |
+|---|---:|
+| Enrollments | 10 |
+| Completed enrollments | 7 |
+| Completion rate | 70.0% |
+| Feedback submissions | 5 |
+| Weighted average rating | 4.6 |
+| Learning events | 10 |
+| Active learners | 6 |
+| Recorded learning minutes | 1,025 |
 
-| Component | Reported state | Evidence status |
+These are sample-level regression expectations, not production KPIs. Temporal trend analysis is not supported by the reported point-in-time synthetic sample.
+
+## 2. Gaming & Academic Analytics
+
+### Workspace-reported implementation
+
+| Component | Reported state | Evidence / qualification |
 |---|---|---|
-| Gaming Academic Performance Assistant | User reports that the Genie Agent was created | Workspace configuration not independently inspected |
-| Serverless Starter Warehouse | Reported as the selected warehouse | Permissions and execution not independently validated |
-| Five `workspace.learning_analytics.dashboard_*` references | Genie warning says these identifiers do not exist | Stale references reported; replacement mapping pending |
-| Target schemas `learning_bronze`, `learning_silver`, `learning_gold`, `learning_serving`, `learning_ops` | Documented as migration target | Actual creation and migration not evidenced |
-| Eight Gaming & Academic notebooks | Reported in Workspace | Export and Git versioning pending |
-| Gaming & Academic Metric View and dashboards | Reported as workspace assets | Exact definitions, locations and validation pending |
-| Monthly comparison request | Genie returned a processing error | Root cause not established; date-dimension support must be checked |
+| Catalog | `workspace` | Catalog name does not establish a production boundary |
+| Layer schemas | `learning_bronze`, `learning_silver`, `learning_gold`, `learning_serving`, `learning_ops` | Schema-per-layer migration reported completed |
+| Data and serving assets | 24 objects reported across the five schemas | Includes 1 Bronze, 1 Silver, 4 Gold, 8 serving tables, 6 views, 1 Metric View and 3 operational objects |
+| Metric View | `learning_serving.gaming_academic_metric_view` | Validation query reportedly returned 8,000 rows from the Silver source |
+| Dashboard | `.lvdash.json` dashboard asset | Dataset reference reportedly points to `learning_serving.gaming_academic_metric_view`; rendering not revalidated |
+| Notebooks | 8 notebooks under `Learning/gaming-academic/01–08` | Workspace-only; post-migration end-to-end execution not evidenced |
+| Genie Agent | Gaming Academic Performance Assistant deleted | User reports successful deletion response (HTTP 200); no active Genie Agent remains |
+| Other Genie Agents | Fleet and Bakehouse in Trash | Permanent deletion not confirmed |
+| Legacy schema | `learning_analytics` exists empty | 0 objects reported; do not drop without explicit approval |
+| Jobs, alerts and saved queries | 0 reported | No operational schedule evidenced |
 
-The reported Gaming & Academic Agent is distinct from the Corporate Learning Genie evaluation baseline. Do not mark the Gaming migration complete until the sources, schema mapping, dashboard dependencies and evaluation results have been verified.
+The Gaming & Academic workspace state is reported from the read-only audit. It is not an independent live Databricks verification by this repository.
 
-## Certification boundary
+### Migration and data-quality guardrails
 
-The certification policy defines eligibility criteria, an internal approval workflow and candidate assets. Candidate names are target-model proposals. The native system tag has not been applied. A documented policy or committed notebook must not be represented as a certified data product or deployed Unity Catalog control.
+- No remaining `learning_analytics` references were reported in the repository, eight Gaming notebooks or dashboard definition.
+- The dashboard is reported to reference only `learning_serving.gaming_academic_metric_view`.
+- Serving views reportedly depend on serving tables; the Metric View reportedly depends on `learning_silver.gaming_academic_clean`.
+- Monthly comparisons are not applicable unless a meaningful observation date and multi-month coverage are demonstrated.
+- The original source CSV is absent from the repository. Do not export or commit workspace data until provenance, synthetic-data status and redistribution rights are confirmed.
+
+See [Gaming & Academic Workspace Migration](../architecture/gaming_academic_workspace_migration.md).
+
+## 3. Unity Catalog governance
+
+| Capability | Workspace-reported state | Policy |
+|---|---|---|
+| Custom tags | 0 tags applied | Apply only after classification and scope approval |
+| Table grants | 0 explicit table grants reported | Review effective ownership and group-based least privilege |
+| Schema privileges | Factory defaults only reported | Validate access model before broader consumption |
+| Domains / Subdomains | Not configured | Documented model only |
+| Pages | 8 drafts, not published | Publish only after business definition and owner/steward review |
+| Table Wikis | 7 drafts, not published | Publish after table grain, source and ownership review |
+| Certification | No assets certified | Correct; certification requires explicit approval and evidence |
+| DEV / PRD boundary | Not implemented | Do not treat `workspace` as production; define a separate boundary before production release |
+
+The agreed taxonomy rule remains: official business Domain/Subdomain association is reserved for approved production Gold business assets. Bronze, Silver, Gold DEV and operational objects do not receive production business taxonomy by default. Serving, Metric Views, dashboards and Genie Agents may be associated only when they are governed consumption assets based on approved production Gold data.
+
+## 4. Repository and version-control reconciliation
+
+The audit reports the following workspace-local changes as not committed at the time of inspection:
+- Modified `README.md`.
+- Modified `docs/architecture.md`.
+- New Corporate Learning overview notebook.
+
+It also reports that the eight Gaming notebooks, Gaming dashboard definition and Metric View YAML are not versioned in the repository. The source file `data/raw/Gaming_Academic_Performance.csv` is absent.
+
+The repository already contains SQL scripts for environment setup, consumption views, Metric Views, classification tags and Metric View validation. Their presence does not prove execution. The Databricks Asset Bundle is committed but bundle validation/deployment remains pending.
+
+GitHub documentation updates performed through the connected GitHub integration are distinct from uncommitted workspace-local changes. This document does not claim those local changes were pushed.
+
+## 5. Delivery matrix
+
+| Work item | Current classification | Next action / acceptance |
+|---|---:|---|
+| Corporate Bronze and Silver pipeline | 1 - Implemented and validated (workspace-reported) | Preserve notebook run evidence and table counts |
+| Corporate quality gates | 1 - Implemented and validated (workspace-reported) | Preserve 17/17 PASS result and run ID |
+| Corporate Gold models (8 objects) | 5 - Blocked | Resolve Auto Mode execution block; validate all eight tables |
+| Corporate Metric Views | 3 - Documented, not implemented | Execute after Gold validation; test measures and grain |
+| Corporate Genie Agent | 3 - Documented, not implemented | Create only after Gold and Metric Views are validated |
+| Corporate Genie evaluation | 3 - Documented, not implemented | Run GL-001–010 and ambiguity tests after agent creation |
+| Unity Catalog Domains, Pages, Wikis and tags | 3 - Documented, not implemented | Apply to approved production Gold scope only |
+| Certification | 3 - Policy documented, not applied | Require named owner approval and native system tag |
+| DEV / PRD boundary | 4 - Pending | Decide environment isolation and promotion model |
+| Gaming schema migration | 1 - Implemented (workspace-reported), post-migration validation partial | Re-run notebooks 01–08 and render dashboard |
+| Gaming notebook/dashboard source versioning | 4 - Pending | Export, review and commit after provenance checks |
+| Gaming source CSV in repository | 4 - Pending decision | Confirm source provenance and redistribution rights |
+| Empty `learning_analytics` schema | 4 - Pending approval | Retain until dependencies and explicit drop approval are confirmed |
+| Genie Fleet / Bakehouse in Trash | 4 - Pending | Confirm retention and deletion policy before permanent removal |
+| Jobs and scheduling | 4 - Pending | Design after pipeline and production boundary are approved |
+| Documentation reconciliation | 1 - Updated from audit | Refresh when new workspace evidence is available |
+
+Classification: 1 = implemented and validated; 2 = implemented but not validated; 3 = documented but not implemented; 4 = pending; 5 = blocked. Classifications based on the 2026-12-13 audit remain workspace-reported unless a reproducible artifact is linked.
+
+## 6. Next execution sequence
+
+1. Resolve the Auto Mode block and execute `notebooks/04_gold_models.py` in the development environment.
+2. Validate all eight Gold objects: existence, schema, row count, grain, keys, lineage and quality.
+3. Stop and report errors before creating downstream assets.
+4. Execute and validate the two Corporate Learning Metric Views.
+5. Create the Corporate Learning Genie Agent using only approved, queryable Gold and Metric View sources.
+6. Run the ten GL evaluation cases and five ambiguity tests; record generated SQL, actual results and reviewer.
+7. Review and apply governance metadata only within the approved production boundary.
+8. Version reviewed workspace artifacts and update this status with run links and commit SHAs.
+9. Plan DEV/PRD isolation, job scheduling and operational monitoring.
 
 ## Evidence standard
 
-Move a component to **Implemented** only when the repository contains the relevant code/configuration and there is reproducible evidence, such as:
-- successful GitHub Actions run;
-- successful Databricks bundle validation and deployment;
-- successful Databricks job run with run URL and output;
-- table and schema verification queries;
-- quality results and test evidence;
-- screenshots or export of configured governance metadata;
-- Genie evaluation records with generated SQL, actual result, expected result and reviewer.
-
-A data asset moves to **Certified** only after the policy criteria are met, owner approval is recorded and the native system tag is applied in the target workspace.
-
-## Next delivery increments
-
-1. Reconcile the Gaming & Academic live inventory with the [Asset Inventory](../architecture/asset_inventory.md).
-2. Resolve the five reported stale Genie references by verifying exact resource types and locations; do not mechanically rename schemas.
-3. Inspect whether Gaming & Academic data contains a valid observation date before enabling monthly trend questions.
-4. Export and review the eight Gaming & Academic notebooks, Metric View definition, SQL and dashboard assets; confirm data redistribution rights before committing extracts.
-5. Configure Databricks CLI authentication and validate the Corporate Learning Asset Bundle.
-6. Create the Corporate Learning catalog, schemas and landing volume.
-7. Upload synthetic source CSVs and run the Corporate Learning pipeline.
-8. Validate quality results and Gold row counts.
-9. Configure business semantics, access and metadata.
-10. Validate Genie Ontology and model critical business definitions as Pages and Metric Views rather than relying only on learned snippets.
-11. Query Metric Views and validate measure aggregation.
-12. Configure dashboards and Genie Agents, then execute the evaluation set.
-13. Apply certification only to approved assets.
-14. Add production controls: incremental ingestion, quarantine, observability, CI/CD and infrastructure automation.
-
-## Gaming & Academic workspace migration
-
-The target schema-per-layer design and migration controls are documented in [Gaming & Academic Workspace Migration Target](../architecture/gaming_academic_workspace_migration.md). The live workspace inventory and proposed schema moves were reported during the working session, but this repository update is documentation only. It does not verify that schemas were created, tables/views moved or recreated, notebooks edited, dashboards updated, or the Genie Agent reconfigured.
-
-Update this section only after workspace evidence is available. In particular, verify the catalog's environment boundary before describing `workspace.learning_gold` as production Gold or associating production Domains/Subdomains.
+A workspace-reported state is not equivalent to independent verification. Mark a task as validated only when the record includes reproducible evidence such as a Databricks run URL, query output, object metadata, test result, dashboard render, Genie evaluation record or exported configuration. Do not claim deployment, certification, production readiness or successful execution from documentation alone.
